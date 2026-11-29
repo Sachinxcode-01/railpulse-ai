@@ -1,0 +1,17 @@
+{
+  "name": "RailPulse AI",
+  "short_name": "RailPulse",
+  "description": "Intelligent railway crowd monitoring and commuter safety platform for Mumbai suburban rail.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#22D3EE",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/railpulse-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
