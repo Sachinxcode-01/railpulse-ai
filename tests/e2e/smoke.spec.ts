@@ -83,6 +83,10 @@ test.describe("RailPulse AI Foundation & Design System", () => {
       .click();
     await expect(page.getByText(/Coach \d+ \(Ladies\)/).first()).toBeVisible();
 
+    await expect(page.getByText("Crowd Forecast (Statistical Heuristic)")).toBeVisible();
+    await page.getByRole("button", { name: "Preview Insufficient Data" }).click();
+    await expect(page.getByText("Insufficient historical data.")).toBeVisible();
+
     await page.getByRole("button", { name: /Quick AI Scan/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.getByRole("button", { name: /Run Doorway Scan/i }).click();

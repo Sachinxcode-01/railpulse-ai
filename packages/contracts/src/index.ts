@@ -400,3 +400,58 @@ export type CoachRecommendationStatus = z.infer<typeof CoachRecommendationStatus
 export type CoachRecommendationItem = z.infer<typeof CoachRecommendationItemSchema>;
 export type CoachRecommendationsResponse = z.infer<typeof CoachRecommendationsResponseSchema>;
 
+export const ForecastStatusSchema = z.enum([
+  "forecast_ready",
+  "insufficient_historical_data",
+]);
+
+export const ForecastEvaluationMetricsSchema = z.object({
+  heldOutCount: z.number().int().min(0),
+  mae: z.number().min(0).nullable(),
+  rmse: z.number().min(0).nullable(),
+  evaluationNote: z.string().min(1),
+});
+
+export const TrainForecastItemSchema = z.object({
+  trainId: z.string().min(1),
+  trainCode: z.string().min(1),
+  serviceType: ServiceTypeSchema,
+  direction: DirectionSchema,
+  destinationCode: z.string().min(2),
+  platform: z.number().int().min(1).max(20),
+  etaMinutes: z.number().int().min(0).max(120),
+  informationKind: InformationKindSchema,
+  status: ForecastStatusSchema,
+  estimatedCrowdLevel: CrowdLevelSchema,
+  estimatedDensityScore: z.number().min(0).max(100).nullable(),
+  confidence: z.number().min(0).max(1),
+  evidenceCount: z.number().int().min(0),
+  minimumEvidenceRequired: z.number().int().positive(),
+  factors: z.object({
+    timeOfDayFactor: z.number(),
+    dayOfWeekFactor: z.number(),
+    recentTrendDelta: z.number(),
+    routeBaselineScore: z.number(),
+  }),
+  isDemoData: z.boolean(),
+});
+
+export const StationForecastResponseSchema = z.object({
+  stationCode: z.string().min(2),
+  line: RailwayLineSchema,
+  direction: DirectionSchema,
+  serviceType: ServiceTypeSchema,
+  status: ForecastStatusSchema,
+  message: z.string().min(1),
+  forecasts: z.array(TrainForecastItemSchema),
+  evaluation: ForecastEvaluationMetricsSchema,
+  statisticalMethodNote: z.string().min(1),
+  isDemoData: z.boolean(),
+  generatedAtIso: z.string().datetime(),
+});
+
+export type ForecastStatus = z.infer<typeof ForecastStatusSchema>;
+export type ForecastEvaluationMetrics = z.infer<typeof ForecastEvaluationMetricsSchema>;
+export type TrainForecastItem = z.infer<typeof TrainForecastItemSchema>;
+export type StationForecastResponse = z.infer<typeof StationForecastResponseSchema>;
+

@@ -124,16 +124,19 @@ body {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
 }
 
 @keyframes rp-gradient-shift {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -144,12 +147,34 @@ body {
     transform: scale(0.95);
     opacity: 0.75;
   }
+
   70% {
     transform: scale(1.85);
     opacity: 0;
   }
+
   100% {
     transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes rp-scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.5;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(400%);
     opacity: 0;
   }
 }
@@ -167,18 +192,42 @@ body {
   animation: rp-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+.rp-scan-sweep {
+  animation: rp-scan-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.rp-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.rp-spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(420px circle at var(--rp-mx, 50%) var(--rp-my, 50%),
+      rgba(34, 211, 238, 0.14),
+      transparent 65%);
+}
+
+.rp-spotlight-card:hover::before {
+  opacity: 1;
+}
+
 .rp-skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--rp-surface) 25%,
-    var(--rp-surface-hover) 50%,
-    var(--rp-surface) 75%
-  );
+  background: linear-gradient(90deg,
+      var(--rp-surface) 25%,
+      var(--rp-surface-hover) 50%,
+      var(--rp-surface) 75%);
   background-size: 200% 100%;
   animation: rp-shimmer 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -190,7 +239,12 @@ body {
 
   .rp-skeleton-shimmer,
   .rp-gradient-text,
-  .rp-pulse-ring {
-    animation: none !important;
+    .rp-pulse-ring,
+    .rp-scan-sweep {
+      animation: none !important;
+    }
+
+    .rp-spotlight-card::before {
+      display: none;
+    }
   }
-}

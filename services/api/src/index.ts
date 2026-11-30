@@ -92,4 +92,13 @@ export {
   handleGetPredictions,
   buildMockPredictions,
 } from "./modules/predictions/predictions.handler";
+export {
+  generateStationForecast,
+  evaluateForecastAgainstHeldOut,
+  buildSimulatedHistoricalSeries,
+  computeWeightedMovingAverage,
+  computeExponentialSmoothing,
+  MIN_HISTORICAL_OBSERVATIONS,
+  type HistoricalCrowdPoint,
+} from "./modules/predictions/forecast-engine";
 export { handler, routeApiRequest } from "./handlers/lambda-router";

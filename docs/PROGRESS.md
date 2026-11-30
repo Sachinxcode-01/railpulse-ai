@@ -292,19 +292,46 @@
 
 ---
 
+## Phase 12: Crowd Forecasting (Completed)
+
+### Implemented
+- **Forecasting & Evaluation Contracts (`packages/contracts/src/index.ts`)**:
+  - Added `ForecastStatusSchema` (`"forecast_ready" | "insufficient_historical_data"`), `ForecastEvaluationMetricsSchema` (`heldOutCount`, `mae`, `rmse`), `TrainForecastItemSchema`, and `StationForecastResponseSchema`.
+- **Lightweight Statistical Forecasting Engine (`services/api/src/modules/predictions/forecast-engine.ts`)**:
+  - Implemented `generateStationForecast` using time-of-day multipliers, day-of-week multipliers, historical route baselines, weighted moving average (`computeWeightedMovingAverage`), and exponential smoothing (`computeExponentialSmoothing`, `α=0.35`).
+  - Requires a documented minimum of `5` genuine historical observations (`MIN_HISTORICAL_OBSERVATIONS = 5`), otherwise returning `status: "insufficient_historical_data"` and `"Insufficient historical data."`.
+  - Evaluates forecasts against held-out genuine observations (`evaluateForecastAgainstHeldOut`) with `MAE` and `RMSE` when sufficient history exists.
+  - Explicitly states that this is a lightweight statistical heuristic, not a trained machine-learning model, and isolates simulated demo series (`buildSimulatedHistoricalSeries`).
+- **API & Dashboard Integration (`predictions.handler.ts`, `forecast-panel.tsx`)**:
+  - Connected `handleGetPredictions` to `CrowdReportsRepository` for genuine history or explicit `includeSimulated=true` demo series.
+  - Built `ForecastPanel` (`apps/web/src/features/forecasting/forecast-panel.tsx`) and integrated it into `/dashboard`, visibly distinguishing `PREDICTED` / `SIMULATED FORECAST` from `OBSERVED` data and showing `"Insufficient historical data."` when evidence is below the threshold.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`41/41` Vitest unit tests, including `tests/unit/forecast-engine.test.ts`).
+- `pnpm build` passed (all 11 Next.js static routes).
+- `pnpm exec playwright test --workers=2` passed (`12/12` Chromium tests in 55.2s, including `/dashboard` forecast display and `"Insufficient historical data."` preview).
+
+### Remaining Limitations (Phase 12)
+- Genuine historical forecasts and held-out `MAE`/`RMSE` metrics require `>= 5` (and `>= 7` for held-out evaluation) genuine historical observations in DynamoDB; until deployed and populated, non-demo queries honestly return `"Insufficient historical data."`.
+
+---
+
 ## Landing Page Visual & Motion Upgrade (Completed)
 
 ### Implemented
 - **Hero Background Image & Cinematic Stage**:
   - Generated and added `apps/web/public/images/hero-railpulse.jpg` (twilight Mumbai suburban railway platform with electric cyan and blue train light trails).
-  - Upgraded the hero section in `apps/web/src/app/page.tsx` with `next/image` (`priority`, `fill`, `sizes="100vw"`), `ParallaxHeroMedia` scroll parallax, multi-layer Midnight atmospheric scrims, ambient glow orbs, pulsing live-status beacon, animated gradient headline (`.rp-gradient-text`), glassmorphic `HeroNetworkPanel` wrapper, and corridor telemetry strip (`WR`, `CR`, `HR`, `TH`).
-- **Motion Primitives & CSS Animations**:
-  - Extended `apps/web/src/components/motion/primitives.tsx` with `ScrollProgressBar`, `RevealOnScroll`, `ParallaxHeroMedia`, and `onScroll` support on `StaggerGroup`, all respecting `useReducedMotion()`.
-  - Added `.rp-gradient-text` and `.rp-pulse-ring` keyframes in `apps/web/src/app/globals.css` with `prefers-reduced-motion` overrides.
+  - Upgraded the hero section in `apps/web/src/app/page.tsx` with `next/image` (`priority`, `fill`, `sizes="100vw"`), `ParallaxHeroMedia` scroll parallax, multi-layer Midnight atmospheric scrims, ambient glow orbs, `.rp-scan-sweep` radar beam, pulsing live-status beacon, `KineticHeadline` word-by-word 3D-tilt reveal, glassmorphic `HeroNetworkPanel` wrapper, `CountUpNumber` KPI bento strip (`12-Coach`, `4 Lines`, `0 Faces`, `30s`), and corridor telemetry strip (`WR`, `CR`, `HR`, `TH`).
+- **Motion Primitives, Glassmorphism & Spotlight Effects (`ui-ux-pro-max` + `ui-styling`)**:
+  - Extended `apps/web/src/components/motion/primitives.tsx` with `ScrollProgressBar`, `KineticHeadline`, `RevealOnScroll`, `SpotlightCard`, `CountUpNumber`, `AnimatedLineDraw`, `ParallaxHeroMedia`, and `onScroll` support on `StaggerGroup`, all respecting `useReducedMotion()`.
+  - Added `.rp-gradient-text`, `.rp-pulse-ring`, `.rp-scan-sweep`, and `.rp-spotlight-card` in `apps/web/src/app/globals.css` with `prefers-reduced-motion` overrides.
+  - Upgraded `apps/web/src/components/landing/landing-header.tsx` with glassmorphic backdrop blur (`backdrop-blur-xl`), `cursor-pointer` affordances, and hover micro-interactions.
   - Added missing `confidence`, `informationKind`, and `reportCount` fields to `platformZones` in `apps/web/src/features/demo/demo-adapter.ts` so `next build` typechecking passes cleanly.
 
 ### Verified
 - `pnpm lint` passed (`0` errors).
 - `pnpm typecheck` passed across all workspace packages.
-- `pnpm test` passed (`9` test files, `35` Vitest unit tests).
-- `pnpm build` passed across all workspace packages (`apps/web` static build: 11/11 pages, `/` at `13.4 kB`).
+- `pnpm test` passed (`11` test files, `41` Vitest unit tests).
+- `pnpm build` passed across all workspace packages (`apps/web` static build: 11/11 pages, `/` at `13.6 kB`).

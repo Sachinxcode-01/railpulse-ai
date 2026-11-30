@@ -36,6 +36,7 @@ import {
   QuickAiScanDialog,
   QuickManualReportDialog,
 } from "@/features/dashboard/quick-actions-dialogs";
+import { ForecastPanel } from "@/features/forecasting/forecast-panel";
 import { RecommendationPanel } from "@/features/recommendations/recommendation-panel";
 import { useStationDashboardQuery } from "@/hooks/use-dashboard-data";
 import { cn } from "@/lib/utils";
@@ -385,6 +386,16 @@ export default function DashboardPage() {
 
             {/* Crowd-Aware Recommendation Panel */}
             {activeTrain && <RecommendationPanel snapshot={activeTrain} />}
+
+            {/* Statistical Crowd Forecast Panel */}
+            <ForecastPanel
+              line={selectedLine}
+              stationCode={activeStation.code}
+              direction={selectedDirection}
+              serviceType={selectedServiceType}
+              useDemoAdapter={useDemoAdapter}
+              upcomingTrains={data.upcomingTrains}
+            />
 
             {/* Platform Congestion + Upcoming Trains */}
             <div className="grid gap-6 lg:grid-cols-12">
