@@ -289,27 +289,34 @@ export function CountUpNumber({
 }) {
   const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: "some" });
   const motionVal = useMotionValue(0);
-  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || value === 0) {
       setDisplay(value);
       return;
     }
     if (!isInView) return;
+    setDisplay(0);
+    motionVal.set(0);
     const controls = animate(motionVal, value, {
-      duration: 0.9,
+      duration: 0.75,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => setDisplay(Math.round(latest)),
+      onComplete: () => setDisplay(value),
     });
-    return () => controls.stop();
+    const fallbackTimer = window.setTimeout(() => setDisplay(value), 900);
+    return () => {
+      controls.stop();
+      window.clearTimeout(fallbackTimer);
+    };
   }, [isInView, motionVal, reducedMotion, value]);
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
-      {display}
+      {reducedMotion ? value : display}
       {suffix}
     </span>
   );

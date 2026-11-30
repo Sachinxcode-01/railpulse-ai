@@ -37,9 +37,9 @@ export function LandingFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/design-system" className="hover:text-(--rp-accent)">
-                  Design System Lab
-                </Link>
+                  <Link href="/planner" className="hover:text-(--rp-accent)">
+                    Crowd-Aware Journey Planner
+                  </Link>
               </li>
             </ul>
           </div>

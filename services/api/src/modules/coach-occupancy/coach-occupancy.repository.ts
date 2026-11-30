@@ -23,6 +23,7 @@ export function filterExpiredObservations(
 
     const expiredByTimestamp = !Number.isNaN(expiresAtMs) && expiresAtMs <= nowMs;
     const expiredByAge =
+      coach.source !== "demo_simulation" &&
       coach.informationKind !== "simulated" &&
       !Number.isNaN(updatedAtMs) &&
       nowMs - updatedAtMs > maxAgeMs;

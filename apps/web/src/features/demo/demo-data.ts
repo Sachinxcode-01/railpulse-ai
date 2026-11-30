@@ -35,7 +35,11 @@ function buildDemoCoaches(scores: readonly (number | null)[], timestamp: string)
   });
 }
 
-const DEMO_TIMESTAMP = "2026-11-29T15:30:00.000Z";
+export function getDemoSimulationTimestamp(offsetMinutes = 2): string {
+  return new Date(Date.now() - offsetMinutes * 60_000).toISOString();
+}
+
+const DEMO_TIMESTAMP = getDemoSimulationTimestamp(2);
 
 export const DEMO_TRAIN_SNAPSHOTS: readonly TrainRadarSnapshot[] = [
   {

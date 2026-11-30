@@ -163,7 +163,7 @@ export function AuthPortal() {
       {/* Header */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <MonoLabel>PHASE 14 · AMAZON COGNITO &amp; SECURITY</MonoLabel>
+          <MonoLabel>COMMUTER ACCOUNT &amp; PRIVACY</MonoLabel>
           <span className="rounded border border-crowd-low/40 bg-crowd-low/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-crowd-low">
             MINIMAL PII · EMAIL ONLY
           </span>

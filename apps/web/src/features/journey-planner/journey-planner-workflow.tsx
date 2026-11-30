@@ -59,22 +59,22 @@ const COMPARISON_MODES: readonly {
   label: string;
   description: string;
 }[] = [
-  {
-    value: "fastest",
-    label: "Fastest",
-    description: "Fewest stops & transfers in verified corridor topology",
-  },
-  {
-    value: "less_crowded",
-    label: "Less Crowded",
-    description: "Lowest estimated boarding congestion",
-  },
-  {
-    value: "balanced",
-    label: "Balanced",
-    description: "Combined stop count, transfer & crowd trade-off",
-  },
-];
+    {
+      value: "fastest",
+      label: "Fastest",
+      description: "Fewest stops & transfers in verified corridor topology",
+    },
+    {
+      value: "less_crowded",
+      label: "Less Crowded",
+      description: "Lowest estimated boarding congestion",
+    },
+    {
+      value: "balanced",
+      label: "Balanced",
+      description: "Combined stop count, transfer & crowd trade-off",
+    },
+  ];
 
 const ALL_CATEGORIES: readonly CoachCategory[] = [
   "general",
@@ -183,7 +183,7 @@ export function JourneyPlannerWorkflow() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <MonoLabel>PHASE 13 · CROWD-AWARE JOURNEY PLANNER</MonoLabel>
+            <MonoLabel>CROWD-AWARE JOURNEY PLANNER</MonoLabel>
             <span
               className={cn(
                 "rounded border px-2 py-0.5 font-mono text-[10px] font-semibold",

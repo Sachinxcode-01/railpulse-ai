@@ -427,11 +427,11 @@ export default function LandingPage() {
                     <SpotlightCard className="h-full rounded-lg">
                       <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
                         <div className="flex items-center justify-between">
-                          <MonoLabel>GENERAL · COACH 8</MonoLabel>
+                          <MonoLabel>GENERAL · COACH 11</MonoLabel>
                           <CrowdBadge level="low" densityScore={24} size="sm" />
                         </div>
                         <Text variant="muted" className="text-xs">
-                          Comparatively lighter than adjacent FOB-aligned Coaches 2 and 3.
+                          Comparatively lighter doorway density than FOB-aligned Coaches 2 and 4.
                         </Text>
                         <ConfidenceIndicator confidence={0.89} compact />
                       </Panel>
@@ -448,7 +448,7 @@ export default function LandingPage() {
                           <CrowdBadge level="moderate" densityScore={46} size="sm" />
                         </div>
                         <Text variant="muted" className="text-xs">
-                          Moderate doorway queue; standing space available inside.
+                          Moderate visible doorway queue; compare with Coach 3 Ladies if accessible.
                         </Text>
                         <ConfidenceIndicator confidence={0.81} compact />
                       </Panel>
@@ -461,7 +461,7 @@ export default function LandingPage() {
                     <SpotlightCard className="h-full rounded-lg">
                       <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
                         <div className="flex items-center justify-between">
-                          <MonoLabel>FIRST CLASS · COACH 6</MonoLabel>
+                          <MonoLabel>FIRST CLASS · COACH 5</MonoLabel>
                           <CrowdBadge level="high" densityScore={74} size="sm" />
                         </div>
                         <Text variant="muted" className="text-xs">
@@ -694,10 +694,10 @@ export default function LandingPage() {
                       Open Guest Demo
                     </Link>
                     <Link
-                      href="/design-system"
+                      href="/planner"
                       className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-(--rp-border) bg-(--rp-bg-elevated) px-4 text-sm font-medium text-(--rp-text-muted) transition-colors hover:text-(--rp-text)"
                     >
-                      Design System
+                      Journey Planner
                     </Link>
                   </div>
                 </div>

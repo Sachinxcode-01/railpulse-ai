@@ -130,12 +130,12 @@ export function AdminAnalyticsDashboard() {
       setOverview((prev) =>
         prev
           ? {
-              ...prev,
-              moderationQueue: prev.moderationQueue.map((r) =>
-                r.reportId === reportId ? { ...r, moderationStatus: record.newStatus } : r,
-              ),
-              recentAuditLogs: [record, ...prev.recentAuditLogs],
-            }
+            ...prev,
+            moderationQueue: prev.moderationQueue.map((r) =>
+              r.reportId === reportId ? { ...r, moderationStatus: record.newStatus } : r,
+            ),
+            recentAuditLogs: [record, ...prev.recentAuditLogs],
+          }
           : prev,
       );
       setModerationNotice(`Moderation action "${action}" logged to audit trail.`);
@@ -208,7 +208,7 @@ export function AdminAnalyticsDashboard() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <MonoLabel>PHASE 15 · OPERATIONS ANALYTICS</MonoLabel>
+            <MonoLabel>OPERATIONS ANALYTICS</MonoLabel>
             <span
               className={cn(
                 "rounded border px-2 py-0.5 font-mono text-[10px] font-semibold",

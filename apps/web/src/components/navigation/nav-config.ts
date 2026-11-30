@@ -1,4 +1,4 @@
-import { Activity, BarChart3, Camera, Compass, FlaskConical, Home, Layers, Lock, Map, Route } from "lucide-react";
+import { Activity, BarChart3, Camera, Compass, FlaskConical, Home, Lock, Map, Route } from "lucide-react";
 
 export const NAV_ITEMS = [
   {
@@ -49,13 +49,6 @@ export const NAV_ITEMS = [
     mobileLabel: "Demo",
     subtitle: "Isolated simulated 12-coach sandbox",
     icon: FlaskConical,
-  },
-  {
-    href: "/design-system",
-    label: "Design System",
-    mobileLabel: "System",
-    subtitle: "Tokens, primitives & rail telemetry UI",
-    icon: Layers,
   },
   {
     href: "/auth",

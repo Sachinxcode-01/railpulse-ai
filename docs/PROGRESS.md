@@ -475,3 +475,28 @@
 
 ### Blocked / Remaining Steps for Live AWS Account
 - **Live AWS Deployment & Public URL Verification Blocked Here**: `aws` CLI is not installed and no AWS account credentials or Amplify GitHub OAuth connection exist in this environment. Consequently, live `cdk deploy`, live Amplify Hosting provisioning, public HTTPS URL verification, and live Rekognition `DetectLabels` end-to-end execution must be run from an authenticated AWS environment using the steps in `README.md`.
+
+---
+
+## Production-Readiness & Hackathon-Submission Audit (Completed)
+
+### Phase A Fixes Implemented
+- **Landing Counters (`apps/web/src/components/motion/primitives.tsx`)**: Updated `CountUpNumber` to use `amount: "some"`, initialize with `value` fallback, and render `value` immediately under `prefers-reduced-motion`.
+- **Consistent Simulation Clock (`apps/web/src/features/demo/demo-data.ts`)**: Replaced hardcoded `"2026-11-29T15:30:00.000Z"` with `getDemoSimulationTimestamp(2)`.
+- **Stale Genuine Observation Expiry (`services/api/src/modules/coach-occupancy/coach-occupancy.repository.ts`)**: Enforced age-based expiry for all non-`demo_simulation` observations (`coach.source !== "demo_simulation" && coach.informationKind !== "simulated"`).
+- **Coach Category Alignment & Interior-Claim Removal (`packages/constants/src/index.ts`, `apps/web/src/app/page.tsx`)**: Aligned landing Smart Coach Recommendation cards to the 12-coach layout (`GENERAL · COACH 11`, `LADIES · COACH 10`, `FIRST CLASS · COACH 5`), removed interior seating/standing claims from `CROWD_LEVEL_META` and landing cards, replaced internal `/design-system` links in `nav-config.ts`, `landing-footer.tsx`, and `page.tsx` CTA, and replaced `PHASE 13/14/15` developer prefixes with commuter-friendly titles.
+- **Submission Package (`docs/SUBMISSION.md`)**: Prepared complete idea brief, build summary, AWS usage table, testing evidence, data limitations, <3-minute demo script, and submission checklist.
+
+### Verified
+- `pnpm lint`: passed (`0` errors).
+- `pnpm typecheck`: passed across all workspace packages.
+- `pnpm test`: passed (`15` test files, `55` tests).
+- `pnpm build`: passed (`apps/web` 14/14 static pages).
+- `pnpm --filter @railpulse/infrastructure synth -- --context stage=prod`: passed.
+- `pnpm exec playwright test --workers=2`: passed (`14/14` Chromium E2E tests in `29.9s`).
+- Live Amplify URL (`https://main.dfdjk80jq0wgd.amplifyapp.com/`): verified HTTP `200` on `/`, `/dashboard`, `/planner`, `/scanner`, `/demo`, `/auth`, `/admin`, `/manifest.webmanifest`, and `/sw.js`.
+- `pnpm audit --audit-level=high`: reported `10` dependency vulnerabilities (`5` moderate, `3` high, `2` critical — including `zod` and `next`/`postcss` advisories) documented for planned major-version upgrades.
+
+### Unresolved Blockers
+- **AWS CLI / Account Credentials Unavailable Locally**: Live `cdk deploy`, DynamoDB/S3/Rekognition/Cognito/CloudWatch execution logs, and live S3 object deletion verification cannot be executed from this environment without AWS credentials.
+- **Lighthouse CLI Unavailable Locally**: `lighthouse` CLI is not installed in this environment, so numerical Lighthouse Performance/Accessibility/LCP/CLS/INP scores were not measured.
