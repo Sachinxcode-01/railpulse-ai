@@ -129,6 +129,44 @@ body {
   }
 }
 
+@keyframes rp-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rp-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.rp-gradient-text {
+  background: linear-gradient(120deg, #22d3ee 0%, #3b82f6 50%, #38bdf8 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rp-gradient-shift 6s ease infinite;
+}
+
+.rp-pulse-ring {
+  animation: rp-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .rp-skeleton-shimmer {
   background: linear-gradient(
     90deg,
@@ -150,7 +188,9 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .rp-skeleton-shimmer {
+  .rp-skeleton-shimmer,
+  .rp-gradient-text,
+  .rp-pulse-ring {
     animation: none !important;
   }
 }

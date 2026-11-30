@@ -146,7 +146,34 @@ export const PlatformCongestionZoneSchema = z.object({
   crowdLevel: CrowdLevelSchema,
   densityScore: z.number().min(0).max(100).nullable(),
   hasFobAccess: z.boolean(),
+  reportCount: z.number().int().min(0).default(0),
+  confidence: z.number().min(0).max(1).default(0),
+  updatedAtIso: z.string().datetime().optional(),
+  informationKind: InformationKindSchema.default("simulated"),
 });
+
+export const StationWideReliabilitySchema = z.enum([
+  "none",
+  "partial_single_zone",
+  "sparse",
+  "multi_zone",
+]);
+
+export const PlatformHeatmapResponseSchema = z.object({
+  stationCode: z.string().min(2),
+  line: RailwayLineSchema,
+  zoneCount: z.union([z.literal(9), z.literal(12), z.literal(15)]),
+  observedZoneCount: z.number().int().min(0),
+  coverageRatio: z.number().min(0).max(1),
+  stationWideReliability: StationWideReliabilitySchema,
+  isSchematicDiagram: z.literal(true),
+  isDemoData: z.boolean(),
+  zones: z.array(PlatformCongestionZoneSchema),
+  updatedAtIso: z.string().datetime(),
+  methodologyNote: z.string().min(1),
+});
+
+export type PlatformHeatmapResponse = z.infer<typeof PlatformHeatmapResponseSchema>;
 
 export const StationDashboardResponseSchema = z.object({
   line: RailwayLineSchema,

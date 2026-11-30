@@ -76,6 +76,7 @@ export {
 export {
   handleGetPlatformHeatmap,
   buildMockPlatformHeatmap,
+  buildAggregatedPlatformHeatmap,
 } from "./modules/platform-heatmaps/platform-heatmaps.handler";
 export {
   handleGetRecommendations,

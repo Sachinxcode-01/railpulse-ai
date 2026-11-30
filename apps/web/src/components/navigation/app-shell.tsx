@@ -273,28 +273,30 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile / Tablet Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
       >
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
-                active
-                  ? "text-(--rp-accent)"
-                  : "text-(--rp-text-muted) hover:text-(--rp-text)",
-              )}
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              <span className="truncate">{item.mobileLabel}</span>
-            </Link>
-          );
-        })}
+          {
+            NAV_ITEMS.slice(0, 5).map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
+                    active
+                      ? "text-(--rp-accent)"
+                      : "text-(--rp-text-muted) hover:text-(--rp-text)",
+                  )}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="truncate">{item.mobileLabel}</span>
+                </Link>
+              );
+            })
+          }
       </nav>
 
       {/* Mobile / Tablet Slide-over Drawer */}

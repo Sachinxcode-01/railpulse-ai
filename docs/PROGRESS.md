@@ -241,3 +241,46 @@
 
 ### Remaining Limitations (Phase 09)
 - Live DynamoDB conditional writes and snapshot updates in `DynamoDbCrowdReportsRepository` require deploying the CDK stack; local dev and tests use `InMemoryCrowdReportsRepository` and explicit Demo Adapter isolation.
+
+---
+
+## Phase 10: Interactive Platform Heatmaps (Completed)
+
+### Implemented
+- **Heatmap Contracts & Backend Aggregation (`packages/contracts`, `services/api`)**:
+  - Extended `PlatformCongestionZoneSchema` with `reportCount`, `confidence`, `updatedAtIso`, and `informationKind`, and added `PlatformHeatmapResponseSchema` (`stationWideReliability`, `observedZoneCount`, `coverageRatio`, `isSchematicDiagram: true`).
+  - Connected `handleGetPlatformHeatmap` (`services/api/src/modules/platform-heatmaps/platform-heatmaps.handler.ts`) to `CrowdReportsRepository` (`buildAggregatedPlatformHeatmap`), supporting configurable `9`, `12`, and `15` zones while keeping unobserved zones `unknown` (`densityScore: null`) and flagging `partial_single_zone` when only 1 zone has been observed.
+- **Complementary Visualizations (`/heatmaps`)**:
+  - **Geographic Station Crowd Map** (`apps/web/src/features/heatmaps/station-crowd-map.tsx`): Leaflet + GeoJSON map with mobile-friendly `+` / `-` / `Reset` touch zoom controls and station crowd markers (`Unknown` `#64748B` when insufficient coverage).
+  - **Platform-Zone Schematic Heatmap** (`apps/web/src/features/heatmaps/platform-schematic-heatmap.tsx`): Interactive SVG/CSS schematic with `9/12/15` configurable zones, mobile zoom controls (`100%`/`125%`/`150%`), smooth density transitions, explicit `SCHEMATIC DIAGRAM · NOT A PHYSICAL FLOORPLAN` banner, single-zone partial coverage warning, and interactive Zone Inspector.
+  - Built `apps/web/src/app/heatmaps/page.tsx`, `apps/web/src/services/heatmap-api.ts`, and `apps/web/src/hooks/use-platform-heatmap.ts`, and wired `/heatmaps` into `AppShell` (`nav-config.ts`).
+
+### Verified
+- `pnpm --filter @railpulse/api build` & `pnpm --filter @railpulse/infrastructure synth` passed.
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`35/35` Vitest unit tests, including `tests/unit/platform-heatmaps.test.ts`).
+- `pnpm build` passed (all 11 Next.js static routes, `/heatmaps` at 6.61 kB).
+- `pnpm exec playwright test --workers=2` passed (`12/12` Chromium tests in 22.3s, including `/heatmaps` geographic map, schematic heatmap, and single-zone honesty check).
+
+### Remaining Limitations (Phase 10)
+- Live backend heatmap queries require deploying the CDK stack; local dev and tests use `InMemoryCrowdReportsRepository` and explicit Demo Adapter presets (`Multi-Zone` and `1-Zone Only`).
+
+---
+
+## Landing Page Visual & Motion Upgrade (Completed)
+
+### Implemented
+- **Hero Background Image & Cinematic Stage**:
+  - Generated and added `apps/web/public/images/hero-railpulse.jpg` (twilight Mumbai suburban railway platform with electric cyan and blue train light trails).
+  - Upgraded the hero section in `apps/web/src/app/page.tsx` with `next/image` (`priority`, `fill`, `sizes="100vw"`), `ParallaxHeroMedia` scroll parallax, multi-layer Midnight atmospheric scrims, ambient glow orbs, pulsing live-status beacon, animated gradient headline (`.rp-gradient-text`), glassmorphic `HeroNetworkPanel` wrapper, and corridor telemetry strip (`WR`, `CR`, `HR`, `TH`).
+- **Motion Primitives & CSS Animations**:
+  - Extended `apps/web/src/components/motion/primitives.tsx` with `ScrollProgressBar`, `RevealOnScroll`, `ParallaxHeroMedia`, and `onScroll` support on `StaggerGroup`, all respecting `useReducedMotion()`.
+  - Added `.rp-gradient-text` and `.rp-pulse-ring` keyframes in `apps/web/src/app/globals.css` with `prefers-reduced-motion` overrides.
+  - Added missing `confidence`, `informationKind`, and `reportCount` fields to `platformZones` in `apps/web/src/features/demo/demo-adapter.ts` so `next build` typechecking passes cleanly.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`9` test files, `35` Vitest unit tests).
+- `pnpm build` passed across all workspace packages (`apps/web` static build: 11/11 pages, `/` at `13.4 kB`).

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("RailPulse AI Foundation & Design System", () => {
   test("landing page renders hero, primary CTAs, and interactive demos", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "See the Crowd Before You Board.",
     );
@@ -20,7 +20,7 @@ test.describe("RailPulse AI Foundation & Design System", () => {
   test("guest demo page renders isolated 12-coach radar, 15-coach switch, and detail drawer", async ({
     page,
   }) => {
-    await page.goto("/demo");
+    await page.goto("/demo", { waitUntil: "networkidle" });
     await expect(page.getByText("Guest Demonstration Environment")).toBeVisible();
     await expect(page.getByRole("button", { name: /Coach 8/i })).toBeVisible();
 
@@ -115,16 +115,30 @@ test.describe("RailPulse AI Foundation & Design System", () => {
     await expect(page.getByText(/Quality Assessment: INADEQUATE/i)).toBeVisible();
   });
 
-    test("report page submits isolated simulated observation with confirmation", async ({
+  test("report page submits isolated simulated observation with confirmation", async ({
+    page,
+  }) => {
+    await page.goto("/report");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Submit Crowd Observation",
+    );
+    await page.getByRole("button", { name: /Enable Demo Adapter/i }).click();
+    await page.getByRole("button", { name: /Confirm & Submit Report/i }).click();
+    await expect(page.getByText(/Report Confirmed/i)).toBeVisible();
+  });
+
+    test("heatmaps page renders geographic map, schematic heatmap, and single-zone honesty warning", async ({
       page,
     }) => {
-      await page.goto("/report");
+      await page.goto("/heatmaps");
       await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "Submit Crowd Observation",
+        "Interactive Platform Heatmaps",
       );
-      await page.getByRole("button", { name: /Enable Demo Adapter/i }).click();
-      await page.getByRole("button", { name: /Confirm & Submit Report/i }).click();
-      await expect(page.getByText(/Report Confirmed/i)).toBeVisible();
+      await expect(page.getByText(/SCHEMATIC DIAGRAM · NOT A PHYSICAL FLOORPLAN/i)).toBeVisible();
+
+      await page.getByRole("button", { name: /Load Demo Adapter/i }).click();
+      await page.getByRole("button", { name: "1-Zone Only" }).click();
+      await expect(page.getByText(/Partial Coverage \(1\/12 zones observed\)/i)).toBeVisible();
     });
 
     for (const width of [360, 768, 1024, 1440]) {

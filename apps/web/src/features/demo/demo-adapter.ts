@@ -48,6 +48,9 @@ export function getDemoStationDashboard(
     zoneNumber: coach.coachNumber,
     crowdLevel: coach.crowdLevel,
     densityScore: coach.densityScore,
+    confidence: coach.confidence,
+    informationKind: "simulated",
+    reportCount: coach.reportCount ?? 0,
     hasFobAccess: FOB_ZONES.has(coach.coachNumber),
   }));
 
