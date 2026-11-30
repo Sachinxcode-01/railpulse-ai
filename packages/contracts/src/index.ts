@@ -455,3 +455,129 @@ export type ForecastEvaluationMetrics = z.infer<typeof ForecastEvaluationMetrics
 export type TrainForecastItem = z.infer<typeof TrainForecastItemSchema>;
 export type StationForecastResponse = z.infer<typeof StationForecastResponseSchema>;
 
+export const DeparturePeriodSchema = z.enum([
+  "now",
+  "morning_peak",
+  "midday",
+  "evening_peak",
+  "late_night",
+]);
+
+export const TravelPreferenceSchema = z.enum([
+  "balanced",
+  "fastest",
+  "less_crowded",
+  "minimal_transfers",
+  "accessible",
+]);
+
+export const JourneyComparisonModeSchema = z.enum([
+  "fastest",
+  "less_crowded",
+  "balanced",
+]);
+
+export const JourneyPlanRequestSchema = z.object({
+  originStationCode: z.string().min(2).max(10),
+  destinationStationCode: z.string().min(2).max(10),
+  departurePeriod: DeparturePeriodSchema.default("now"),
+  preference: TravelPreferenceSchema.default("balanced"),
+  eligibleCategories: z.array(CoachCategorySchema).min(1).default(["general"]),
+  comparisonMode: JourneyComparisonModeSchema.default("balanced"),
+  isSimulated: z.boolean().default(false),
+});
+
+export const JourneyAlternativeTrainOptionSchema = z.object({
+  serviceType: ServiceTypeSchema,
+  label: z.string().min(1),
+  estimatedCrowdLevel: CrowdLevelSchema,
+  estimatedDensityScore: z.number().min(0).max(100).nullable(),
+  scheduleNote: z.string().min(1),
+});
+
+export const DataFreshnessStatusSchema = z.enum([
+  "fresh",
+  "aging",
+  "stale",
+  "offline",
+]);
+
+export type DataFreshnessStatus = z.infer<typeof DataFreshnessStatusSchema>;
+
+export const JourneyLegSchema = z.object({
+  legIndex: z.number().int().min(1),
+  line: RailwayLineSchema,
+  lineName: z.string().min(1),
+  direction: DirectionSchema,
+  fromStationCode: z.string().min(2),
+  fromStationName: z.string().min(1),
+  toStationCode: z.string().min(2),
+  toStationName: z.string().min(1),
+  intermediateStationCodes: z.array(z.string().min(2)),
+  stopCount: z.number().int().min(1),
+  estimatedCrowdLevel: CrowdLevelSchema,
+  estimatedDensityScore: z.number().min(0).max(100).nullable(),
+  confidence: z.number().min(0).max(1),
+  freshnessStatus: DataFreshnessStatusSchema,
+  informationKind: InformationKindSchema,
+  observationCount: z.number().int().min(0),
+  recommendedCoachCategory: CoachCategorySchema,
+  recommendedCoachNumbers: z.array(z.number().int().min(1).max(15)),
+  alternativeTrainOptions: z.array(JourneyAlternativeTrainOptionSchema),
+});
+
+export const JourneyScheduleVerificationSchema = z.object({
+  verifiedDepartureTime: z.null(),
+  verifiedDurationMinutes: z.null(),
+  liveAvailabilityVerified: z.literal(false),
+  scheduleNote: z.string().min(1),
+});
+
+export const JourneyAlternativeSchema = z.object({
+  journeyId: z.string().min(1),
+  comparisonTags: z.array(JourneyComparisonModeSchema),
+  totalStops: z.number().int().min(1),
+  transferCount: z.number().int().min(0),
+  interchangeStations: z.array(
+    z.object({
+      code: z.string().min(2),
+      name: z.string().min(1),
+      nameMr: z.string().min(1),
+    }),
+  ),
+  legs: z.array(JourneyLegSchema).min(1),
+  overallCrowdLevel: CrowdLevelSchema,
+  overallDensityScore: z.number().min(0).max(100).nullable(),
+  overallConfidence: z.number().min(0).max(1),
+  freshnessStatus: DataFreshnessStatusSchema,
+  informationKind: InformationKindSchema,
+  scheduleVerification: JourneyScheduleVerificationSchema,
+  recommendationExplanation: z.string().min(1),
+  balancedScore: z.number(),
+});
+
+export const JourneyPlanResponseSchema = z.object({
+  originStationCode: z.string().min(2),
+  destinationStationCode: z.string().min(2),
+  departurePeriod: DeparturePeriodSchema,
+  preference: TravelPreferenceSchema,
+  eligibleCategories: z.array(CoachCategorySchema).min(1),
+  activeComparisonMode: JourneyComparisonModeSchema,
+  isRouteSupported: z.boolean(),
+  unsupportedReason: z.string().nullable(),
+  alternatives: z.array(JourneyAlternativeSchema),
+  isDemoData: z.boolean(),
+  honestyNotice: z.string().min(1),
+  updatedAtIso: z.string().datetime(),
+});
+
+export type DeparturePeriod = z.infer<typeof DeparturePeriodSchema>;
+export type TravelPreference = z.infer<typeof TravelPreferenceSchema>;
+export type JourneyComparisonMode = z.infer<typeof JourneyComparisonModeSchema>;
+export type JourneyPlanRequest = z.infer<typeof JourneyPlanRequestSchema>;
+export type JourneyAlternativeTrainOption = z.infer<typeof JourneyAlternativeTrainOptionSchema>;
+export type JourneyLeg = z.infer<typeof JourneyLegSchema>;
+export type JourneyScheduleVerification = z.infer<typeof JourneyScheduleVerificationSchema>;
+export type JourneyAlternative = z.infer<typeof JourneyAlternativeSchema>;
+export type JourneyPlanResponse = z.infer<typeof JourneyPlanResponseSchema>;
+

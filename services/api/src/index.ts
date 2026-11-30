@@ -101,4 +101,10 @@ export {
   MIN_HISTORICAL_OBSERVATIONS,
   type HistoricalCrowdPoint,
 } from "./modules/predictions/forecast-engine";
+export {
+  planCrowdAwareJourneys,
+} from "./modules/journey-planner/journey-planner.engine";
+export {
+  handlePlanJourney,
+} from "./modules/journey-planner/journey-planner.handler";
 export { handler, routeApiRequest } from "./handlers/lambda-router";

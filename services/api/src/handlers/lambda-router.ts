@@ -14,6 +14,7 @@ import {
   listMockReports,
 } from "../modules/crowd-reports/crowd-reports.handler";
 import { handleHealthCheck } from "../modules/health/health.handler";
+import { handlePlanJourney } from "../modules/journey-planner/journey-planner.handler";
 import { buildMockPlatformHeatmap, handleGetPlatformHeatmap } from "../modules/platform-heatmaps/platform-heatmaps.handler";
 import { buildMockPredictions, handleGetPredictions } from "../modules/predictions/predictions.handler";
 import { handleListLines, handleListStations } from "../modules/railway-services/railway-services.handler";
@@ -131,6 +132,9 @@ export async function routeApiRequest(ctx: ApiRequestContext): Promise<HttpRespo
   }
   if (method === "POST" && path === "/v1/scanner/analyze") {
     return handleAnalyzeScannerImage(ctx);
+  }
+  if (method === "POST" && path === "/v1/journeys/plan") {
+    return handlePlanJourney(ctx);
   }
 
   const stationDashboardMatch = /^\/v1\/stations\/([^/]+)\/dashboard$/.exec(path);

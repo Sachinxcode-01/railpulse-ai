@@ -335,3 +335,24 @@
 - `pnpm typecheck` passed across all workspace packages.
 - `pnpm test` passed (`11` test files, `41` Vitest unit tests).
 - `pnpm build` passed across all workspace packages (`apps/web` static build: 11/11 pages, `/` at `13.6 kB`).
+
+---
+
+## Phase 13: Crowd-Aware Journey Planner (Completed)
+
+### Implemented
+- **Journey Planner Contracts (`packages/contracts/src/index.ts`)**:
+  - Added `DeparturePeriodSchema`, `TravelPreferenceSchema`, `JourneyComparisonModeSchema`, `JourneyPlanRequestSchema`, `JourneyAlternativeTrainOptionSchema`, `JourneyLegSchema`, `JourneyScheduleVerificationSchema`, `JourneyAlternativeSchema`, `JourneyPlanResponseSchema`, and `DataFreshnessStatusSchema`.
+  - Enforced `verifiedDepartureTime: null`, `verifiedDurationMinutes: null`, and `liveAvailabilityVerified: false` in `JourneyScheduleVerificationSchema` so departure times, travel durations, and live train availability are never fabricated.
+- **Backend Route Graph & API (`services/api/src/modules/journey-planner/`)**:
+  - Built `planCrowdAwareJourneys` in `journey-planner.engine.ts` strictly over `CORRIDOR_ROUTES` and `MUMBAI_STATIONS` (`WR`, `CR`, `HR`, `TH`), supporting direct and multi-leg interchange routes, 3 comparison modes (`fastest`, `less_crowded`, `balanced`), eligible coach category recommendations, alternative train options (`Fast` / `Semi-Fast` / `Slow`), and time-decayed observation aggregation.
+  - Built `handlePlanJourney` in `journey-planner.handler.ts`, wired `POST /v1/journeys/plan` in `lambda-router.ts`, and exported from `services/api/src/index.ts`.
+- **Frontend Journey Planner (`/planner`)**:
+  - Added `/planner` (`Journey Planner`) to `apps/web/src/components/navigation/nav-config.ts` and `apps/web/src/app/planner/page.tsx`.
+  - Built `JourneyPlannerWorkflow` (`apps/web/src/features/journey-planner/journey-planner-workflow.tsx`), `AnimatedRouteViz` (`apps/web/src/features/journey-planner/animated-route-viz.tsx` with `prefers-reduced-motion` support), and `planner-client.ts`.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`12` test files, `46` Vitest unit tests, including 5 new tests in `tests/unit/journey-planner.test.ts`).
+- `pnpm build` passed across all workspace packages (`apps/web` static build: 12/12 pages, `/planner` at `8.67 kB`).
