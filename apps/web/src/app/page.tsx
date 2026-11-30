@@ -46,7 +46,6 @@ import {
   CountUpNumber,
   InteractiveSurface,
   KineticHeadline,
-  ParallaxHeroMedia,
   RevealOnScroll,
   ScrollProgressBar,
   SpotlightCard,
@@ -156,22 +155,23 @@ export default function LandingPage() {
       {/* 1. Premium Responsive Glassmorphic Navigation */}
       <LandingHeader />
 
-      {/* 2. Full-Bleed Cinematic Hero with Background Image, Parallax & Kinetic Choreography */}
+      {/* 2. Cinematic Hero with Background Image & Kinetic Choreography */}
       <section
         id="network"
         aria-label="Hero and Mumbai railway network visualization"
         className="relative overflow-hidden border-b border-(--rp-border) bg-midnight text-ice-white"
       >
-        <ParallaxHeroMedia className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
             src="/images/hero-railpulse.jpg"
             alt="Twilight view of a modern Mumbai suburban railway platform with electric cyan and blue train light trails"
             fill
             priority
+            quality={82}
             sizes="100vw"
             className="object-cover object-center opacity-70"
           />
-        </ParallaxHeroMedia>
+        </div>
 
         <div
           aria-hidden="true"
@@ -186,20 +186,14 @@ export default function LandingPage() {
           className="rp-grid-bg pointer-events-none absolute inset-0 opacity-40"
         />
 
-        {/* Single Focal Ambient Radar Scanline Sweep */}
+  {/* Controlled Atmospheric Lighting */ }
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-electric-cyan/12 blur-3xl"
+  />
         <div
           aria-hidden="true"
-          className="rp-scan-sweep pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-transparent via-electric-cyan/10 to-transparent"
-        />
-
-        {/* Ambient Glow Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-electric-cyan/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 -bottom-24 h-96 w-96 rounded-full bg-electric-blue/15 blur-3xl"
+          className="pointer-events-none absolute right-0 -bottom-24 h-96 w-96 rounded-full bg-digital-violet/12 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8 lg:pt-20 lg:pb-16">
@@ -234,20 +228,20 @@ export default function LandingPage() {
                   <div className="flex flex-wrap gap-3 pt-1">
                     <Link
                       href="/dashboard"
-                      className="group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-electric-cyan px-6 text-sm font-semibold text-midnight shadow-[0_0_24px_rgba(34,211,238,0.35)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_0_32px_rgba(34,211,238,0.5)]"
+                      className="group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-electric-cyan px-6 text-sm font-semibold text-midnight shadow-[0_0_24px_rgba(0,217,245,0.28)] transition-[transform,background-color,box-shadow] duration-150 hover:-translate-y-0.5 hover:bg-cyan-300"
                     >
-                      <span>Explore Live Radar</span>
+                      <span>Explore Crowd Radar</span>
                       <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
                         aria-hidden="true"
                       />
                     </Link>
                     <a
                       href="#scanner-demo"
-                      className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-deep-navy/75 px-6 text-sm font-semibold text-ice-white backdrop-blur-md transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-electric-cyan/60 hover:bg-surface/85"
+                      className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-deep-navy/80 px-6 text-sm font-semibold text-ice-white backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:-translate-y-0.5 hover:border-electric-cyan/60 hover:bg-surface/90"
                     >
                       <Camera className="h-4 w-4 text-electric-cyan" aria-hidden="true" />
-                      <span>Try AI Crowd Scanner</span>
+                      <span>Scan Your Surroundings</span>
                     </a>
                   </div>
                 </StaggerItem>
@@ -317,244 +311,197 @@ export default function LandingPage() {
             </div>
           </RevealOnScroll>
         </div>
-      </section>
+      </section >
 
-      <main className="mx-auto max-w-7xl space-y-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        {/* 4. Verified Problem & Social Impact — Spotlight Bento Grid */}
-        <section id="impact" aria-label="Problem and social impact" className="space-y-8">
-          <RevealOnScroll className="max-w-2xl space-y-2">
-            <MonoLabel>COMMUTER CHALLENGE</MonoLabel>
-            <Heading as="h2" size="lg">
-              Designed for Everyday Suburban Boarding Reality
-            </Heading>
-            <Text variant="muted">
-              Mumbai suburban trains carry dense daily commuter flows across four major corridors.
-              RailPulse AI focuses on practical, honest pre-boarding clarity—without fabricated
-              metrics or overclaimed predictions.
-            </Text>
-          </RevealOnScroll>
+    <main className="mx-auto max-w-7xl space-y-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      {/* 4. Verified Problem & Social Impact — Spotlight Bento Grid */}
+      <section id="impact" aria-label="Problem and social impact" className="space-y-8">
+        <RevealOnScroll className="max-w-2xl space-y-2">
+          <MonoLabel>COMMUTER CHALLENGE</MonoLabel>
+          <Heading as="h2" size="lg">
+            Designed for Everyday Suburban Boarding Reality
+          </Heading>
+          <Text variant="muted">
+            Mumbai suburban trains carry dense daily commuter flows across four major corridors.
+            RailPulse AI focuses on practical, honest pre-boarding clarity—without fabricated
+            metrics or overclaimed predictions.
+          </Text>
+        </RevealOnScroll>
 
-          <StaggerGroup onScroll className="grid gap-5 md:grid-cols-3">
-            {PROBLEM_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <StaggerItem key={card.title}>
-                  <InteractiveSurface className="h-full">
-                    <SpotlightCard className="h-full rounded-xl">
-                      <Card variant="interactive" className="h-full p-6">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-(--rp-accent)/25 bg-(--rp-accent-soft)">
-                            <Icon className="h-5 w-5 text-(--rp-accent)" aria-hidden="true" />
-                          </div>
-                          <span className="font-mono text-[10px] font-semibold tracking-wider text-(--rp-text-subtle)">
-                            {card.tag}
-                          </span>
-                        </div>
-                        <h3 className="mt-4 font-display text-base font-bold text-(--rp-text)">
-                          {card.title}
-                        </h3>
-                        <Text variant="muted" className="mt-2 text-xs leading-relaxed">
-                          {card.body}
-                        </Text>
-                      </Card>
-                    </SpotlightCard>
-                  </InteractiveSurface>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGroup>
-        </section>
-
-        {/* 5. Interactive 12-Coach Radar Demonstration */}
-        <section
-          id="radar-demo"
-          aria-label="Interactive 12-coach radar demonstration"
-          className="space-y-6"
-        >
-          <RevealOnScroll className="max-w-2xl space-y-2">
-            <MonoLabel>INTERACTIVE DEMONSTRATION</MonoLabel>
-            <Heading as="h2" size="lg">
-              12-Coach Comparative Crowd Radar
-            </Heading>
-            <Text variant="muted">
-              Switch corridors and inspect individual coaches below. Every dataset in this preview is
-              clearly marked as isolated guest demonstration data.
-            </Text>
-          </RevealOnScroll>
-
-          <RevealOnScroll delay={0.08}>
-            <RadarDemoSection />
-          </RevealOnScroll>
-        </section>
-
-        {/* 6. AI Crowd Scanner Demonstration */}
-        <section id="scanner-demo" aria-label="AI crowd scanner demonstration" className="space-y-5">
-          <RevealOnScroll>
-            <ScannerDemoSection />
-          </RevealOnScroll>
-        </section>
-
-        {/* 7. Platform Heatmap Preview & 8. Smart Coach Recommendation Preview */}
-        <section
-          id="heatmap-demo"
-          aria-label="Platform heatmap and smart recommendations"
-          className="space-y-6"
-        >
-          <RevealOnScroll>
-            <PlatformHeatmapPreview />
-          </RevealOnScroll>
-
-          <RevealOnScroll delay={0.08}>
-            <Card className="p-5 sm:p-6">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-crowd-moderate/40 bg-crowd-moderate/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-crowd-moderate">
-                      DEMONSTRATION PREVIEW
-                    </span>
-                    <MonoLabel>SMART COACH RECOMMENDATION</MonoLabel>
-                  </div>
-                  <Heading as="h3" size="md" className="mt-2">
-                    Category-Aware Boarding Guidance
-                  </Heading>
-                </div>
-                <FreshnessIndicator status="fresh" label="DEMO SNAPSHOT" />
-              </div>
-
-              <StaggerGroup onScroll className="grid gap-4 md:grid-cols-3">
-                <StaggerItem>
-                  <InteractiveSurface className="h-full">
-                    <SpotlightCard className="h-full rounded-lg">
-                      <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
-                        <div className="flex items-center justify-between">
-                          <MonoLabel>GENERAL · COACH 11</MonoLabel>
-                          <CrowdBadge level="low" densityScore={24} size="sm" />
-                        </div>
-                        <Text variant="muted" className="text-xs">
-                          Comparatively lighter doorway density than FOB-aligned Coaches 2 and 4.
-                        </Text>
-                        <ConfidenceIndicator confidence={0.89} compact />
-                      </Panel>
-                    </SpotlightCard>
-                  </InteractiveSurface>
-                </StaggerItem>
-
-                <StaggerItem>
-                  <InteractiveSurface className="h-full">
-                    <SpotlightCard className="h-full rounded-lg">
-                      <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
-                        <div className="flex items-center justify-between">
-                          <MonoLabel>LADIES · COACH 10</MonoLabel>
-                          <CrowdBadge level="moderate" densityScore={46} size="sm" />
-                        </div>
-                        <Text variant="muted" className="text-xs">
-                          Moderate visible doorway queue; compare with Coach 3 Ladies if accessible.
-                        </Text>
-                        <ConfidenceIndicator confidence={0.81} compact />
-                      </Panel>
-                    </SpotlightCard>
-                  </InteractiveSurface>
-                </StaggerItem>
-
-                <StaggerItem>
-                  <InteractiveSurface className="h-full">
-                    <SpotlightCard className="h-full rounded-lg">
-                      <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
-                        <div className="flex items-center justify-between">
-                          <MonoLabel>FIRST CLASS · COACH 5</MonoLabel>
-                          <CrowdBadge level="high" densityScore={74} size="sm" />
-                        </div>
-                        <Text variant="muted" className="text-xs">
-                          Dense doorway cluster; consider Coach 9 First Class if available on rake.
-                        </Text>
-                        <ConfidenceIndicator confidence={0.76} compact />
-                      </Panel>
-                    </SpotlightCard>
-                  </InteractiveSurface>
-                </StaggerItem>
-              </StaggerGroup>
-            </Card>
-          </RevealOnScroll>
-        </section>
-
-        {/* 9. How RailPulse AI Works — Connected Animated Pipeline */}
-        <section id="how-it-works" aria-label="How RailPulse AI works" className="space-y-8">
-          <RevealOnScroll className="max-w-2xl space-y-2">
-            <MonoLabel>WORKFLOW PIPELINE</MonoLabel>
-            <Heading as="h2" size="lg">
-              How RailPulse AI Works
-            </Heading>
-          </RevealOnScroll>
-
-          <div className="relative">
-            <AnimatedLineDraw className="pointer-events-none absolute top-9 right-12 left-12 hidden h-px bg-linear-to-r from-(--rp-accent)/10 via-(--rp-accent)/60 to-(--rp-accent)/10 lg:block" />
-            <StaggerGroup onScroll className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_IT_WORKS_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <StaggerItem key={item.step}>
-                    <InteractiveSurface className="h-full">
-                      <SpotlightCard className="h-full rounded-xl">
-                        <Card variant="interactive" className="h-full p-5">
-                          <div className="flex items-center justify-between">
-                            <span className="rounded-md border border-(--rp-accent)/30 bg-(--rp-accent-soft) px-2 py-0.5 font-mono text-xs font-bold text-(--rp-accent)">
-                              STEP {item.step}
-                            </span>
-                            <Icon className="h-4 w-4 text-(--rp-text-muted)" aria-hidden="true" />
-                          </div>
-                          <h3 className="mt-4 font-display text-sm font-bold text-(--rp-text)">
-                            {item.title}
-                          </h3>
-                          <Text variant="muted" className="mt-1.5 text-xs leading-relaxed">
-                            {item.body}
-                          </Text>
-                        </Card>
-                      </SpotlightCard>
-                    </InteractiveSurface>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        {/* 10. AWS Technology Architecture */}
-        <section id="architecture" aria-label="AWS technology architecture" className="space-y-8">
-          <RevealOnScroll className="max-w-2xl space-y-2">
-            <MonoLabel>CLOUD ARCHITECTURE</MonoLabel>
-            <Heading as="h2" size="lg">
-              Built on Serverless AWS Infrastructure
-            </Heading>
-            <Text variant="muted">
-              Decoupled Next.js frontend, Zod-validated TypeScript Lambda services, ephemeral S3
-              frame processing, and AWS CDK infrastructure-as-code.
-            </Text>
-          </RevealOnScroll>
-
-          <StaggerGroup onScroll className="grid gap-4 sm:grid-cols-2">
-            {AWS_STACK.map((item) => {
-              const Icon = item.icon;
-              return (
-                <StaggerItem key={item.service}>
-                  <InteractiveSurface className="h-full">
-                    <SpotlightCard className="h-full rounded-xl">
-                      <Card variant="interactive" className="flex h-full items-start gap-4 p-5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--rp-accent)/30 bg-(--rp-accent-soft)">
+        <StaggerGroup onScroll className="grid gap-5 md:grid-cols-3">
+          {PROBLEM_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <StaggerItem key={card.title}>
+                <InteractiveSurface className="h-full">
+                  <SpotlightCard className="h-full rounded-xl">
+                    <Card variant="interactive" className="h-full p-6">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-(--rp-accent)/25 bg-(--rp-accent-soft)">
                           <Icon className="h-5 w-5 text-(--rp-accent)" aria-hidden="true" />
                         </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="font-display text-sm font-bold text-(--rp-text)">
-                              {item.service}
-                            </h3>
-                            <span className="rounded border border-(--rp-border) bg-(--rp-surface) px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-(--rp-text-subtle)">
-                              {item.tag}
-                            </span>
-                          </div>
-                          <Text variant="muted" className="mt-1.5 text-xs leading-relaxed">
-                            {item.role}
-                          </Text>
+                        <span className="font-mono text-[10px] font-semibold tracking-wider text-(--rp-text-subtle)">
+                          {card.tag}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-display text-base font-bold text-(--rp-text)">
+                        {card.title}
+                      </h3>
+                      <Text variant="muted" className="mt-2 text-xs leading-relaxed">
+                        {card.body}
+                      </Text>
+                    </Card>
+                  </SpotlightCard>
+                </InteractiveSurface>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+      </section>
+
+      {/* 5. Interactive 12-Coach Radar Demonstration */}
+      <section
+        id="radar-demo"
+        aria-label="Interactive 12-coach radar demonstration"
+        className="space-y-6"
+      >
+        <RevealOnScroll className="max-w-2xl space-y-2">
+          <MonoLabel>INTERACTIVE DEMONSTRATION</MonoLabel>
+          <Heading as="h2" size="lg">
+            12-Coach Comparative Crowd Radar
+          </Heading>
+          <Text variant="muted">
+            Switch corridors and inspect individual coaches below. Every dataset in this preview is
+            clearly marked as isolated guest demonstration data.
+          </Text>
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={0.08}>
+          <RadarDemoSection />
+        </RevealOnScroll>
+      </section>
+
+      {/* 6. AI Crowd Scanner Demonstration */}
+      <section id="scanner-demo" aria-label="AI crowd scanner demonstration" className="space-y-5">
+        <RevealOnScroll>
+          <ScannerDemoSection />
+        </RevealOnScroll>
+      </section>
+
+      {/* 7. Platform Heatmap Preview & 8. Smart Coach Recommendation Preview */}
+      <section
+        id="heatmap-demo"
+        aria-label="Platform heatmap and smart recommendations"
+        className="space-y-6"
+      >
+        <RevealOnScroll>
+          <PlatformHeatmapPreview />
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={0.08}>
+          <Card className="p-5 sm:p-6">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-crowd-moderate/40 bg-crowd-moderate/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-crowd-moderate">
+                    DEMONSTRATION PREVIEW
+                  </span>
+                  <MonoLabel>SMART COACH RECOMMENDATION</MonoLabel>
+                </div>
+                <Heading as="h3" size="md" className="mt-2">
+                  Category-Aware Boarding Guidance
+                </Heading>
+              </div>
+              <FreshnessIndicator status="fresh" label="DEMO SNAPSHOT" />
+            </div>
+
+            <StaggerGroup onScroll className="grid gap-4 md:grid-cols-3">
+              <StaggerItem>
+                <InteractiveSurface className="h-full">
+                  <SpotlightCard className="h-full rounded-lg">
+                    <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
+                      <div className="flex items-center justify-between">
+                        <MonoLabel>GENERAL · COACH 11</MonoLabel>
+                        <CrowdBadge level="low" densityScore={24} size="sm" />
+                      </div>
+                      <Text variant="muted" className="text-xs">
+                        Comparatively lighter doorway density than FOB-aligned Coaches 2 and 4.
+                      </Text>
+                      <ConfidenceIndicator confidence={0.89} compact />
+                    </Panel>
+                  </SpotlightCard>
+                </InteractiveSurface>
+              </StaggerItem>
+
+              <StaggerItem>
+                <InteractiveSurface className="h-full">
+                  <SpotlightCard className="h-full rounded-lg">
+                    <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
+                      <div className="flex items-center justify-between">
+                        <MonoLabel>LADIES · COACH 10</MonoLabel>
+                        <CrowdBadge level="moderate" densityScore={46} size="sm" />
+                      </div>
+                      <Text variant="muted" className="text-xs">
+                        Moderate visible doorway queue; compare with Coach 3 Ladies if accessible.
+                      </Text>
+                      <ConfidenceIndicator confidence={0.81} compact />
+                    </Panel>
+                  </SpotlightCard>
+                </InteractiveSurface>
+              </StaggerItem>
+
+              <StaggerItem>
+                <InteractiveSurface className="h-full">
+                  <SpotlightCard className="h-full rounded-lg">
+                    <Panel className="h-full space-y-2.5 transition-colors hover:border-(--rp-accent)/50">
+                      <div className="flex items-center justify-between">
+                        <MonoLabel>FIRST CLASS · COACH 5</MonoLabel>
+                        <CrowdBadge level="high" densityScore={74} size="sm" />
+                      </div>
+                      <Text variant="muted" className="text-xs">
+                        Dense doorway cluster; consider Coach 9 First Class if available on rake.
+                      </Text>
+                      <ConfidenceIndicator confidence={0.76} compact />
+                    </Panel>
+                  </SpotlightCard>
+                </InteractiveSurface>
+              </StaggerItem>
+            </StaggerGroup>
+          </Card>
+        </RevealOnScroll>
+      </section>
+
+      {/* 9. How RailPulse AI Works — Connected Animated Pipeline */}
+      <section id="how-it-works" aria-label="How RailPulse AI works" className="space-y-8">
+        <RevealOnScroll className="max-w-2xl space-y-2">
+          <MonoLabel>WORKFLOW PIPELINE</MonoLabel>
+          <Heading as="h2" size="lg">
+            How RailPulse AI Works
+          </Heading>
+        </RevealOnScroll>
+
+        <div className="relative">
+          <AnimatedLineDraw className="pointer-events-none absolute top-9 right-12 left-12 hidden h-px bg-linear-to-r from-(--rp-accent)/10 via-(--rp-accent)/60 to-(--rp-accent)/10 lg:block" />
+          <StaggerGroup onScroll className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_IT_WORKS_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.step}>
+                  <InteractiveSurface className="h-full">
+                    <SpotlightCard className="h-full rounded-xl">
+                      <Card variant="interactive" className="h-full p-5">
+                        <div className="flex items-center justify-between">
+                          <span className="rounded-md border border-(--rp-accent)/30 bg-(--rp-accent-soft) px-2 py-0.5 font-mono text-xs font-bold text-(--rp-accent)">
+                            STEP {item.step}
+                          </span>
+                          <Icon className="h-4 w-4 text-(--rp-text-muted)" aria-hidden="true" />
                         </div>
+                        <h3 className="mt-4 font-display text-sm font-bold text-(--rp-text)">
+                          {item.title}
+                        </h3>
+                        <Text variant="muted" className="mt-1.5 text-xs leading-relaxed">
+                          {item.body}
+                        </Text>
                       </Card>
                     </SpotlightCard>
                   </InteractiveSurface>
@@ -562,153 +509,200 @@ export default function LandingPage() {
               );
             })}
           </StaggerGroup>
-        </section>
+        </div>
+      </section>
 
-        {/* 11. Innovation & Differentiation + 12. Privacy & Passenger Safety */}
-        <section
-          id="privacy"
-          aria-label="Innovation, privacy, and passenger safety"
-          className="grid gap-6 lg:grid-cols-2"
-        >
-          <RevealOnScroll>
-            <InteractiveSurface className="h-full">
-              <SpotlightCard className="h-full rounded-xl">
-                <Card className="h-full p-6">
-                  <MonoLabel>INNOVATION &amp; DIFFERENTIATION</MonoLabel>
-                  <Heading as="h3" size="md" className="mt-2">
-                    Why Coach-Level Granularity Matters
-                  </Heading>
-                  <ul className="mt-4 space-y-3 text-xs leading-relaxed text-(--rp-text-muted)">
-                    <li className="flex items-start gap-2.5">
-                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">12-Coach Resolution:</strong> Pinpoints
-                        comparatively lighter coaches rather than labeling an entire train crowded.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Activity className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">Confidence &amp; Freshness Transparency:</strong>{" "}
-                        Every estimate displays signal reliability and observation age.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">Strict Demo Isolation:</strong> Guest
-                        simulation records are never mixed with genuine commuter reports.
-                      </span>
-                    </li>
-                  </ul>
-                </Card>
-              </SpotlightCard>
-            </InteractiveSurface>
-          </RevealOnScroll>
+      {/* 10. AWS Technology Architecture */}
+      <section id="architecture" aria-label="AWS technology architecture" className="space-y-8">
+        <RevealOnScroll className="max-w-2xl space-y-2">
+          <MonoLabel>CLOUD ARCHITECTURE</MonoLabel>
+          <Heading as="h2" size="lg">
+            Built on Serverless AWS Infrastructure
+          </Heading>
+          <Text variant="muted">
+            Decoupled Next.js frontend, Zod-validated TypeScript Lambda services, ephemeral S3
+            frame processing, and AWS CDK infrastructure-as-code.
+          </Text>
+        </RevealOnScroll>
 
-          <RevealOnScroll delay={0.1}>
-            <InteractiveSurface className="h-full">
-              <SpotlightCard className="h-full rounded-xl">
-                <Card variant="accent" className="h-full p-6">
-                  <MonoLabel>PRIVACY &amp; PASSENGER SAFETY</MonoLabel>
-                  <Heading as="h3" size="md" className="mt-2">
-                    Privacy-By-Design Commitments
-                  </Heading>
-                  <ul className="mt-4 space-y-3 text-xs leading-relaxed text-(--rp-text-muted)">
-                    <li className="flex items-start gap-2.5">
-                      <Lock className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">Zero Facial Recognition:</strong> No
-                        biometric matching, no face indexing, and no individual commuter tracking.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Trash2 className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">Immediate Frame Deletion:</strong> Uploaded
-                        doorway frames stay private in S3 and are deleted right after scoring.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Eye className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
-                      <span>
-                        <strong className="text-(--rp-text)">Honest Doorway Scope:</strong> Vision outputs
-                        only estimate visible doorway/platform passengers, never full interior occupancy.
-                      </span>
-                    </li>
-                  </ul>
-                </Card>
-              </SpotlightCard>
-            </InteractiveSurface>
-          </RevealOnScroll>
-        </section>
+        <StaggerGroup onScroll className="grid gap-4 sm:grid-cols-2">
+          {AWS_STACK.map((item) => {
+            const Icon = item.icon;
+            return (
+              <StaggerItem key={item.service}>
+                <InteractiveSurface className="h-full">
+                  <SpotlightCard className="h-full rounded-xl">
+                    <Card variant="interactive" className="flex h-full items-start gap-4 p-5">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--rp-accent)/30 bg-(--rp-accent-soft)">
+                        <Icon className="h-5 w-5 text-(--rp-accent)" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="font-display text-sm font-bold text-(--rp-text)">
+                            {item.service}
+                          </h3>
+                          <span className="rounded border border-(--rp-border) bg-(--rp-surface) px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-(--rp-text-subtle)">
+                            {item.tag}
+                          </span>
+                        </div>
+                        <Text variant="muted" className="mt-1.5 text-xs leading-relaxed">
+                          {item.role}
+                        </Text>
+                      </div>
+                    </Card>
+                  </SpotlightCard>
+                </InteractiveSurface>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+      </section>
 
-        {/* 13. Frequently Asked Questions */}
-        <section id="faq" aria-label="Frequently asked questions" className="space-y-5">
-          <RevealOnScroll className="max-w-2xl space-y-2">
-            <MonoLabel>FAQ</MonoLabel>
-            <Heading as="h2" size="lg">
-              Frequently Asked Questions
-            </Heading>
-          </RevealOnScroll>
-          <RevealOnScroll delay={0.08}>
-            <FaqSection />
-          </RevealOnScroll>
-        </section>
-
-        {/* 14. Final Call-to-Action */}
-        <section aria-label="Final call to action">
-          <RevealOnScroll>
-            <SpotlightCard className="rounded-xl">
-              <Card className="relative overflow-hidden border-(--rp-accent)/30 p-6 sm:p-10">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-(--rp-accent)/15 blur-3xl"
-                />
-                <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-                  <div className="space-y-2">
-                    <MonoLabel>READY TO EXPLORE</MonoLabel>
-                    <Heading as="h2" size="lg">
-                      Inspect the Live Radar or Guest Sandbox
-                    </Heading>
-                    <Text variant="muted" className="max-w-xl text-sm">
-                      Navigate Mumbai corridors, test the 12-coach comparative radar, or inspect the
-                      centralized RailPulse AI design system.
-                    </Text>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href="/dashboard"
-                      className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-(--rp-accent) px-5 text-sm font-semibold text-(--rp-accent-foreground) shadow-(--rp-shadow-sm) transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-(--rp-accent-hover)"
-                    >
-                      <span>Explore Live Radar</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <Link
-                      href="/demo"
-                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-(--rp-border) bg-(--rp-surface) px-5 text-sm font-semibold text-(--rp-text) transition-colors hover:border-(--rp-accent)"
-                    >
-                      Open Guest Demo
-                    </Link>
-                    <Link
-                      href="/planner"
-                      className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-(--rp-border) bg-(--rp-bg-elevated) px-4 text-sm font-medium text-(--rp-text-muted) transition-colors hover:text-(--rp-text)"
-                    >
-                      Journey Planner
-                    </Link>
-                  </div>
-                </div>
+      {/* 11. Innovation & Differentiation + 12. Privacy & Passenger Safety */}
+      <section
+        id="privacy"
+        aria-label="Innovation, privacy, and passenger safety"
+        className="grid gap-6 lg:grid-cols-2"
+      >
+        <RevealOnScroll>
+          <InteractiveSurface className="h-full">
+            <SpotlightCard className="h-full rounded-xl">
+              <Card className="h-full p-6">
+                <MonoLabel>INNOVATION &amp; DIFFERENTIATION</MonoLabel>
+                <Heading as="h3" size="md" className="mt-2">
+                  Why Coach-Level Granularity Matters
+                </Heading>
+                <ul className="mt-4 space-y-3 text-xs leading-relaxed text-(--rp-text-muted)">
+                  <li className="flex items-start gap-2.5">
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">12-Coach Resolution:</strong> Pinpoints
+                      comparatively lighter coaches rather than labeling an entire train crowded.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Activity className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">Confidence &amp; Freshness Transparency:</strong>{" "}
+                      Every estimate displays signal reliability and observation age.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-(--rp-accent)" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">Strict Demo Isolation:</strong> Guest
+                      simulation records are never mixed with genuine commuter reports.
+                    </span>
+                  </li>
+                </ul>
               </Card>
             </SpotlightCard>
-          </RevealOnScroll>
-        </section>
-      </main >
+          </InteractiveSurface>
+        </RevealOnScroll>
 
-      {/* 15. Professional Footer */}
-      <LandingFooter />
+        <RevealOnScroll delay={0.1}>
+          <InteractiveSurface className="h-full">
+            <SpotlightCard className="h-full rounded-xl">
+              <Card variant="accent" className="h-full p-6">
+                <MonoLabel>PRIVACY &amp; PASSENGER SAFETY</MonoLabel>
+                <Heading as="h3" size="md" className="mt-2">
+                  Privacy-By-Design Commitments
+                </Heading>
+                <ul className="mt-4 space-y-3 text-xs leading-relaxed text-(--rp-text-muted)">
+                  <li className="flex items-start gap-2.5">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">Zero Facial Recognition:</strong> No
+                      biometric matching, no face indexing, and no individual commuter tracking.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Trash2 className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">Immediate Frame Deletion:</strong> Uploaded
+                      doorway frames stay private in S3 and are deleted right after scoring.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Eye className="mt-0.5 h-4 w-4 shrink-0 text-crowd-low" aria-hidden="true" />
+                    <span>
+                      <strong className="text-(--rp-text)">Honest Doorway Scope:</strong> Vision outputs
+                      only estimate visible doorway/platform passengers, never full interior occupancy.
+                    </span>
+                  </li>
+                </ul>
+              </Card>
+            </SpotlightCard>
+          </InteractiveSurface>
+        </RevealOnScroll>
+      </section>
+
+      {/* 13. Frequently Asked Questions */}
+      <section id="faq" aria-label="Frequently asked questions" className="space-y-5">
+        <RevealOnScroll className="max-w-2xl space-y-2">
+          <MonoLabel>FAQ</MonoLabel>
+          <Heading as="h2" size="lg">
+            Frequently Asked Questions
+          </Heading>
+        </RevealOnScroll>
+        <RevealOnScroll delay={0.08}>
+          <FaqSection />
+        </RevealOnScroll>
+      </section>
+
+      {/* 14. Final Call-to-Action */}
+      <section aria-label="Final call to action">
+        <RevealOnScroll>
+          <SpotlightCard className="rounded-xl">
+            <Card className="relative overflow-hidden border-(--rp-accent)/30 p-6 sm:p-10">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-(--rp-accent)/15 blur-3xl"
+              />
+              <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+                <div className="space-y-2">
+                  <MonoLabel>READY TO EXPLORE</MonoLabel>
+                  <Heading as="h2" size="lg">
+                    Inspect the Live Radar or Guest Sandbox
+                  </Heading>
+                  <Text variant="muted" className="max-w-xl text-sm">
+                    Navigate Mumbai corridors, test the 12-coach comparative radar, or inspect the
+                    centralized RailPulse AI design system.
+                  </Text>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/dashboard"
+                    className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-(--rp-accent) px-5 text-sm font-semibold text-(--rp-accent-foreground) shadow-(--rp-shadow-sm) transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-(--rp-accent-hover)"
+                  >
+                    <span>Explore Live Radar</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  <Link
+                    href="/demo"
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-(--rp-border) bg-(--rp-surface) px-5 text-sm font-semibold text-(--rp-text) transition-colors hover:border-(--rp-accent)"
+                  >
+                    Open Guest Demo
+                  </Link>
+                  <Link
+                    href="/planner"
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-(--rp-border) bg-(--rp-bg-elevated) px-4 text-sm font-medium text-(--rp-text-muted) transition-colors hover:text-(--rp-text)"
+                  >
+                    Journey Planner
+                  </Link>
+                </div>
+              </div>
+            </Card>
+          </SpotlightCard>
+        </RevealOnScroll>
+      </section>
+    </main >
+
+  {/* 15. Professional Footer */ }
+  <LandingFooter />
     </div >
   );
 }

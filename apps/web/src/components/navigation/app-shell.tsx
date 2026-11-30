@@ -11,9 +11,11 @@ import {
   TrainFront,
   WifiOff,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { RAILWAY_LINES, type RailwayLineId } from "@railpulse/constants";
 import { PageTransition } from "@/components/motion/primitives";
+import { getTranslation } from "@/i18n/translations";
 import { AccessibilityControls } from "@/components/shared/accessibility-controls";
 import { FreshnessIndicator } from "@/components/shared/freshness-indicator";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
@@ -36,6 +38,9 @@ const LINE_IDS: readonly RailwayLineId[] = ["WR", "CR", "HR", "TH"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const reducedMotion = useReducedMotion();
+  const locale = useUiStore((s) => s.locale);
+  const t = getTranslation(locale);
   const isOffline = useUiStore((s) => s.isOffline);
   const selectedLine = useUiStore((s) => s.selectedLine);
   const setSelectedLine = useUiStore((s) => s.setSelectedLine);
@@ -103,27 +108,43 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Tooltip>
         </div>
 
-        <nav className="flex-1 space-y-1.5 p-3">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                title={sidebarCollapsed ? item.label : undefined}
-                className={cn(
-                  "group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
-                  active
-                    ? "border border-(--rp-accent)/40 bg-(--rp-accent-soft) text-(--rp-accent)"
-                    : "border border-transparent text-(--rp-text-muted) hover:bg-(--rp-surface) hover:text-(--rp-text)",
-                  sidebarCollapsed && "justify-center px-0",
-                )}
+          <nav className="flex-1 space-y-1 p-3">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              const label = t.nav[item.href] ?? item.label;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={sidebarCollapsed ? label : undefined}
+                  className={cn(
+                    "group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150",
+                    active
+                    ? "text-(--rp-accent)"
+                    : "text-(--rp-text-muted) hover:bg-(--rp-surface) hover:text-(--rp-text)",
+                    sidebarCollapsed && "justify-center px-0",
+                )
+            }
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-              </Link>
-            );
+            {active &&
+              (reducedMotion ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-lg border border-(--rp-accent)/40 bg-(--rp-accent-soft)"
+                />
+              ) : (
+                <motion.span
+                  layoutId="desktop-nav-active"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-lg border border-(--rp-accent)/40 bg-(--rp-accent-soft)"
+                />
+              ))}
+            <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
+            {!sidebarCollapsed && <span className="relative z-10 truncate">{label}</span>}
+          </Link>
+          );
           })}
         </nav>
 
@@ -277,28 +298,28 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
       >
-          {
-            NAV_ITEMS.slice(0, 5).map((item) => {
-              const Icon = item.icon;
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
-                    active
-                      ? "text-(--rp-accent)"
-                      : "text-(--rp-text-muted) hover:text-(--rp-text)",
-                  )}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                  <span className="truncate">{item.mobileLabel}</span>
-                </Link>
-              );
-            })
-          }
+        {
+          NAV_ITEMS.slice(0, 5).map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
+                  active
+                    ? "text-(--rp-accent)"
+                    : "text-(--rp-text-muted) hover:text-(--rp-text)",
+                )}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className="truncate">{item.mobileLabel}</span>
+              </Link>
+            );
+          })
+        }
       </nav>
 
       {/* Mobile / Tablet Slide-over Drawer */}

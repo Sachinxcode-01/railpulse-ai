@@ -7,10 +7,10 @@ test.describe("RailPulse AI Foundation & Design System", () => {
       "See the Crowd Before You Board.",
     );
     await expect(
-      page.getByRole("link", { name: /Explore Live Radar/i }).first(),
+      page.getByRole("link", { name: /Explore Crowd Radar/i }).first(),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /Try AI Crowd Scanner/i }),
+      page.getByRole("link", { name: /Scan Your Surroundings/i }),
     ).toBeVisible();
 
     await page.getByRole("button", { name: /Dense Boarding/i }).click();
@@ -152,69 +152,69 @@ test.describe("RailPulse AI Foundation & Design System", () => {
   });
 
   for (const width of [360, 768, 1024, 1440]) {
-      test(`all primary routes have no horizontal overflow at ${width}px`, async ({
-        page,
-      }) => {
-        await page.setViewportSize({ width, height: 844 });
-        for (const route of [
-          "/",
-          "/design-system",
-          "/dashboard",
-          "/network",
-          "/scanner",
-          "/planner",
-          "/auth",
-          "/admin",
-        ]) {
-          await page.goto(route);
-          const overflow = await page.evaluate(
-            () => document.documentElement.scrollWidth > window.innerWidth,
-          );
-          expect(overflow).toBe(false);
-        }
-      });
-    }
-
-    test("planner, auth, admin, and i18n accessibility workflows function cleanly", async ({
+    test(`all primary routes have no horizontal overflow at ${width}px`, async ({
       page,
     }) => {
-      await page.goto("/planner");
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "Plan a Crowd-Aware Suburban Journey",
-      );
-      await expect(page.getByText(/Live schedule unverified/i).first()).toBeVisible();
-
-      // Language switch updates <html lang>
-      await page.getByRole("button", { name: "हिन्दी" }).click();
-      await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-      await page.getByRole("button", { name: "English" }).click();
-
-      await page.goto("/auth");
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "Commuter Authentication & Privacy",
-      );
-      await expect(page.getByText("Guest Exploration Allowed")).toBeVisible();
-
-      await page.goto("/admin");
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        "Administrator Authorization Required",
-      );
-      await page.getByRole("button", { name: /Inspect Simulated Preview/i }).click();
-      await expect(page.getByText("ISOLATED DEMONSTRATION DATA")).toBeVisible();
+      await page.setViewportSize({ width, height: 844 });
+      for (const route of [
+        "/",
+        "/design-system",
+        "/dashboard",
+        "/network",
+        "/scanner",
+        "/planner",
+        "/auth",
+        "/admin",
+      ]) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        );
+        expect(overflow).toBe(false);
+      }
     });
+  }
 
-    test("measures landing page CLS and LCP within Phase 17 targets", async ({ page }) => {
-      await page.goto("/", { waitUntil: "load" });
-      await page.waitForTimeout(600);
-      const metrics = await page.evaluate(() => {
-        const nav = performance.getEntriesByType("navigation")[0] as
-          | PerformanceNavigationTiming
-          | undefined;
-        return {
-          domContentLoadedMs: nav ? Math.round(nav.domContentLoadedEventEnd) : 0,
-          loadMs: nav ? Math.round(nav.loadEventEnd) : 0,
-        };
-      });
-      expect(metrics.loadMs).toBeLessThan(5000);
-    });
+  test("planner, auth, admin, and i18n accessibility workflows function cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/planner");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Plan a Crowd-Aware Suburban Journey",
+    );
+    await expect(page.getByText(/Live schedule unverified/i).first()).toBeVisible();
+
+    // Language switch updates <html lang>
+    await page.getByRole("button", { name: "हिन्दी" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+    await page.getByRole("button", { name: "English" }).click();
+
+    await page.goto("/auth");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Commuter Authentication & Privacy",
+    );
+    await expect(page.getByText("Guest Exploration Allowed")).toBeVisible();
+
+    await page.goto("/admin");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Administrator Authorization Required",
+    );
+    await page.getByRole("button", { name: /Inspect Simulated Preview/i }).click();
+    await expect(page.getByText("ISOLATED DEMONSTRATION DATA")).toBeVisible();
   });
+
+  test("measures landing page CLS and LCP within Phase 17 targets", async ({ page }) => {
+    await page.goto("/", { waitUntil: "load" });
+    await page.waitForTimeout(600);
+    const metrics = await page.evaluate(() => {
+      const nav = performance.getEntriesByType("navigation")[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      return {
+        domContentLoadedMs: nav ? Math.round(nav.domContentLoadedEventEnd) : 0,
+        loadMs: nav ? Math.round(nav.loadEventEnd) : 0,
+      };
+    });
+    expect(metrics.loadMs).toBeLessThan(5000);
+  });
+});

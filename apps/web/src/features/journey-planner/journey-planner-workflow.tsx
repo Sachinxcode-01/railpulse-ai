@@ -7,6 +7,7 @@ import {
   FlaskConical,
   Info,
   Route,
+  Search,
   ShieldAlert,
   Sparkles,
   TrainFront,
@@ -30,7 +31,7 @@ import { CrowdBadge } from "@/components/shared/crowd-badge";
 import { FreshnessIndicator } from "@/components/shared/freshness-indicator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Panel } from "@/components/ui/card";
-import { FormField, Select } from "@/components/ui/form-controls";
+import { FormField, Input, Select } from "@/components/ui/form-controls";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { Heading, MonoLabel, Text } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
@@ -107,6 +108,7 @@ export function JourneyPlannerWorkflow() {
 
   const [originCode, setOriginCode] = useState("CCG");
   const [destinationCode, setDestinationCode] = useState("TNA");
+  const [stationSearch, setStationSearch] = useState("");
   const [departurePeriod, setDeparturePeriod] = useState<DeparturePeriod>("morning_peak");
   const [preference, setPreference] = useState<TravelPreference>("balanced");
   const [eligibleCategories, setEligibleCategories] = useState<CoachCategory[]>(["general"]);
@@ -174,6 +176,17 @@ export function JourneyPlannerWorkflow() {
     setDestinationCode(originCode);
   }
 
+  const filteredStations = stationSearch.trim()
+    ? MUMBAI_STATIONS.filter((st) => {
+      const q = stationSearch.trim().toLowerCase();
+      return (
+        st.name.toLowerCase().includes(q) ||
+        st.code.toLowerCase().includes(q) ||
+        st.nameMr.includes(stationSearch.trim())
+      );
+    })
+    : MUMBAI_STATIONS;
+
   const activeJourney: JourneyAlternative | undefined =
     plan?.alternatives.find((a) => a.journeyId === selectedJourneyId) ?? plan?.alternatives[0];
 
@@ -233,6 +246,49 @@ export function JourneyPlannerWorkflow() {
 
       {/* Commuter Selection Form */}
       <Card className="p-4 sm:p-6">
+        <div className="mb-4">
+          <FormField label="Quick Station Search (Name, Code, or Marathi)" htmlFor="planner-station-search">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-(--rp-text-muted)"
+                aria-hidden="true"
+              />
+              <Input
+                id="planner-station-search"
+                type="search"
+                placeholder="Search e.g. Dadar, DR, Thane, दादर..."
+                value={stationSearch}
+                onChange={(e) => setStationSearch(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+          </FormField>
+          {stationSearch.trim().length > 0 && filteredStations.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {filteredStations.slice(0, 6).map((st) => (
+                <div key={st.code} className="inline-flex items-center gap-1 rounded-md border border-(--rp-border) bg-(--rp-surface) px-2 py-1 text-[11px]">
+                  <span className="font-mono font-semibold text-(--rp-text)">{st.code}</span>
+                  <span className="text-(--rp-text-muted)">{st.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => setOriginCode(st.code)}
+                    className="ml-1 cursor-pointer rounded bg-(--rp-accent-soft) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--rp-accent)"
+                  >
+                    Origin
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDestinationCode(st.code)}
+                    className="cursor-pointer rounded bg-(--rp-bg-elevated) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--rp-text)"
+                  >
+                    Dest
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="grid gap-4 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <FormField label="Origin Station" htmlFor="planner-origin">

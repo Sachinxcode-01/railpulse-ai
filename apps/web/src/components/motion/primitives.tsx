@@ -10,7 +10,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function PageTransition({
@@ -242,9 +242,9 @@ export function InteractiveSurface({
 
   return (
     <motion.div
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.985 }}
-      transition={{ type: "spring", stiffness: 400, damping: 28 }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
     >
       {children}
@@ -259,23 +259,7 @@ export function SpotlightCard({
   children: ReactNode;
   className?: string;
 }) {
-  const reducedMotion = useReducedMotion();
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (reducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--rp-mx", `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty("--rp-my", `${e.clientY - rect.top}px`);
-  }
-
-  return (
-    <div
-      onMouseMove={handleMouseMove}
-      className={cn("rp-spotlight-card", className)}
-    >
-      {children}
-    </div>
-  );
+  return <div className={cn("rp-spotlight-card", className)}>{children}</div>;
 }
 
 export function CountUpNumber({

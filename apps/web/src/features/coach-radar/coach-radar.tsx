@@ -63,7 +63,7 @@ const INFO_KIND_META: Record<
 };
 
 const SOURCE_LABELS: Record<CoachObservation["source"], string> = {
-  demo_simulation: "Demo Adapter",
+  demo_simulation: "Simulated Demo",
   commuter_report: "Commuter Reports",
   ai_visible_estimate: "AWS AI Doorway",
 };
@@ -198,314 +198,314 @@ export function CoachRadar({
     );
   }
 
-    if (!snapshot || coaches.length === 0 || !activeCoach) {
-      return (
-        <EmptyState
-          title="No active train composition"
-          description="No train composition data is available for the selected station and corridor."
-        />
-      );
-    }
-
-    const activeKindMeta = INFO_KIND_META[activeCoach.informationKind ?? "simulated"];
-
+  if (!snapshot || coaches.length === 0 || !activeCoach) {
     return (
-                <Card role="region" aria-label="Interactive train coach radar" className="p-4 sm:p-6">
-                  {/* Header */}
-                  <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-display text-lg font-bold text-(--rp-text)">
-                          {snapshot.trainCode}
-                        </h2>
-                        <span className="rounded border border-(--rp-border) bg-(--rp-surface) px-2 py-0.5 font-mono text-xs tabular-nums">
-                          {coaches.length}-Coach · PF {snapshot.platform} · ETA {snapshot.etaMinutes}m
-                        </span>
-                        {snapshot.isDemoData && (
-                          <span className="rounded border border-crowd-moderate/40 bg-crowd-moderate/15 px-2 py-0.5 font-mono text-[11px] font-medium text-crowd-moderate">
-                            GUEST DEMO DATA
-                          </span>
-                        )}
-                        <FreshnessIndicator updatedAt={activeCoach.updatedAtIso} />
-                      </div>
-                      <p className="mt-1 text-xs text-(--rp-text-muted)">
-                        {snapshot.originCode} → {snapshot.destinationCode} · Next: {snapshot.nextStationCode}
-                      </p>
-                    </div>
+      <EmptyState
+        title="No active train composition"
+        description="No train composition data is available for the selected station and corridor."
+      />
+    );
+  }
 
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex items-center gap-2 rounded-lg border border-crowd-low/30 bg-crowd-low/10 px-3 py-1.5 text-xs text-crowd-low">
-                          <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>
-                            Lighter eligible:{" "}
-                            <strong className="font-mono">
-                              {eligibleBestNumbers.size > 0
-                                ? Array.from(eligibleBestNumbers)
-                                  .map((n) => `C${n}`)
-                                  .join(", ")
-                                : "None"}
-                            </strong>
-                          </span>
-                        </div>
+  const activeKindMeta = INFO_KIND_META[activeCoach.informationKind ?? "simulated"];
 
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          onClick={() => setDrawerOpen(true)}
-                          leftIcon={<PanelRightOpen className="h-3.5 w-3.5" aria-hidden="true" />}
-                        >
-                          Inspect C{activeCoach.coachNumber}
-                        </Button>
-                      </div>
-                    </div>
+  return (
+    <Card role="region" aria-label="Interactive train coach radar" className="p-4 sm:p-6">
+      {/* Header */}
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display text-lg font-bold text-(--rp-text)">
+              {snapshot.trainCode}
+            </h2>
+            <span className="rounded border border-(--rp-border) bg-(--rp-surface) px-2 py-0.5 font-mono text-xs tabular-nums">
+              {coaches.length}-Coach · PF {snapshot.platform} · ETA {snapshot.etaMinutes}m
+            </span>
+            {snapshot.isDemoData && (
+              <span className="rounded border border-crowd-moderate/40 bg-crowd-moderate/15 px-2 py-0.5 font-mono text-[11px] font-medium text-crowd-moderate">
+                GUEST DEMO DATA
+              </span>
+            )}
+            <FreshnessIndicator updatedAt={activeCoach.updatedAtIso} />
+          </div>
+          <p className="mt-1 text-xs text-(--rp-text-muted)">
+            {snapshot.originCode} → {snapshot.destinationCode} · Next: {snapshot.nextStationCode}
+          </p>
+        </div>
 
-                        {/* Category Filter Bar */ }
-                        <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter eligible coach category">
-                          {CATEGORY_FILTERS.map((cat) => (
-                            <button
-                              key={cat}
-                              type="button"
-                              onClick={() => setCategoryFilter(cat)}
-                              aria-pressed={categoryFilter === cat}
-                              className={cn(
-                                "min-h-8 cursor-pointer rounded-md border px-2.5 text-xs font-semibold transition-colors",
-                                categoryFilter === cat
-                                  ? "border-(--rp-accent) bg-(--rp-accent-soft) text-(--rp-accent)"
-                                  : "border-(--rp-border) bg-(--rp-surface) text-(--rp-text-muted) hover:text-(--rp-text)",
-                              )}
-                            >
-                              {cat === "all" ? "All Coaches" : COACH_CATEGORY_META[cat].label}
-                            </button>
-                          ))}
-                        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 rounded-lg border border-crowd-low/30 bg-crowd-low/10 px-3 py-1.5 text-xs text-crowd-low">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              Lighter eligible:{" "}
+              <strong className="font-mono">
+                {eligibleBestNumbers.size > 0
+                  ? Array.from(eligibleBestNumbers)
+                    .map((n) => `C${n}`)
+                    .join(", ")
+                  : "None"}
+              </strong>
+            </span>
+          </div>
 
-                            {/* Horizontal Scrollable Interactive SVG Train */}
-                            <div
-                              className="flex gap-2 overflow-x-auto pb-2"
-                              role="group"
-                              aria-label={`${coaches.length}-coach horizontal train strip`}
-                            >
-                              {coaches.map((coach, idx) => {
-                                const levelMeta = CROWD_LEVEL_META[coach.crowdLevel];
-                                const categoryMeta = COACH_CATEGORY_META[coach.category];
-                                const LevelIcon = LEVEL_ICONS[coach.crowdLevel];
-                                const isSelected = coach.coachNumber === activeCoach.coachNumber;
-                                const isBest = eligibleBestNumbers.has(coach.coachNumber);
-                                const matchesCategory = categoryFilter === "all" || coach.category === categoryFilter;
-                                const kindMeta = INFO_KIND_META[coach.informationKind ?? "simulated"];
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setDrawerOpen(true)}
+            leftIcon={<PanelRightOpen className="h-3.5 w-3.5" aria-hidden="true" />}
+          >
+            Inspect C{activeCoach.coachNumber}
+          </Button>
+        </div>
+      </div>
 
-                                return (
-                                  <button
-                                    key={coach.coachNumber}
-                                    ref={(el) => {
-                                      coachButtonRefs.current[idx] = el;
-                                    }}
-                                    type="button"
-                                    onClick={() => setSelectedCoachNumber(coach.coachNumber)}
-                                    onKeyDown={(e) => handleCoachKeyDown(e, idx)}
-                                    aria-pressed={isSelected}
-                                    aria-label={`Coach ${coach.coachNumber}, ${categoryMeta.label}, ${levelMeta.label}, ${Math.round(coach.confidence * 100)}% confidence, ${coach.reportCount ?? 0} reports, ${kindMeta.label}`}
-                                    className={cn(
-                                      "flex w-32 shrink-0 cursor-pointer flex-col justify-between rounded-xl border p-2.5 text-left transition-[border-color,box-shadow,opacity] duration-200",
-                                      isSelected
-                                        ? "ring-2 ring-(--rp-accent)"
-                                        : isBest
-                                          ? "ring-1 ring-crowd-low/70"
-                                          : "",
-                                      !matchesCategory && "opacity-40",
-                                    )}
-                                    style={{
-                                      borderColor: isSelected ? "var(--rp-accent)" : `${levelMeta.hex}66`,
-                                      backgroundColor: `${levelMeta.hex}10`,
-                                    }}
-                                  >
-                                    {/* Top ID + Category + Best */}
-                                    <div className="flex items-center justify-between gap-1">
-                                      <span className="font-mono text-xs font-bold text-(--rp-text)">
-                                        C{coach.coachNumber}
-                                      </span>
-                                      <div className="flex items-center gap-1">
-                                        {isBest && (
-                                          <span className="rounded bg-crowd-low/20 px-1 py-0.5 font-mono text-[9px] font-bold text-crowd-low">
-                                            BEST
-                                          </span>
-                                        )}
-                                        <span className="rounded bg-(--rp-bg)/80 px-1 py-0.5 font-mono text-[10px] text-(--rp-text-muted)">
-                                          {categoryMeta.shortTag}
-                                        </span>
-                                      </div>
-                                    </div>
+      {/* Category Filter Bar */}
+      <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter eligible coach category">
+        {CATEGORY_FILTERS.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setCategoryFilter(cat)}
+            aria-pressed={categoryFilter === cat}
+            className={cn(
+              "min-h-8 cursor-pointer rounded-md border px-2.5 text-xs font-semibold transition-colors",
+              categoryFilter === cat
+                ? "border-(--rp-accent) bg-(--rp-accent-soft) text-(--rp-accent)"
+                : "border-(--rp-border) bg-(--rp-surface) text-(--rp-text-muted) hover:text-(--rp-text)",
+            )}
+          >
+            {cat === "all" ? "All Coaches" : COACH_CATEGORY_META[cat].label}
+          </button>
+        ))}
+      </div>
 
-                                    {/* SVG Train Car */}
-                                    <div className="my-1 text-(--rp-text)">
-                                      <CoachCarSvg
-                                        isFirst={idx === 0}
-                                        isLast={idx === coaches.length - 1}
-                                        accentHex={levelMeta.hex}
-                                        densityScore={coach.densityScore}
-                                      />
-                                    </div>
+      {/* Horizontal Scrollable Interactive SVG Train */}
+      <div
+        className="flex gap-2 overflow-x-auto pb-2"
+        role="group"
+        aria-label={`${coaches.length}-coach horizontal train strip`}
+      >
+        {coaches.map((coach, idx) => {
+          const levelMeta = CROWD_LEVEL_META[coach.crowdLevel];
+          const categoryMeta = COACH_CATEGORY_META[coach.category];
+          const LevelIcon = LEVEL_ICONS[coach.crowdLevel];
+          const isSelected = coach.coachNumber === activeCoach.coachNumber;
+          const isBest = eligibleBestNumbers.has(coach.coachNumber);
+          const matchesCategory = categoryFilter === "all" || coach.category === categoryFilter;
+          const kindMeta = INFO_KIND_META[coach.informationKind ?? "simulated"];
 
-                                    {/* Classification + Confidence */}
-                                    <div className="flex items-center justify-between gap-1">
-                                      <span
-                                        className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold"
-                                        style={{ color: levelMeta.hex }}
-                                      >
-                                        <LevelIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                        <span>{levelMeta.shortCode}</span>
-                                      </span>
-                                      <span className="font-mono text-[10px] tabular-nums text-(--rp-text-muted)">
-                                        {Math.round(coach.confidence * 100)}%
-                                      </span>
-                                    </div>
+          return (
+            <button
+              key={coach.coachNumber}
+              ref={(el) => {
+                coachButtonRefs.current[idx] = el;
+              }}
+              type="button"
+              onClick={() => setSelectedCoachNumber(coach.coachNumber)}
+              onKeyDown={(e) => handleCoachKeyDown(e, idx)}
+              aria-pressed={isSelected}
+              aria-label={`Coach ${coach.coachNumber}, ${categoryMeta.label}, ${levelMeta.label}, ${Math.round(coach.confidence * 100)}% confidence, ${coach.reportCount ?? 0} reports, ${kindMeta.label}`}
+              className={cn(
+                "flex w-32 shrink-0 cursor-pointer flex-col justify-between rounded-xl border p-2.5 text-left transition-[border-color,box-shadow,opacity] duration-200",
+                isSelected
+                  ? "ring-2 ring-(--rp-accent)"
+                  : isBest
+                    ? "ring-1 ring-crowd-low/70"
+                    : "",
+                !matchesCategory && "opacity-40",
+              )}
+              style={{
+                borderColor: isSelected ? "var(--rp-accent)" : `${levelMeta.hex}66`,
+                backgroundColor: `${levelMeta.hex}10`,
+              }}
+            >
+              {/* Top ID + Category + Best */}
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-xs font-bold text-(--rp-text)">
+                  C{coach.coachNumber}
+                </span>
+                <div className="flex items-center gap-1">
+                  {isBest && (
+                    <span className="rounded bg-crowd-low/20 px-1 py-0.5 font-mono text-[9px] font-bold text-crowd-low">
+                      BEST
+                    </span>
+                  )}
+                  <span className="rounded bg-(--rp-bg)/80 px-1 py-0.5 font-mono text-[10px] text-(--rp-text-muted)">
+                    {categoryMeta.shortTag}
+                  </span>
+                </div>
+              </div>
 
-                                    {/* Freshness, Reports & Kind */}
-                                    <div className="mt-1.5 flex items-center justify-between gap-1 border-t border-(--rp-border)/60 pt-1.5 font-mono text-[9px] text-(--rp-text-muted)">
-                                      <span>{coach.reportCount ?? 0} rpts</span>
-                                      <span>{formatRelativeShort(coach.updatedAtIso)}</span>
-                                    </div>
-                                    <div className="mt-1 flex items-center justify-between gap-1">
-                                      <span
-                                        className={cn(
-                                          "rounded border px-1 py-0.5 font-mono text-[8px] font-semibold",
-                                          kindMeta.badgeClass,
-                                        )}
-                                      >
-                                        {kindMeta.label}
-                                      </span>
-                                      <span className="truncate font-mono text-[8px] text-(--rp-text-subtle)">
-                                        {SOURCE_LABELS[coach.source]}
-                                      </span>
-                                    </div>
-                                  </button>
+              {/* SVG Train Car */}
+              <div className="my-1 text-(--rp-text)">
+                <CoachCarSvg
+                  isFirst={idx === 0}
+                  isLast={idx === coaches.length - 1}
+                  accentHex={levelMeta.hex}
+                  densityScore={coach.densityScore}
+                />
+              </div>
+
+              {/* Classification + Confidence */}
+              <div className="flex items-center justify-between gap-1">
+                <span
+                  className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold"
+                  style={{ color: levelMeta.hex }}
+                >
+                  <LevelIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>{levelMeta.shortCode}</span>
+                </span>
+                <span className="font-mono text-[10px] tabular-nums text-(--rp-text-muted)">
+                  {Math.round(coach.confidence * 100)}%
+                </span>
+              </div>
+
+              {/* Freshness, Reports & Kind */}
+              <div className="mt-1.5 flex items-center justify-between gap-1 border-t border-(--rp-border)/60 pt-1.5 font-mono text-[9px] text-(--rp-text-muted)">
+                <span>{coach.reportCount ?? 0} rpts</span>
+                <span>{formatRelativeShort(coach.updatedAtIso)}</span>
+              </div>
+              <div className="mt-1 flex items-center justify-between gap-1">
+                <span
+                  className={cn(
+                    "rounded border px-1 py-0.5 font-mono text-[8px] font-semibold",
+                    kindMeta.badgeClass,
+                  )}
+                >
+                  {kindMeta.label}
+                </span>
+                <span className="truncate font-mono text-[8px] text-(--rp-text-subtle)">
+                  {SOURCE_LABELS[coach.source]}
+                </span>
+              </div>
+            </button>
           );
         })}
-                          </div>
+      </div>
 
-                          {/* Selected Coach Inspector Bar */}
-                          <Panel className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                            <div className="space-y-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-display text-sm font-bold text-(--rp-text)">
-                                  Coach {activeCoach.coachNumber} ({COACH_CATEGORY_META[activeCoach.category].label})
-                                </span>
-                                <CrowdBadge level={activeCoach.crowdLevel} />
-                                <span
-                                  className={cn(
-                                    "rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold",
-                                    activeKindMeta.badgeClass,
-                                  )}
-                                >
-                                  {activeKindMeta.label}
-                                </span>
-                              </div>
-                              <p className="text-xs text-(--rp-text-muted)">
-                                {CROWD_LEVEL_META[activeCoach.crowdLevel].description}
-                              </p>
-                            </div>
+      {/* Selected Coach Inspector Bar */}
+      <Panel className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-display text-sm font-bold text-(--rp-text)">
+              Coach {activeCoach.coachNumber} ({COACH_CATEGORY_META[activeCoach.category].label})
+            </span>
+            <CrowdBadge level={activeCoach.crowdLevel} />
+            <span
+              className={cn(
+                "rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold",
+                activeKindMeta.badgeClass,
+              )}
+            >
+              {activeKindMeta.label}
+            </span>
+          </div>
+          <p className="text-xs text-(--rp-text-muted)">
+            {CROWD_LEVEL_META[activeCoach.crowdLevel].description}
+          </p>
+        </div>
 
-                          <div className="grid grid-cols-3 gap-4 border-t border-(--rp-border) pt-3 font-mono text-xs sm:border-t-0 sm:pt-0">
-                            <div>
-                              <MonoLabel className="block text-[10px]">DENSITY INDEX</MonoLabel>
-                              <span className="text-sm font-bold tabular-nums">
-                                {activeCoach.densityScore !== null ? `${activeCoach.densityScore}/100` : "Unknown"}
-                              </span>
-                            </div>
-                            <div>
-                              <MonoLabel className="block text-[10px]">CONFIDENCE</MonoLabel>
-                              <div className="mt-0.5">
-                                <ConfidenceIndicator confidence={activeCoach.confidence} compact />
-                              </div>
-                            </div>
-                            <div>
-                              <MonoLabel className="block text-[10px]">RECENT REPORTS</MonoLabel>
-                              <span className="text-sm font-bold tabular-nums">
-                                {activeCoach.reportCount ?? 0} · {SOURCE_LABELS[activeCoach.source]}
-                              </span>
-                            </div>
-                          </div>
-                        </Panel>
+        <div className="grid grid-cols-3 gap-4 border-t border-(--rp-border) pt-3 font-mono text-xs sm:border-t-0 sm:pt-0">
+          <div>
+            <MonoLabel className="block text-[10px]">DENSITY INDEX</MonoLabel>
+            <span className="text-sm font-bold tabular-nums">
+              {activeCoach.densityScore !== null ? `${activeCoach.densityScore}/100` : "Unknown"}
+            </span>
+          </div>
+          <div>
+            <MonoLabel className="block text-[10px]">CONFIDENCE</MonoLabel>
+            <div className="mt-0.5">
+              <ConfidenceIndicator confidence={activeCoach.confidence} compact />
+            </div>
+          </div>
+          <div>
+            <MonoLabel className="block text-[10px]">RECENT REPORTS</MonoLabel>
+            <span className="text-sm font-bold tabular-nums">
+              {activeCoach.reportCount ?? 0} · {SOURCE_LABELS[activeCoach.source]}
+            </span>
+          </div>
+        </div>
+      </Panel>
 
-                    {/* Mandatory Transparency Disclaimer */}
-                    <div className="mt-3 flex items-start gap-2 text-xs text-(--rp-text-muted)">
-                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--rp-accent)" aria-hidden="true" />
-                      <p>
-                        {snapshot.methodologyNote} Image-based estimates reflect visible doorway/platform passenger
-                        density only and never represent complete interior coach occupancy.
-                      </p>
-                    </div>
+      {/* Mandatory Transparency Disclaimer */}
+      <div className="mt-3 flex items-start gap-2 text-xs text-(--rp-text-muted)">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--rp-accent)" aria-hidden="true" />
+        <p>
+          {snapshot.methodologyNote} Image-based estimates reflect visible doorway/platform passenger
+          density only and never represent complete interior coach occupancy.
+        </p>
+      </div>
 
-                    {/* Coach Detail Drawer */}
-                    <Drawer
-                      open={drawerOpen}
-                      onClose={() => setDrawerOpen(false)}
-                      title={`Coach ${activeCoach.coachNumber} · ${COACH_CATEGORY_META[activeCoach.category].label}`}
-                      description={`${snapshot.trainCode} · ${snapshot.originCode} → ${snapshot.destinationCode}`}
-                      footer={
-                        <Button variant="secondary" onClick={() => setDrawerOpen(false)}>
-                          Close Inspector
-                        </Button>
-                      }
-                    >
-                      <div className="space-y-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <CrowdBadge
-                            level={activeCoach.crowdLevel}
-                            {...(activeCoach.densityScore !== null
-                              ? { densityScore: activeCoach.densityScore }
-                              : {})}
-                          />
-                          <span
-                            className={cn(
-                              "rounded border px-2 py-0.5 font-mono text-[11px] font-semibold",
-                              activeKindMeta.badgeClass,
-                            )}
-                          >
-                            {activeKindMeta.label}
-                          </span>
-                        </div>
+      {/* Coach Detail Drawer */}
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        title={`Coach ${activeCoach.coachNumber} · ${COACH_CATEGORY_META[activeCoach.category].label}`}
+        description={`${snapshot.trainCode} · ${snapshot.originCode} → ${snapshot.destinationCode}`}
+        footer={
+          <Button variant="secondary" onClick={() => setDrawerOpen(false)}>
+            Close Inspector
+          </Button>
+        }
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <CrowdBadge
+              level={activeCoach.crowdLevel}
+              {...(activeCoach.densityScore !== null
+                ? { densityScore: activeCoach.densityScore }
+                : {})}
+            />
+            <span
+              className={cn(
+                "rounded border px-2 py-0.5 font-mono text-[11px] font-semibold",
+                activeKindMeta.badgeClass,
+              )}
+            >
+              {activeKindMeta.label}
+            </span>
+          </div>
 
-                        <Panel className="space-y-2.5 text-xs">
-                          <div className="flex justify-between">
-                            <span className="text-(--rp-text-muted)">Data Source</span>
-                            <span className="font-mono font-semibold">{SOURCE_LABELS[activeCoach.source]}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-(--rp-text-muted)">Recent Reports</span>
-                            <span className="font-mono font-semibold tabular-nums">
-                              {activeCoach.reportCount ?? 0}
-                            </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-(--rp-text-muted)">Visible Person Est.</span>
-                            <span className="font-mono font-semibold tabular-nums">
-                              {activeCoach.visiblePersonEstimate !== null
-                                ? `~${activeCoach.visiblePersonEstimate}`
-                                : "Unknown"}
-                            </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-(--rp-text-muted)">Last Updated</span>
-                            <span className="font-mono font-semibold">
-                              {new Date(activeCoach.updatedAtIso).toLocaleTimeString()}
-                            </span>
-                          </div>
-                        </Panel>
+          <Panel className="space-y-2.5 text-xs">
+            <div className="flex justify-between">
+              <span className="text-(--rp-text-muted)">Data Source</span>
+              <span className="font-mono font-semibold">{SOURCE_LABELS[activeCoach.source]}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-(--rp-text-muted)">Recent Reports</span>
+              <span className="font-mono font-semibold tabular-nums">
+                {activeCoach.reportCount ?? 0}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-(--rp-text-muted)">Visible Person Est.</span>
+              <span className="font-mono font-semibold tabular-nums">
+                {activeCoach.visiblePersonEstimate !== null
+                  ? `~${activeCoach.visiblePersonEstimate}`
+                  : "Unknown"}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-(--rp-text-muted)">Last Updated</span>
+              <span className="font-mono font-semibold">
+                {new Date(activeCoach.updatedAtIso).toLocaleTimeString()}
+              </span>
+            </div>
+          </Panel>
 
-                        <div>
-                          <MonoLabel className="mb-1.5 block">OBSERVATION CONFIDENCE</MonoLabel>
-                          <ConfidenceIndicator
-                            confidence={activeCoach.confidence}
-                            sourceLabel={SOURCE_LABELS[activeCoach.source]}
-                          />
-                        </div>
+          <div>
+            <MonoLabel className="mb-1.5 block">OBSERVATION CONFIDENCE</MonoLabel>
+            <ConfidenceIndicator
+              confidence={activeCoach.confidence}
+              sourceLabel={SOURCE_LABELS[activeCoach.source]}
+            />
+          </div>
 
-                        <Text variant="muted" className="text-xs">
-                          {CROWD_LEVEL_META[activeCoach.crowdLevel].description}
-                        </Text>
-                      </div>
-                    </Drawer>
-                </Card>
-              );
+          <Text variant="muted" className="text-xs">
+            {CROWD_LEVEL_META[activeCoach.crowdLevel].description}
+          </Text>
+        </div>
+      </Drawer>
+    </Card>
+  );
 }

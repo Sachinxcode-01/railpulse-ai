@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #070B14;
-  --color-deep-navy: #101827;
-  --color-surface: #172235;
-  --color-electric-cyan: #22D3EE;
-  --color-electric-blue: #3B82F6;
+  --color-midnight: #080B12;
+  --color-deep-navy: #0D1525;
+  --color-surface: #141E30;
+  --color-electric-cyan: #00D9F5;
+  --color-electric-blue: #4169FF;
+  --color-digital-violet: #8B5CF6;
   --color-crowd-low: #10B981;
   --color-crowd-moderate: #F59E0B;
   --color-crowd-high: #F97316;
@@ -71,32 +72,33 @@
 .dark {
   color-scheme: dark;
 
-  /* Semantic Surface & Text Tokens (Dark Midnight Telemetry Theme) */
-  --rp-bg: #070B14;
-  --rp-bg-elevated: #101827;
-  --rp-surface: #172235;
-  --rp-surface-hover: #1E2C45;
-  --rp-surface-active: #263654;
-  --rp-border: #24324A;
-  --rp-border-strong: #384D70;
+  /* Semantic Surface & Text Tokens (Obsidian & Midnight Telemetry Theme) */
+  --rp-bg: #080B12;
+  --rp-bg-elevated: #0D1525;
+  --rp-surface: #141E30;
+  --rp-surface-hover: #1B2840;
+  --rp-surface-active: #233352;
+  --rp-border: #1E2D45;
+  --rp-border-strong: #32486B;
   --rp-text: #F8FAFC;
   --rp-text-muted: #94A3B8;
   --rp-text-subtle: #64748B;
 
   /* Accent & Brand */
-  --rp-accent: #22D3EE;
-  --rp-accent-hover: #06B6D4;
-  --rp-accent-soft: rgba(34, 211, 238, 0.14);
-  --rp-accent-foreground: #070B14;
-  --rp-accent-blue: #3B82F6;
+  --rp-accent: #00D9F5;
+  --rp-accent-hover: #00C2DC;
+  --rp-accent-soft: rgba(0, 217, 245, 0.12);
+  --rp-accent-foreground: #080B12;
+  --rp-accent-blue: #4169FF;
+  --rp-accent-violet: #8B5CF6;
 
   /* Overlays & Elevation */
-  --rp-backdrop: rgba(3, 6, 14, 0.72);
-  --rp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --rp-shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
-  --rp-shadow-lg: 0 22px 48px -12px rgba(0, 0, 0, 0.72);
-  --rp-shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 10px 30px -10px rgba(34, 211, 238, 0.22);
-  --rp-grid-line: rgba(34, 211, 238, 0.04);
+  --rp-backdrop: rgba(4, 7, 14, 0.76);
+  --rp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --rp-shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.6);
+  --rp-shadow-lg: 0 24px 52px -14px rgba(0, 0, 0, 0.78);
+  --rp-shadow-glow: 0 0 0 1px rgba(0, 217, 245, 0.28), 0 10px 28px -10px rgba(0, 217, 245, 0.18);
+  --rp-grid-line: rgba(0, 217, 245, 0.035);
 }
 
 html,
@@ -180,25 +182,21 @@ body {
 }
 
 .rp-gradient-text {
-  background: linear-gradient(120deg, #22d3ee 0%, #3b82f6 50%, #38bdf8 100%);
-  background-size: 200% 200%;
+  background: linear-gradient(120deg, #00d9f5 0%, #4169ff 55%, #8b5cf6 100%);
+  background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: rp-gradient-shift 6s ease infinite;
 }
 
 .rp-pulse-ring {
-  animation: rp-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.rp-scan-sweep {
-  animation: rp-scan-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: rp-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .rp-spotlight-card {
   position: relative;
   overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .rp-spotlight-card::before {
@@ -239,12 +237,12 @@ body {
 
   .rp-skeleton-shimmer,
   .rp-gradient-text,
-    .rp-pulse-ring,
-    .rp-scan-sweep {
-      animation: none !important;
-    }
-
-    .rp-spotlight-card::before {
-      display: none;
-    }
+  .rp-pulse-ring,
+  .rp-scan-sweep {
+    animation: none !important;
   }
+
+  .rp-spotlight-card::before {
+    display: none;
+  }
+}

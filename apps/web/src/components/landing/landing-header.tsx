@@ -61,70 +61,70 @@ export function LandingHeader() {
           ))}
         </nav>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden md:block">
-              <AccessibilityControls compact />
-            </div>
-            <Link
-              href="/demo"
-              className="hidden min-h-9 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-(--rp-text-muted) transition-colors duration-200 hover:bg-(--rp-surface) hover:text-(--rp-text) sm:inline-flex"
-            >
-              Guest Demo
-            </Link>
+        <div className="flex items-center gap-2">
+          <div className="hidden md:block">
+            <AccessibilityControls compact />
+          </div>
+          <Link
+            href="/demo"
+            className="hidden min-h-9 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold text-(--rp-text-muted) transition-colors duration-200 hover:bg-(--rp-surface) hover:text-(--rp-text) sm:inline-flex"
+          >
+            Guest Demo
+          </Link>
+          <Link
+            href="/dashboard"
+            className="group inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-(--rp-accent) px-3.5 text-xs font-semibold text-(--rp-accent-foreground) shadow-(--rp-shadow-sm) transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-(--rp-accent-hover)"
+          >
+            <span>Explore Crowd Radar</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+          <ThemeToggle />
+        </div>
+      </div>
+
+      <Drawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        side="left"
+        title="RailPulse AI"
+        description="Mumbai Suburban Crowd Intelligence"
+      >
+        <div className="space-y-6">
+          <nav aria-label="Mobile landing sections" className="space-y-1">
+            {ANCHOR_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setDrawerOpen(false)}
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-(--rp-text-muted) transition-colors hover:bg-(--rp-surface) hover:text-(--rp-text)"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="space-y-2 border-t border-(--rp-border) pt-4">
             <Link
               href="/dashboard"
-              className="group inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-(--rp-accent) px-3.5 text-xs font-semibold text-(--rp-accent-foreground) shadow-(--rp-shadow-sm) transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-(--rp-accent-hover)"
+              onClick={() => setDrawerOpen(false)}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--rp-accent) px-4 text-sm font-semibold text-(--rp-accent-foreground)"
             >
               <span>Explore Live Radar</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <ThemeToggle />
+            <Link
+              href="/demo"
+              onClick={() => setDrawerOpen(false)}
+              className="flex min-h-11 w-full items-center justify-center rounded-lg border border-(--rp-border) bg-(--rp-surface) px-4 text-sm font-semibold text-(--rp-text)"
+            >
+              Open Guest Demo
+            </Link>
           </div>
         </div>
-
-        <Drawer
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          side="left"
-          title="RailPulse AI"
-          description="Mumbai Suburban Crowd Intelligence"
-        >
-          <div className="space-y-6">
-            <nav aria-label="Mobile landing sections" className="space-y-1">
-              {ANCHOR_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setDrawerOpen(false)}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-(--rp-text-muted) transition-colors hover:bg-(--rp-surface) hover:text-(--rp-text)"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="space-y-2 border-t border-(--rp-border) pt-4">
-              <Link
-                href="/dashboard"
-                onClick={() => setDrawerOpen(false)}
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--rp-accent) px-4 text-sm font-semibold text-(--rp-accent-foreground)"
-              >
-                <span>Explore Live Radar</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/demo"
-                onClick={() => setDrawerOpen(false)}
-                className="flex min-h-11 w-full items-center justify-center rounded-lg border border-(--rp-border) bg-(--rp-surface) px-4 text-sm font-semibold text-(--rp-text)"
-              >
-                Open Guest Demo
-              </Link>
-            </div>
-          </div>
-        </Drawer>
+      </Drawer>
     </header>
   );
 }

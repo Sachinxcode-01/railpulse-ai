@@ -500,3 +500,24 @@
 ### Unresolved Blockers
 - **AWS CLI / Account Credentials Unavailable Locally**: Live `cdk deploy`, DynamoDB/S3/Rekognition/Cognito/CloudWatch execution logs, and live S3 object deletion verification cannot be executed from this environment without AWS credentials.
 - **Lighthouse CLI Unavailable Locally**: `lighthouse` CLI is not installed in this environment, so numerical Lighthouse Performance/Accessibility/LCP/CLS/INP scores were not measured.
+
+---
+
+## Next-Generation UI/UX Upgrade (Completed)
+
+### Implemented
+- **Refined Obsidian/Midnight/Cyan/Royal/Violet Palette & Linear-Grade Motion (`apps/web/src/app/globals.css`, `apps/web/src/components/motion/primitives.tsx`)**:
+  - Updated dark tokens to Obsidian Black (`#080B12`), Midnight Navy (`#0D1525`), Premium Surface (`#141E30`), Electric Cyan (`#00D9F5`), Royal Blue (`#4169FF`), and Digital Violet (`#8B5CF6`).
+  - Removed distracting continuous scan-sweep, parallax, and cursor-following effects in favor of crisp 150–180ms hover lifts and spring navigation indicators.
+- **Landing Hero, Navigation & Interactive Upgrades (`apps/web/src/app/page.tsx`, `landing-header.tsx`, `app-shell.tsx`, `coach-radar.tsx`, `journey-planner-workflow.tsx`)**:
+  - Updated primary CTAs to `"Explore Crowd Radar"` and `"Scan Your Surroundings"`.
+  - Added `layoutId="desktop-nav-active"` animated active navigation pill and localized labels in `AppShell`.
+  - Centralized 12-coach category generation in `demo-data.ts` and `scanner-demo-section.tsx` via `getCoachConfiguration` (eliminating independent hardcoded coach layouts and interior seating/standing claims).
+  - Added quick station search (English name, station code, Marathi name) with 1-tap Origin/Dest chips in `JourneyPlannerWorkflow`.
+
+### Verified
+- `pnpm lint`: passed (`0` errors).
+- `pnpm typecheck`: passed across all workspace packages.
+- `pnpm test`: passed (`15` test files, `55` tests).
+- `pnpm build`: passed (`apps/web` 14/14 static pages, shared First Load JS `104 kB`).
+- `pnpm exec playwright test --workers=2`: passed (`14/14` Chromium E2E tests in `27.7s`).
