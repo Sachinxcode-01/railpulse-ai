@@ -214,3 +214,30 @@
 
 ### Remaining Limitations (Phase 08)
 - Live DynamoDB `COACH_OCCUPANCY_TABLE` queries are wired in `DynamoDbCoachOccupancyRepository` and tested via repository mocks; live AWS table data requires CDK deployment.
+
+---
+
+## Phase 09: Crowd Reporting and Aggregation (Completed)
+
+### Implemented
+- **Reporting & Aggregation Contracts (`packages/contracts/src/index.ts`)**:
+  - Extended `ManualCrowdReportInputSchema` with `reportMode` (`"manual" | "ai_assisted"`), `platformZone`, `observedAtIso`, `aiScanId`, `imageQualityScore`, `visiblePersonEstimate`, `sessionId`, and `isSimulated`.
+  - Added `AggregatedCoachSnapshotSchema`.
+- **Crowd Aggregation Engine (`services/api/src/modules/crowd-reports/aggregation-engine.ts`)**:
+  - Implemented `aggregateCoachObservations` with exponential time-decay weighting (`HALF_LIFE_MINUTES = 12`), source reliability weights (`ai_visible_estimate: 0.88`, `commuter_report: 0.78`), image quality scaling, report consistency variance penalties, observation count scaling, stale expiry (`> 30 min` -> `unknown` with `densityScore: null`), and strict isolation between simulated and genuine observations.
+- **Conditional-Write Repository & Abuse Prevention (`services/api/src/modules/crowd-reports/`)**:
+  - Built `DynamoDbCrowdReportsRepository` and `InMemoryCrowdReportsRepository` in `crowd-reports.repository.ts`, keeping individual observations separate from aggregated snapshots, enforcing DynamoDB conditional writes (`attribute_not_exists(idempotencyKey)` and `attribute_not_exists(pk) AND attribute_not_exists(sk)`), and recalculating affected coach snapshots after each accepted report.
+  - Updated `crowd-reports.handler.ts` and `lambda-router.ts` to validate observation timestamps, deduplicate via `Idempotency-Key` and session cooldown, and reject unauthorized `PUT`/`PATCH`/`DELETE` mutations on `/v1/reports` with `403 FORBIDDEN`.
+- **Fast Commuter Reporting Workflow (`/report`)**:
+  - Built `FastReportWorkflow` (`apps/web/src/features/reporting/fast-report-workflow.tsx`) and `apps/web/src/app/report/page.tsx` supporting manual & AI-assisted modes, station/train/coach/platform-zone selection, timestamp input, classification buttons, and confirmation.
+
+### Verified
+- `pnpm --filter @railpulse/api build` & `pnpm --filter @railpulse/infrastructure synth` passed.
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`33/33` Vitest unit tests, including `tests/unit/crowd-aggregation.test.ts`).
+- `pnpm build` passed (all 10 Next.js static routes, `/report` at 6.48 kB).
+- `pnpm exec playwright test --workers=2` passed (`11/11` Chromium tests in 18.6s, including `/report` submission & confirmation).
+
+### Remaining Limitations (Phase 09)
+- Live DynamoDB conditional writes and snapshot updates in `DynamoDbCrowdReportsRepository` require deploying the CDK stack; local dev and tests use `InMemoryCrowdReportsRepository` and explicit Demo Adapter isolation.

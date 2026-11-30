@@ -30,9 +30,23 @@ export {
 export {
   handleListReports,
   handleCreateReport,
+  handleUnauthorizedReportMutation,
   listMockReports,
   createMockReport,
+  type CrowdReportRecord,
+  type CrowdReportsRepository,
 } from "./modules/crowd-reports/crowd-reports.handler";
+export {
+  InMemoryCrowdReportsRepository,
+  DynamoDbCrowdReportsRepository,
+  defaultCrowdReportsRepository,
+} from "./modules/crowd-reports/crowd-reports.repository";
+export {
+  aggregateCoachObservations,
+  HALF_LIFE_MINUTES,
+  MAX_OBSERVATION_AGE_MINUTES,
+  type IndividualCrowdObservation,
+} from "./modules/crowd-reports/aggregation-engine";
 export {
   handleAiScanEstimate,
   handleAnalyzeScannerImage,

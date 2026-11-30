@@ -164,12 +164,35 @@ export const StationDashboardResponseSchema = z.object({
 
 export const ManualCrowdReportInputSchema = z.object({
   line: RailwayLineSchema,
-  stationCode: z.string().min(2),
-  trainCode: z.string().min(1),
+  stationCode: z.string().min(2).max(10),
+  trainCode: z.string().min(1).max(64),
   coachNumber: z.number().int().min(1).max(15),
+  platformZone: z.number().int().min(1).max(15).optional(),
   crowdLevel: CrowdLevelSchema.exclude(["unknown"]),
+  reportMode: z.enum(["manual", "ai_assisted"]).default("manual"),
+  observedAtIso: z.string().datetime().optional(),
+  aiScanId: z.string().min(1).max(128).optional(),
+  imageQualityScore: z.number().min(0).max(1).optional(),
+  visiblePersonEstimate: z.number().int().min(0).optional(),
+  sessionId: z.string().min(8).max(128).optional(),
+  isSimulated: z.boolean().default(false),
   note: z.string().max(160).optional(),
 });
+
+export const AggregatedCoachSnapshotSchema = z.object({
+  trainCode: z.string().min(1),
+  coachNumber: z.number().int().min(1).max(15),
+  crowdLevel: CrowdLevelSchema,
+  densityScore: z.number().min(0).max(100).nullable(),
+  confidence: z.number().min(0).max(1),
+  observationCount: z.number().int().min(0),
+  informationKind: InformationKindSchema,
+  isDemoData: z.boolean(),
+  updatedAtIso: z.string().datetime(),
+  expiresAtIso: z.string().datetime(),
+});
+
+export type AggregatedCoachSnapshot = z.infer<typeof AggregatedCoachSnapshotSchema>;
 
 export const AiScanResultSchema = z.object({
   coachNumber: z.number().int().min(1).max(15),

@@ -7,7 +7,12 @@ import {
   handleCreateScannerUploadUrl,
 } from "../modules/ai-scanner/ai-scanner.handler";
 import { buildMockTrainOccupancy, handleGetCoachOccupancy } from "../modules/coach-occupancy/coach-occupancy.handler";
-import { handleCreateReport, handleListReports, listMockReports } from "../modules/crowd-reports/crowd-reports.handler";
+import {
+  handleCreateReport,
+  handleListReports,
+  handleUnauthorizedReportMutation,
+  listMockReports,
+} from "../modules/crowd-reports/crowd-reports.handler";
 import { handleHealthCheck } from "../modules/health/health.handler";
 import { buildMockPlatformHeatmap, handleGetPlatformHeatmap } from "../modules/platform-heatmaps/platform-heatmaps.handler";
 import { buildMockPredictions, handleGetPredictions } from "../modules/predictions/predictions.handler";
@@ -57,7 +62,7 @@ async function handleStationDashboard(ctx: ApiRequestContext): Promise<HttpRespo
     const activeTrain = buildMockTrainOccupancy(`${line.toLowerCase()}-active`, line);
     const heatmap = buildMockPlatformHeatmap(stationCode);
     const predictions = buildMockPredictions({ stationCode, line, direction, serviceType });
-    const recentReports = listMockReports({ line, stationCode });
+    const recentReports = await listMockReports({ line, stationCode });
 
     return {
       isDemoData: true,
@@ -114,6 +119,9 @@ export async function routeApiRequest(ctx: ApiRequestContext): Promise<HttpRespo
   }
   if (method === "POST" && path === "/v1/reports") {
     return handleCreateReport(ctx);
+  }
+  if ((method === "PUT" || method === "PATCH" || method === "DELETE") && path.startsWith("/v1/reports")) {
+    return handleUnauthorizedReportMutation(ctx);
   }
   if (method === "POST" && path === "/v1/scanner/estimate") {
     return handleAiScanEstimate(ctx);
