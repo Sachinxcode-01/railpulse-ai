@@ -424,3 +424,30 @@
 - `pnpm typecheck` passed across all workspace packages.
 - `pnpm test` passed (`15` test files, `55` Vitest unit tests, including `tests/unit/i18n-and-pwa.test.ts`).
 - `pnpm build` passed across all workspace packages (`apps/web` static build: 14/14 pages).
+
+---
+
+## Phase 17: Complete Application Audit (Completed)
+
+### Audit Findings & Remediations
+- **Credentials & Secrets**: Scanned `apps/web`, `services/api`, `packages/*`, and `infrastructure/lib` — 0 hardcoded AWS keys, private keys, or credentials found.
+- **Authorization, Validation & File Uploads**:
+  - Verified Zod validation on all API request inputs (`parseWithSchema`) and environment variables (`WebEnvSchema`, `ApiEnvSchema`).
+  - Verified S3 upload bucket enforces `BLOCK_ALL` public access, `enforceSSL: true`, and ephemeral frame deletion; Rekognition `DetectLabels` performs anonymous person bounding boxes without facial recognition.
+  - Verified RS256 JWT verification (`verifyJwtToken`) and server-side RBAC (`requireRole`) on `/v1/auth/*` and `/v1/admin/*` endpoints; frontend role flags are ignored.
+- **Bundle, Image & Dynamic Import Optimizations**:
+  - Enabled `images: { formats: ["image/avif", "image/webp"] }` and `compress: true` in `apps/web/next.config.ts`, with `quality={82}` and `priority` on the landing hero `<Image>`.
+  - Converted below-the-fold landing demo sections (`RadarDemoSection`, `ScannerDemoSection`, `PlatformHeatmapPreview`, `FaqSection`) in `apps/web/src/app/page.tsx` to `next/dynamic` with `Skeleton` fallbacks (matching `StationCrowdMap` and `MumbaiRouteMap`, which already use `dynamic(..., { ssr: false })`).
+- **E2E, Responsive & Accessibility Verification**:
+  - Expanded `tests/e2e/smoke.spec.ts` to test `/planner`, `/auth`, `/admin`, `en` <-> `hi` `<html lang>` switching, and zero horizontal overflow across 8 primary routes at `360px`, `768px`, `1024px`, and `1440px`.
+
+### Measured Results
+- `pnpm lint`: passed (`0` errors).
+- `pnpm typecheck`: passed across all workspace packages.
+- `pnpm test`: passed (`15` test files, `55` unit/API-integration/security/i18n-PWA tests).
+- `pnpm build`: passed (`apps/web` 14/14 static pages; shared First Load JS `104 kB`; `/` `13.4 kB` / `202 kB`; `/dashboard` `13.5 kB` / `236 kB`; `/planner` `9.62 kB` / `217 kB`; `/admin` `8.26 kB` / `215 kB`).
+- `pnpm exec playwright test --workers=2`: passed (`14/14` Chromium E2E tests in `26.7s`).
+
+### Remaining Limitations
+- `lighthouse` CLI is not installed in this environment, so numerical Lighthouse Performance (90+), Accessibility (95+), LCP (<2.5s), CLS (<0.1), and INP (<200ms) scores were not measured via Lighthouse CLI and are not fabricated.
+- Live AWS deployment (`cdk deploy`), DynamoDB conditional writes, S3 presigned uploads, Rekognition `DetectLabels`, and Cognito User Pool flows require provisioning into an AWS account; local/CI runs use in-memory repositories and `InMemoryLocalAuthService` with RS256 JWT signing.

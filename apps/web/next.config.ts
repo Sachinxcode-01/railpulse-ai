@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     "@railpulse/contracts",
     "@railpulse/validation",
   ],
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
 };
