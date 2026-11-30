@@ -14,6 +14,11 @@ import {
   listMockReports,
 } from "../modules/crowd-reports/crowd-reports.handler";
 import {
+  handleGetAdminAnalytics,
+  handleGetAdminAuditLogs,
+  handleModerateReport,
+} from "../modules/admin-analytics/admin-analytics.handler";
+import {
   handleAdminAuditSummary,
   handleConfirmForgotPassword,
   handleDeleteAccount,
@@ -181,6 +186,15 @@ export async function routeApiRequest(ctx: ApiRequestContext): Promise<HttpRespo
   }
   if (method === "GET" && path === "/v1/admin/audit-summary") {
     return handleAdminAuditSummary(ctx);
+  }
+  if (method === "GET" && path === "/v1/admin/analytics") {
+    return handleGetAdminAnalytics(ctx);
+  }
+  if (method === "POST" && path === "/v1/admin/moderation") {
+    return handleModerateReport(ctx);
+  }
+  if (method === "GET" && path === "/v1/admin/audit-logs") {
+    return handleGetAdminAuditLogs(ctx);
   }
 
   const stationDashboardMatch = /^\/v1\/stations\/([^/]+)\/dashboard$/.exec(path);

@@ -264,6 +264,9 @@ export class FoundationStack extends cdk.Stack {
       { path: "/v1/auth/privacy", method: apigatewayv2.HttpMethod.PATCH },
       { path: "/v1/auth/account", method: apigatewayv2.HttpMethod.DELETE },
       { path: "/v1/admin/audit-summary", method: apigatewayv2.HttpMethod.GET },
+      { path: "/v1/admin/analytics", method: apigatewayv2.HttpMethod.GET },
+      { path: "/v1/admin/moderation", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/admin/audit-logs", method: apigatewayv2.HttpMethod.GET },
     ];
 
     for (const route of apiRoutes) {

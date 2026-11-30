@@ -664,3 +664,123 @@ export type AuthSessionResponse = z.infer<typeof AuthSessionResponseSchema>;
 export type AuthActionMessage = z.infer<typeof AuthActionMessageSchema>;
 export type AdminAuditSummary = z.infer<typeof AdminAuditSummarySchema>;
 
+export const AdminAnalyticsRangeSchema = z.enum(["24h", "7d", "30d", "all"]);
+export const AdminDataScopeSchema = z.enum(["real_only", "demonstration_only"]);
+export const ModerationStatusSchema = z.enum(["pending", "approved", "flagged", "dismissed"]);
+export const ModerationActionSchema = z.enum(["approve", "flag", "dismiss"]);
+
+export const AdminStationOverviewItemSchema = z.object({
+  stationCode: z.string().min(2),
+  stationName: z.string().min(1),
+  lines: z.array(RailwayLineSchema),
+  lat: z.number(),
+  lng: z.number(),
+  crowdLevel: CrowdLevelSchema,
+  averageDensityScore: z.number().min(0).max(100).nullable(),
+  observationCount: z.number().int().min(0),
+  averageConfidence: z.number().min(0).max(1),
+  freshnessStatus: DataFreshnessStatusSchema,
+});
+
+export const AdminTimePeriodTrendItemSchema = z.object({
+  period: z.enum(["morning_peak", "midday", "evening_peak", "late_night"]),
+  label: z.string().min(1),
+  averageDensityScore: z.number().min(0).max(100).nullable(),
+  observationCount: z.number().int().min(0),
+});
+
+export const AdminRouteConditionItemSchema = z.object({
+  line: RailwayLineSchema,
+  lineName: z.string().min(1),
+  averageDensityScore: z.number().min(0).max(100).nullable(),
+  crowdLevel: CrowdLevelSchema,
+  observationCount: z.number().int().min(0),
+  peakStationCode: z.string().nullable(),
+});
+
+export const AdminCoachUtilizationItemSchema = z.object({
+  coachNumber: z.number().int().min(1).max(15),
+  averageDensityScore: z.number().min(0).max(100).nullable(),
+  crowdLevel: CrowdLevelSchema,
+  reportCount: z.number().int().min(0),
+});
+
+export const AdminModeratableReportSchema = z.object({
+  reportId: z.string().min(1),
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2),
+  trainCode: z.string().min(1),
+  coachNumber: z.number().int().min(1).max(15),
+  crowdLevel: CrowdLevelSchema,
+  source: DataSourceSchema,
+  reportedAtIso: z.string().datetime(),
+  confidence: z.number().min(0).max(1),
+  imageQualityScore: z.number().min(0).max(1).optional(),
+  moderationStatus: ModerationStatusSchema,
+  isSimulated: z.boolean(),
+});
+
+export const ModerationActionRequestSchema = z.object({
+  reportId: z.string().min(1),
+  action: ModerationActionSchema,
+  reason: z.string().trim().min(3).max(240),
+});
+
+export const ModerationAuditRecordSchema = z.object({
+  auditId: z.string().min(1),
+  reportId: z.string().min(1),
+  action: ModerationActionSchema,
+  previousStatus: ModerationStatusSchema,
+  newStatus: ModerationStatusSchema,
+  reason: z.string().min(1),
+  moderatorSub: z.string().min(1),
+  moderatorEmail: z.string().email(),
+  timestampIso: z.string().datetime(),
+});
+
+export const AdminAnalyticsOverviewSchema = z.object({
+  dataScope: AdminDataScopeSchema,
+  range: AdminAnalyticsRangeSchema,
+  isDemoData: z.boolean(),
+  authorityDisclaimer: z.string().min(1),
+  stationOverview: z.array(AdminStationOverviewItemSchema),
+  timePeriodTrends: z.array(AdminTimePeriodTrendItemSchema),
+  routeConditions: z.array(AdminRouteConditionItemSchema),
+  coachUtilization: z.array(AdminCoachUtilizationItemSchema),
+  reportActivity: z.object({
+    totalRealReports: z.number().int().min(0),
+    totalSimulatedExcluded: z.number().int().min(0),
+    manualReports: z.number().int().min(0),
+    aiAssistedReports: z.number().int().min(0),
+    pendingModerationCount: z.number().int().min(0),
+  }),
+  aiScanStats: z.object({
+    totalAiScans: z.number().int().min(0),
+    averageImageQuality: z.number().min(0).max(1).nullable(),
+    lowQualityScansCount: z.number().int().min(0),
+  }),
+  freshnessSummary: z.object({
+    fresh: z.number().int().min(0),
+    aging: z.number().int().min(0),
+    stale: z.number().int().min(0),
+    offline: z.number().int().min(0),
+  }),
+  lowConfidenceObservations: z.array(AdminModeratableReportSchema),
+  moderationQueue: z.array(AdminModeratableReportSchema),
+  recentAuditLogs: z.array(ModerationAuditRecordSchema),
+  generatedAtIso: z.string().datetime(),
+});
+
+export type AdminAnalyticsRange = z.infer<typeof AdminAnalyticsRangeSchema>;
+export type AdminDataScope = z.infer<typeof AdminDataScopeSchema>;
+export type ModerationStatus = z.infer<typeof ModerationStatusSchema>;
+export type ModerationAction = z.infer<typeof ModerationActionSchema>;
+export type AdminStationOverviewItem = z.infer<typeof AdminStationOverviewItemSchema>;
+export type AdminTimePeriodTrendItem = z.infer<typeof AdminTimePeriodTrendItemSchema>;
+export type AdminRouteConditionItem = z.infer<typeof AdminRouteConditionItemSchema>;
+export type AdminCoachUtilizationItem = z.infer<typeof AdminCoachUtilizationItemSchema>;
+export type AdminModeratableReport = z.infer<typeof AdminModeratableReportSchema>;
+export type ModerationActionRequest = z.infer<typeof ModerationActionRequestSchema>;
+export type ModerationAuditRecord = z.infer<typeof ModerationAuditRecordSchema>;
+export type AdminAnalyticsOverview = z.infer<typeof AdminAnalyticsOverviewSchema>;
+

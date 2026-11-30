@@ -382,3 +382,24 @@
 - `pnpm test` passed (`13` test files, `50` Vitest unit tests, including 4 new tests in `tests/unit/auth-and-security.test.ts`).
 - `pnpm build` passed across all workspace packages (`apps/web` static build: 13/13 pages including `/auth`).
 - `pnpm --filter @railpulse/infrastructure synth` passed.
+
+---
+
+## Phase 15: Railway Crowd Analytics (Completed)
+
+### Implemented
+- **Analytics & Moderation Contracts (`packages/contracts/src/index.ts`)**:
+  - Added `AdminAnalyticsRangeSchema`, `AdminDataScopeSchema`, `ModerationStatusSchema`, `ModerationActionSchema`, `AdminStationOverviewItemSchema`, `AdminTimePeriodTrendItemSchema`, `AdminRouteConditionItemSchema`, `AdminCoachUtilizationItemSchema`, `AdminModeratableReportSchema`, `ModerationActionRequestSchema`, `ModerationAuditRecordSchema`, and `AdminAnalyticsOverviewSchema`.
+- **Backend Analytics Engine, Moderation & Audit Store (`services/api/src/modules/admin-analytics/`)**:
+  - `admin-analytics.engine.ts`: Computes station congestion overview, IST time-period trends, route-level crowd conditions (`WR`, `CR`, `HR`, `TH`), 12-coach utilization estimates, report activity, AI scan quality stats, data freshness monitoring, and low-confidence observation monitoring with strict separation between `real_only` and `demonstration_only` datasets.
+  - `moderation-audit.store.ts`: `InMemoryModerationAuditStore` maintaining report moderation statuses (`pending`, `approved`, `flagged`, `dismissed`) and immutable `ModerationAuditRecord` entries (`moderatorSub`, `moderatorEmail`, `reason`, `timestampIso`).
+  - `admin-analytics.handler.ts`: Enforces `requireRole(principal, ["administrator"])` on `GET /v1/admin/analytics`, `POST /v1/admin/moderation`, and `GET /v1/admin/audit-logs`, wired into `lambda-router.ts` and `foundation-stack.ts`.
+- **Restricted Admin Dashboard (`/admin`)**:
+  - Built `AdminAnalyticsDashboard` (`apps/web/src/features/admin-analytics/admin-analytics-dashboard.tsx`), `apps/web/src/app/admin/page.tsx`, and `apps/web/src/services/admin-analytics-api.ts` with geographic station congestion visualization, interactive time-period & 12-coach charts, date-range & data-scope filters, data tables, moderation queue, audit log viewer, and explicit non-endorsement disclaimer.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`14` test files, `52` Vitest unit tests, including `tests/unit/admin-analytics.test.ts`).
+- `pnpm build` passed across all workspace packages (`apps/web` static build including `/admin`).
+- `pnpm --filter @railpulse/infrastructure synth` passed.

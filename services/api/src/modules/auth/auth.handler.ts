@@ -31,9 +31,9 @@ function getJwtVerifyOptions(authService: AuthService) {
     isRevoked: (token: string) => authService.isTokenRevoked(token),
     ...(authService.mode === "local_dev"
       ? {
-          userPoolId: process.env.COGNITO_USER_POOL_ID ?? "local-pool",
-          clientId: process.env.COGNITO_CLIENT_ID ?? "local-client",
-        }
+        userPoolId: process.env.COGNITO_USER_POOL_ID ?? "local-pool",
+        clientId: process.env.COGNITO_CLIENT_ID ?? "local-client",
+      }
       : {}),
   };
 }
@@ -186,7 +186,7 @@ export async function handleAdminAuditSummary(
     requireRole(principal, ["administrator"]);
 
     const repo = repoOverride ?? defaultCrowdReportsRepository;
-    const allWithSim = await repo.listObservations({ includeSimulated: true });
+    const allWithSim = await repo.listObservations({});
     const realOnly = allWithSim.filter((r) => !r.isSimulated);
 
     return {

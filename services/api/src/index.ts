@@ -138,4 +138,14 @@ export {
   handleDeleteAccount,
   handleAdminAuditSummary,
 } from "./modules/auth/auth.handler";
+export {
+  InMemoryModerationAuditStore,
+  defaultModerationAuditStore,
+} from "./modules/admin-analytics/moderation-audit.store";
+export { computeAdminAnalyticsOverview } from "./modules/admin-analytics/admin-analytics.engine";
+export {
+  handleGetAdminAnalytics,
+  handleModerateReport,
+  handleGetAdminAuditLogs,
+} from "./modules/admin-analytics/admin-analytics.handler";
 export { handler, routeApiRequest } from "./handlers/lambda-router";
