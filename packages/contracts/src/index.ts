@@ -16,6 +16,9 @@ export const DataSourceSchema = z.enum([
   "ai_visible_estimate",
 ]);
 
+export const InformationKindSchema = z.enum(["observed", "predicted", "simulated"]);
+export type InformationKind = z.infer<typeof InformationKindSchema>;
+
 export const CoachObservationSchema = z.object({
   coachNumber: z.number().int().min(1).max(15),
   category: CoachCategorySchema,
@@ -28,7 +31,10 @@ export const CoachObservationSchema = z.object({
   confidence: z.number().min(0).max(1),
   visiblePersonEstimate: z.number().int().min(0).nullable(),
   source: DataSourceSchema,
+  informationKind: InformationKindSchema.default("simulated"),
+  reportCount: z.number().int().min(0).default(0),
   updatedAtIso: z.string().datetime(),
+  expiresAtIso: z.string().datetime().optional(),
 });
 
 export const TrainRadarSnapshotSchema = z.object({

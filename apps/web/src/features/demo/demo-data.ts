@@ -28,6 +28,8 @@ function buildDemoCoaches(scores: readonly (number | null)[], timestamp: string)
       confidence: score === null ? 0.15 : 0.84,
       visiblePersonEstimate: score === null ? null : Math.round(score * 0.42),
       source: "demo_simulation" as const,
+      informationKind: "simulated" as const,
+      reportCount: score === null ? 0 : (index % 4) + 1,
       updatedAtIso: timestamp,
     };
   });

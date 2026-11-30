@@ -36,6 +36,7 @@ export function useStationDashboardQuery(params: DashboardQueryParams) {
     queryFn: () => fetchStationDashboard(params, { useDemoAdapter }),
     enabled: !isOffline || useDemoAdapter,
     staleTime: 25_000,
+    refetchInterval: isOffline ? false : 30_000,
   });
 }
 

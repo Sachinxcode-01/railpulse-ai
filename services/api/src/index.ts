@@ -54,6 +54,12 @@ export {
   buildMockTrainOccupancy,
 } from "./modules/coach-occupancy/coach-occupancy.handler";
 export {
+  DynamoDbCoachOccupancyRepository,
+  filterExpiredObservations,
+  DEFAULT_OBSERVATION_MAX_AGE_MS,
+  type CoachOccupancyRepository,
+} from "./modules/coach-occupancy/coach-occupancy.repository";
+export {
   handleGetPlatformHeatmap,
   buildMockPlatformHeatmap,
 } from "./modules/platform-heatmaps/platform-heatmaps.handler";

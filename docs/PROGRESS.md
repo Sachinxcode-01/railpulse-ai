@@ -188,3 +188,29 @@
 
 ### Remaining Limitations (Phase 07)
 - Live S3 presigned upload and Amazon Rekognition `DetectLabels` execution require deploying the CDK stack to an AWS account and setting `NEXT_PUBLIC_API_BASE_URL` and `S3_SCANNER_BUCKET`; when unconfigured, `/scanner` displays the real configuration error and offers explicitly labeled Authorized Sample Demos.
+
+---
+
+## Phase 08: Interactive Train Coach Radar (Completed)
+
+### Implemented
+- **Contracts & DynamoDB Coach Occupancy (`packages/contracts`, `services/api`)**:
+  - Extended `CoachObservationSchema` with `informationKind` (`"observed" | "predicted" | "simulated"`), `reportCount`, and `expiresAtIso`.
+  - Built `DynamoDbCoachOccupancyRepository` and `filterExpiredObservations` in `services/api/src/modules/coach-occupancy/coach-occupancy.repository.ts`, ensuring expired observations (`expiresAtIso <= now` or live observations older than 30 minutes) are converted to `unknown` (`densityScore: null`, `confidence: 0`) and never shown as current.
+  - Updated `handleGetCoachOccupancy` and `buildMockTrainOccupancy` to support configurable `9`, `12`, and `15` coach rakes.
+- **Interactive SVG Train Coach Radar (`apps/web/src/features/coach-radar/coach-radar.tsx`)**:
+  - Built an interactive SVG train-car representation with cab/nose silhouettes, smooth density-bar transitions, responsive horizontal scrolling, and keyboard arrow/Home/End navigation.
+  - Each coach displays identifier (`C1`–`C15`), category (`GEN`, `LAD`, `FC`, `DIV`, `LUG`), crowd classification (color + icon + text), observation confidence, last updated age, recent report count, data source, and visibly distinct `OBSERVED` / `PREDICTED` / `SIMULATED` badges.
+  - Added eligible coach category filtering, comparatively lighter coach highlighting (`BEST`), and an accessible Coach Detail `Drawer`.
+  - Added 30-second periodic refresh (`refetchInterval: 30_000`) in `apps/web/src/hooks/use-dashboard-data.ts` and `9/12/15`-coach switching in `/demo`.
+
+### Verified
+- `pnpm --filter @railpulse/api build` & `pnpm --filter @railpulse/infrastructure synth` passed.
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`30/30` Vitest unit tests, including `tests/unit/coach-radar.test.ts`).
+- `pnpm build` passed across all workspace packages.
+- `pnpm exec playwright test --workers=2` passed (`10/10` Chromium tests in 19.5s, including `15-Coach` switching, Coach Detail `Drawer`, and zero horizontal overflow at `360px`, `768px`, `1024px`, and `1440px`).
+
+### Remaining Limitations (Phase 08)
+- Live DynamoDB `COACH_OCCUPANCY_TABLE` queries are wired in `DynamoDbCoachOccupancyRepository` and tested via repository mocks; live AWS table data requires CDK deployment.
