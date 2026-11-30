@@ -112,3 +112,30 @@
 
 ### Remaining Limitations (Phase 04)
 - Live AWS API Gateway / Lambda / DynamoDB / Rekognition endpoints are not yet deployed; `/dashboard` defaults to `unconnected` unless `NEXT_PUBLIC_API_BASE_URL` is configured or the user explicitly enables the Demo Adapter.
+
+---
+
+## Phase 05: AWS Cloud Infrastructure & Backend Modules (Completed — Local Synthesis Verified)
+
+### Implemented
+- **Shared API Middleware (`services/api/src/core/`)**:
+  - `correlation.ts`: `resolveCorrelationId` (`x-correlation-id` propagation) and structured JSON logging (`logStructured`).
+  - `validation.ts`: `parseWithSchema` Zod request validation returning structured `VALIDATION_ERROR` responses.
+  - `throttling.ts`: `InMemoryRateLimiter` (`429 RATE_LIMITED`).
+  - `idempotency.ts`: `IdempotencyStore` / `InMemoryIdempotencyStore` with `Idempotency-Key` deduplication for mutating endpoints.
+  - `http.ts`: `executeApiHandler` and restricted `buildCorsHeaders`.
+- **8 Independent Backend Modules (`services/api/src/modules/` & `handlers/lambda-router.ts`)**:
+  - `railway-services` (`GET /v1/lines`, `GET /v1/stations`), `crowd-reports` (`GET/POST /v1/reports` with 6h TTL & idempotency), `ai-scanner` (`POST /v1/scanner/estimate` with doorway-only scope, zero face recognition, `frameDeleted: true`), `coach-occupancy` (`GET /v1/trains/{trainId}/coaches`), `platform-heatmaps` (`GET /v1/stations/{stationCode}/heatmap`), `recommendations` (`GET /v1/trains/{trainId}/recommendations`), `predictions` (`GET /v1/stations/{stationCode}/predictions`), and `health` (`GET /v1/health`).
+- **AWS CDK Infrastructure (`infrastructure/lib/`)**:
+  - `config/stage-config.ts`: Environment-specific config (`dev`, `staging`, `prod`) for short log retention (`7d`/`14d`), restricted CORS origins, API Gateway throttling, 1-day S3 lifecycle cleanup, and monthly USD cost budgets.
+  - `stacks/foundation-stack.ts`: Private S3 bucket (`ScannerFramesBucket` with `BLOCK_ALL`, `S3_MANAGED` encryption, `enforceSSL`, 1-day lifecycle expiration), 3 DynamoDB tables with `ttlEpoch` (`CrowdReportsTable` + `byTrainUpdated` GSI, `CoachOccupancyTable` + `byStationLine` GSI, `IdempotencyTable`), CloudWatch `LogGroup`s, least-privilege Lambda functions (`ApiRouterFunction`, `AiScannerFunction` with `rekognition:DetectLabels` only), HTTP API (`RailPulseHttpApi`) with restricted CORS and stage throttling, `AWS::Budgets::Budget`, and CloudWatch error alarm.
+
+### Verified
+- `pnpm --filter @railpulse/infrastructure synth` succeeded (`RailPulse-Foundation-dev.template.json` synthesized).
+- `pnpm lint` passed (0 errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`19/19` Vitest tests, including `tests/unit/api-modules-and-infra.test.ts` CloudFormation template & security assertions).
+- `pnpm build` passed across all workspace packages.
+
+### Deployment Status & Remaining Limitations (Phase 05)
+- **Not deployed to AWS**: `aws` CLI is not installed and AWS account credentials are not configured in this environment, so `cdk deploy` was not run and no live AWS resources were provisioned. Backend modules currently use explicit mock adapters for local development and contract verification.
