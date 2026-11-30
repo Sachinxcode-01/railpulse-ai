@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import { Camera, Eye, ShieldCheck } from "lucide-react";
-import type { CrowdLevel } from "@railpulse/constants";
+import {
+  COACH_CATEGORY_META,
+  getCoachConfiguration,
+  type CrowdLevel,
+} from "@railpulse/constants";
 import { ConfidenceIndicator } from "@/components/shared/confidence-indicator";
 import { CrowdBadge } from "@/components/shared/crowd-badge";
 import { Card, Panel } from "@/components/ui/card";
@@ -21,16 +25,24 @@ interface ScannerScenario {
   boxes: readonly { x: number; y: number; w: number; h: number }[];
 }
 
+const WR_12_COACHES = getCoachConfiguration("WR", 12).coaches;
+
+function formatCoachTag(coachNumber: number): string {
+  const slot = WR_12_COACHES.find((c) => c.coachNumber === coachNumber);
+  const categoryLabel = slot ? COACH_CATEGORY_META[slot.category].label : "General";
+  return `Coach ${coachNumber} · ${categoryLabel}`;
+}
+
 const SCENARIOS: readonly ScannerScenario[] = [
   {
     id: "clear",
     label: "Clear Doorway",
-    coachTag: "Coach 8 · General",
+    coachTag: formatCoachTag(11),
     crowdLevel: "low",
     densityScore: 22,
     visiblePersons: 5,
     confidence: 0.91,
-    note: "Unobstructed doorway entrance; standing and seating likely available inside.",
+    note: "Unobstructed visible doorway entrance; smooth platform-edge clearance.",
     boxes: [
       { x: 18, y: 34, w: 12, h: 42 },
       { x: 46, y: 38, w: 11, h: 38 },
@@ -40,7 +52,7 @@ const SCENARIOS: readonly ScannerScenario[] = [
   {
     id: "moderate",
     label: "Moderate Queue",
-    coachTag: "Coach 5 · General",
+    coachTag: formatCoachTag(7),
     crowdLevel: "moderate",
     densityScore: 54,
     visiblePersons: 13,
