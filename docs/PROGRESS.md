@@ -24,3 +24,91 @@
 ### Remaining Limitations (Phase 01)
 - Automated visual browser inspection via Chrome DevTools was blocked earlier (`DevToolsActivePort` not found); Playwright browser binaries may need `pnpm exec playwright install` before running `pnpm test:e2e` locally.
 - AWS domain stacks (DynamoDB, S3, Cognito, API Gateway, Lambda, Rekognition, CloudWatch) and commuter feature endpoints are scheduled for Phase 02+.
+
+---
+
+## Phase 02: RailPulse AI Premium Design System (Completed)
+
+### Implemented
+- **Centralized Design Tokens & Theme System**:
+  - Extended `DESIGN_TOKENS` in `packages/constants` with spacing, radii, and spring motion scales.
+  - Updated `apps/web/src/app/globals.css` with full light and dark semantic CSS variables (`--rp-bg`, `--rp-bg-elevated`, `--rp-surface`, `--rp-border`, `--rp-text`, `--rp-accent`, elevation shadows, telemetry grid, and shimmer animation) plus `prefers-reduced-motion` overrides.
+  - Added `localStorage` theme persistence (`railpulse-theme`) and sidebar/drawer state to `apps/web/src/stores/ui-store.ts`.
+- **Core UI & Form Primitives (`apps/web/src/components/ui/`)**:
+  - `typography.tsx`: `Heading`, `Text`, and `MonoLabel` (with `tabular-nums` KPIs and Devanagari support).
+  - `button.tsx`: Accessible `Button` with `primary`, `secondary`, `outline`, `ghost`, `danger` variants, `loading` state, and press micro-interaction.
+  - `card.tsx`: `Card` (`elevated`, `surface`, `glass`, `interactive`, `accent`) and `Panel`.
+  - `form-controls.tsx`: `FormField`, `Input`, `Select`, `Textarea`, `Checkbox`, and `Switch`.
+  - `dropdown-menu.tsx`, `dialog.tsx` (`Dialog` & `Drawer`), `tabs.tsx`, `tooltip.tsx`, `toast.tsx` (`ToastProvider` & `useToast`), `skeleton.tsx`, and `states.tsx` (`EmptyState` & `ErrorState`).
+- **Rail Telemetry Indicators & Motion (`apps/web/src/components/shared/`, `motion/`)**:
+  - Upgraded `CrowdBadge` (icon + text + optional density score), added `ConfidenceIndicator` (4-bar signal + percentage + tier), and `FreshnessIndicator` (live/fresh/aging/stale/offline).
+  - Added `PageTransition`, `StaggerGroup`, `StaggerItem`, and `InteractiveSurface` in `apps/web/src/components/motion/primitives.tsx` respecting `useReducedMotion()`.
+- **Responsive Dashboard Shell & Design System Lab**:
+  - Upgraded `AppShell` (`apps/web/src/components/navigation/app-shell.tsx`) with collapsible desktop sidebar, desktop top navigation with corridor dropdown and freshness badge, mobile/tablet top bar, 4-tab bottom navigation, slide-over mobile `Drawer`, and keyboard skip link.
+  - Built `/design-system` interactive component lab and refactored `CoachRadar`, `/dashboard`, and `/demo` to use shared primitives.
+
+### Verified
+- `pnpm lint` passed (0 errors).
+- `pnpm typecheck` passed across all workspace packages (`strict: true`, `exactOptionalPropertyTypes: true`, `noUncheckedIndexedAccess: true`).
+- `pnpm test` passed (12/12 Vitest unit tests).
+- `pnpm build` passed (`/` , `/dashboard`, `/demo`, `/design-system` static builds).
+- `pnpm test:e2e` passed (7/7 Playwright Chromium tests covering landing, guest demo, keyboard tab/dialog Escape navigation, and zero horizontal overflow at `360px`, `768px`, `1024px`, and `1440px`).
+
+### Remaining Limitations (Phase 02)
+- Live AWS telemetry endpoints (DynamoDB, S3, Cognito, API Gateway, Rekognition) are not yet connected; `/dashboard` continues to show an honest offline/unconnected state unless the isolated Guest Demo preview is toggled.
+
+---
+
+## Phase 03: RailPulse AI Landing Experience (Completed)
+
+### Implemented
+- **Navigation & Footer**:
+  - Built `LandingHeader` (`apps/web/src/components/landing/landing-header.tsx`) with sticky glassmorphic desktop nav, anchor links, `ThemeToggle`, `Guest Demo` link, `Explore Live Radar` CTA, and responsive mobile `Drawer`.
+  - Built `LandingFooter` (`apps/web/src/components/landing/landing-footer.tsx`) with platform/architecture links and non-affiliation notice.
+- **Hero & Animated Mumbai Railway Network**:
+  - Updated `apps/web/src/app/page.tsx` with the headline `"See the Crowd Before You Board."`, supporting message, and primary CTAs (`Explore Live Radar` -> `/dashboard`, `Try AI Crowd Scanner` -> `#scanner-demo`).
+  - Upgraded `NetworkHeroSvg` (`apps/web/src/components/animations/network-hero-svg.tsx`) with `WR`, `CR`, `HR`, and `TH` corridors, interchange links, transform-only animated train markers (paused under `prefers-reduced-motion`), and interactive station inspection with Marathi names.
+- **Interactive Demonstrations & Architecture Sections**:
+  - `RadarDemoSection` (`apps/web/src/components/landing/radar-demo-section.tsx`): interactive 12-coach radar with corridor switcher and `GUEST DEMONSTRATION DATASET` badge.
+  - `ScannerDemoSection` (`apps/web/src/components/landing/scanner-demo-section.tsx`): interactive doorway scenario switcher (*Clear Doorway*, *Moderate Queue*, *Dense Boarding*) with anonymous bounding boxes, `CrowdBadge`, `ConfidenceIndicator`, and explicit `SIMULATED DEMO PREVIEW` + doorway-only scope notice.
+  - `PlatformHeatmapPreview` (`apps/web/src/components/landing/platform-heatmap-preview.tsx`): 12-zone platform alignment strip with FOB markers and `DEMONSTRATION DATASET` label.
+  - Added Smart Coach Recommendation preview, How RailPulse AI Works (4-step pipeline), AWS Technology Architecture, Innovation & Differentiation, Privacy & Passenger Safety, accessible `FaqSection` accordion (`apps/web/src/components/landing/faq-section.tsx`), and Final CTA.
+  - Enriched SEO metadata in `apps/web/src/app/layout.tsx`.
+
+### Verified
+- `pnpm lint` passed (0 errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`12/12` Vitest unit tests).
+- `pnpm build` passed (`/` at 8.64 kB, all 7 static routes).
+- `pnpm test:e2e` passed (`7/7` Playwright Chromium tests, including `/` hero & interactive scanner check and zero horizontal overflow at `360px`, `768px`, `1024px`, and `1440px`).
+
+### Remaining Limitations (Phase 03)
+- Landing page radar, scanner, heatmap, and recommendation previews use clearly labeled simulated demonstration datasets (`demo_simulation`) until live AWS backend endpoints are wired in subsequent phases.
+
+---
+
+## Phase 04: Interactive Commuter Dashboard (Completed)
+
+### Implemented
+- **Contracts & AWS/Demo Adapter**:
+  - Extended `packages/contracts/src/index.ts` with `StationDashboardResponseSchema`, `UpcomingTrainEstimateSchema`, `PlatformCongestionZoneSchema`, `CommuterReportSummarySchema`, `ManualCrowdReportInputSchema`, and `AiScanResultSchema`.
+  - Built `apps/web/src/features/demo/demo-adapter.ts` (`getDemoStationDashboard`, `submitDemoManualReport`, `runDemoAiScan`) explicitly tagged with `dataSourceMode: "demo_adapter"`, `isDemoData: true`, and `source: "demo_simulation"`.
+  - Built `apps/web/src/services/dashboard-api.ts` (`fetchStationDashboard`, `submitManualCrowdReport`, `submitAiDoorwayScan`) connecting to `NEXT_PUBLIC_API_BASE_URL` when explicitly configured, or returning an honest `"unconnected"` state without faking live data.
+- **State Separation & Quick Actions**:
+  - Added `selectedDirection`, `selectedServiceType`, and `useDemoAdapter` to `apps/web/src/stores/ui-store.ts` (client UI state only).
+  - Created `apps/web/src/hooks/use-dashboard-data.ts` with TanStack Query (`useStationDashboardQuery`, `useSubmitManualReportMutation`, `useAiScanMutation`).
+  - Built `QuickManualReportDialog` and `QuickAiScanDialog` in `apps/web/src/features/dashboard/quick-actions-dialogs.tsx`.
+- **Responsive Commuter Dashboard (`apps/web/src/app/dashboard/page.tsx`)**:
+  - 1-to-2 interaction filter bar for **Railway Line**, **Station** (with Marathi names), **Direction**, and **Train Service**.
+  - Current crowd overview, recommended coaches, confidence & freshness indicators, 12-coach `CoachRadar`, platform congestion overview (Zones 1–12 with FOB markers), upcoming train crowd estimates, recent crowd reports, and safety guidance.
+  - Explicit loading (`MetricCardSkeleton`, `CoachRadarSkeleton`), error (`ErrorState`), empty (`EmptyState`), and honest unconnected states.
+
+### Verified
+- `pnpm lint` passed (0 errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`15/15` Vitest unit tests, including `tests/unit/dashboard-adapter.test.ts`).
+- `pnpm build` passed (all 7 Next.js routes, `/dashboard` at 30.5 kB).
+- `pnpm test:e2e` passed (`8/8` Playwright Chromium tests, including `/dashboard` unconnected -> Demo Adapter -> Quick AI Scan flow and zero horizontal overflow at `360px`, `768px`, `1024px`, and `1440px`).
+
+### Remaining Limitations (Phase 04)
+- Live AWS API Gateway / Lambda / DynamoDB / Rekognition endpoints are not yet deployed; `/dashboard` defaults to `unconnected` unless `NEXT_PUBLIC_API_BASE_URL` is configured or the user explicitly enables the Demo Adapter.

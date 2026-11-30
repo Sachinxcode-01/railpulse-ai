@@ -100,3 +100,86 @@ export const HealthStatusSchema = z.object({
 
 export type HealthStatus = z.infer<typeof HealthStatusSchema>;
 
+export const ServiceTypeSchema = z.enum(["Fast", "Slow", "Semi-Fast"]);
+export const DirectionSchema = z.enum(["UP", "DOWN"]);
+export const DataSourceModeSchema = z.enum(["live_aws", "demo_adapter", "unconnected"]);
+
+export type ServiceType = z.infer<typeof ServiceTypeSchema>;
+export type Direction = z.infer<typeof DirectionSchema>;
+export type DataSourceMode = z.infer<typeof DataSourceModeSchema>;
+
+export const CommuterReportSummarySchema = z.object({
+  reportId: z.string().min(1),
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2),
+  trainCode: z.string().min(1),
+  coachNumber: z.number().int().min(1).max(15),
+  crowdLevel: CrowdLevelSchema,
+  source: DataSourceSchema,
+  confidence: z.number().min(0).max(1),
+  note: z.string().max(160).optional(),
+  reportedAtIso: z.string().datetime(),
+});
+
+export const UpcomingTrainEstimateSchema = z.object({
+  trainId: z.string().min(1),
+  trainCode: z.string().min(1),
+  serviceType: ServiceTypeSchema,
+  direction: DirectionSchema,
+  destinationCode: z.string().min(2),
+  platform: z.number().int().min(1).max(20),
+  etaMinutes: z.number().int().min(0).max(120),
+  overallCrowdLevel: CrowdLevelSchema,
+  overallConfidence: z.number().min(0).max(1),
+  recommendedCoachNumbers: z.array(z.number().int().min(1).max(15)),
+  isDemoData: z.boolean(),
+});
+
+export const PlatformCongestionZoneSchema = z.object({
+  zoneNumber: z.number().int().min(1).max(15),
+  crowdLevel: CrowdLevelSchema,
+  densityScore: z.number().min(0).max(100).nullable(),
+  hasFobAccess: z.boolean(),
+});
+
+export const StationDashboardResponseSchema = z.object({
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2),
+  direction: DirectionSchema,
+  serviceType: ServiceTypeSchema,
+  dataSourceMode: DataSourceModeSchema,
+  activeTrain: TrainRadarSnapshotSchema.nullable(),
+  upcomingTrains: z.array(UpcomingTrainEstimateSchema),
+  platformZones: z.array(PlatformCongestionZoneSchema),
+  recentReports: z.array(CommuterReportSummarySchema),
+  safetyGuidance: z.array(z.string()),
+  updatedAtIso: z.string().datetime(),
+});
+
+export const ManualCrowdReportInputSchema = z.object({
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2),
+  trainCode: z.string().min(1),
+  coachNumber: z.number().int().min(1).max(15),
+  crowdLevel: CrowdLevelSchema.exclude(["unknown"]),
+  note: z.string().max(160).optional(),
+});
+
+export const AiScanResultSchema = z.object({
+  coachNumber: z.number().int().min(1).max(15),
+  visiblePersonEstimate: z.number().int().min(0),
+  densityScore: z.number().min(0).max(100),
+  crowdLevel: CrowdLevelSchema,
+  confidence: z.number().min(0).max(1),
+  isDemoData: z.boolean(),
+  scopeNote: z.string().min(1),
+  scannedAtIso: z.string().datetime(),
+});
+
+export type CommuterReportSummary = z.infer<typeof CommuterReportSummarySchema>;
+export type UpcomingTrainEstimate = z.infer<typeof UpcomingTrainEstimateSchema>;
+export type PlatformCongestionZone = z.infer<typeof PlatformCongestionZoneSchema>;
+export type StationDashboardResponse = z.infer<typeof StationDashboardResponseSchema>;
+export type ManualCrowdReportInput = z.infer<typeof ManualCrowdReportInputSchema>;
+export type AiScanResult = z.infer<typeof AiScanResultSchema>;
+

@@ -29,9 +29,27 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "RailPulse AI — Mumbai Suburban Crowd Intelligence",
+  title: {
+    default: "RailPulse AI — See the Crowd Before You Board",
+    template: "%s | RailPulse AI",
+  },
   description:
-    "Intelligent railway crowd monitoring, visible passenger density estimation, and comparatively less crowded coach guidance for Mumbai suburban commuters.",
+  "AI-powered crowd intelligence for smarter, safer, and more informed Mumbai suburban railway journeys. Privacy-first visible doorway estimation and 12-coach comparative radar.",
+  keywords: [
+    "RailPulse AI",
+    "Mumbai local train crowd",
+    "12-coach radar",
+    "railway crowd intelligence",
+    "Mumbai suburban rail",
+    "privacy-first computer vision",
+  ],
+  openGraph: {
+    title: "RailPulse AI — See the Crowd Before You Board",
+    description:
+      "AI-powered crowd intelligence for smarter, safer, and more informed railway journeys.",
+    type: "website",
+    locale: "en_IN",
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icons/railpulse-mark.svg",

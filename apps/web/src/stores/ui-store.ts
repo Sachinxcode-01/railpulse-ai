@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import type { RailwayLineId } from "@railpulse/constants";
+import type { Direction, ServiceType } from "@railpulse/contracts";
 
 export type ThemeMode = "dark" | "light";
 
@@ -9,6 +10,9 @@ interface UiState {
   theme: ThemeMode;
   selectedLine: RailwayLineId;
   selectedStationCode: string;
+  selectedDirection: Direction;
+  selectedServiceType: ServiceType;
+  useDemoAdapter: boolean;
   isOffline: boolean;
   sidebarCollapsed: boolean;
   mobileDrawerOpen: boolean;
@@ -16,6 +20,9 @@ interface UiState {
   toggleTheme: () => void;
   setSelectedLine: (line: RailwayLineId) => void;
   setSelectedStationCode: (code: string) => void;
+  setSelectedDirection: (direction: Direction) => void;
+  setSelectedServiceType: (serviceType: ServiceType) => void;
+  setUseDemoAdapter: (enabled: boolean) => void;
   setIsOffline: (offline: boolean) => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleSidebarCollapsed: () => void;
@@ -26,6 +33,9 @@ export const useUiStore = create<UiState>((set) => ({
   theme: "dark",
   selectedLine: "WR",
   selectedStationCode: "DR",
+  selectedDirection: "DOWN",
+  selectedServiceType: "Fast",
+  useDemoAdapter: false,
   isOffline: false,
   sidebarCollapsed: false,
   mobileDrawerOpen: false,
@@ -53,9 +63,12 @@ export const useUiStore = create<UiState>((set) => ({
 }),
 setSelectedLine: (selectedLine) => set({ selectedLine }),
   setSelectedStationCode: (selectedStationCode) => set({ selectedStationCode }),
-    setIsOffline: (isOffline) => set({ isOffline }),
-      setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
-        toggleSidebarCollapsed: () =>
-          set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
-          setMobileDrawerOpen: (mobileDrawerOpen) => set({ mobileDrawerOpen }),
+            setSelectedDirection: (selectedDirection) => set({ selectedDirection }),
+              setSelectedServiceType: (selectedServiceType) => set({ selectedServiceType }),
+                setUseDemoAdapter: (useDemoAdapter) => set({ useDemoAdapter }),
+                  setIsOffline: (isOffline) => set({ isOffline }),
+                    setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
+                      toggleSidebarCollapsed: () =>
+                        set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
+                        setMobileDrawerOpen: (mobileDrawerOpen) => set({ mobileDrawerOpen }),
 }));

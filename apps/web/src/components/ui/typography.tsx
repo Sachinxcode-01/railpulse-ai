@@ -41,7 +41,7 @@ const TEXT_VARIANTS: Record<TextVariant, string> = {
   muted: "text-sm leading-relaxed text-(--rp-text-muted)",
   subtle: "text-xs leading-normal text-(--rp-text-subtle)",
   caption: "text-xs leading-normal text-(--rp-text-muted)",
-  devanagari: "font-[family-name:var(--font-devanagari)] text-sm text-(--rp-text-muted)",
+  devanagari: "font-devanagari text-sm text-(--rp-text-muted)",
 };
 
 export function Text({ variant = "body", className, ...props }: TextProps) {
