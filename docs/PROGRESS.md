@@ -139,3 +139,27 @@
 
 ### Deployment Status & Remaining Limitations (Phase 05)
 - **Not deployed to AWS**: `aws` CLI is not installed and AWS account credentials are not configured in this environment, so `cdk deploy` was not run and no live AWS resources were provisioned. Backend modules currently use explicit mock adapters for local development and contract verification.
+
+---
+
+## Phase 06: Railway Network Intelligence (Completed)
+
+### Implemented
+- **Railway Data Models & Prioritized Corridors**:
+  - Added Zod schemas (`RakeLengthSchema`, `CoachSlotSchema`, `CoachConfigurationSchema`, `CorridorRouteSchema`, `PlatformZoneDefinitionSchema`, `IllustrativeDepartureSchema`) in `packages/contracts/src/index.ts`.
+  - Built `packages/constants/src/network-intelligence.ts` prioritizing Western Line (`WR`, `coverageTier: "primary"`) and expanding to Central (`CR`), Harbour (`HR`), and Trans-Harbour (`TH`) corridors (`UP` & `DOWN`), supporting `9`, `12`, and `15` coach configurations, eligible coach categories (`general`, `first_class`, `ladies`, `divyangjan`, `luggage`), platform zones, illustrative relative departures (`isSimulatedSchedule: true`), and GeoJSON `FeatureCollection` generation (`buildMumbaiRailGeoJson`).
+- **Dataset Provenance (`datasets/SOURCES.md`)**:
+  - Documented OpenStreetMap ODbL coordinate provenance, open station metadata, illustrative coach/platform templates, and simulated departure labeling with `2026-11-30` timestamps.
+- **Leaflet + GeoJSON Interactive Route Explorer (`/network`)**:
+  - Installed `leaflet` & `@types/leaflet` and built `MumbaiRouteMap` (`apps/web/src/features/network/mumbai-route-map.tsx`) rendering GeoJSON `LineString` corridors and clickable `Point` station markers.
+  - Built `apps/web/src/app/network/page.tsx` with searchable station selection (English, Marathi, code), corridor filters, station details, illustrative departures, `9/12/15`-coach layout switcher, and eligible coach category filter, wired into `AppShell` (`nav-config.ts`).
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`23/23` Vitest unit tests, including `tests/unit/network-intelligence.test.ts`).
+- `pnpm build` passed (all 8 Next.js static routes, `/network` at 7.35 kB).
+- `pnpm test:e2e` passed (`9/9` Playwright Chromium tests, including `/network` station search, `15-Coach` layout switching, and zero horizontal overflow at `360px`, `768px`, `1024px`, and `1440px`).
+
+### Remaining Limitations (Phase 06)
+- Scheduled departures, platform zone FOB alignments, and 9/12/15-coach marshaling layouts are illustrative/simulated reference datasets (`datasets/SOURCES.md`) rather than official Indian Railways operational feeds.

@@ -47,73 +47,73 @@ export function AppShell({ children }: { children: ReactNode }) {
   const activeLineMeta = RAILWAY_LINES[selectedLine];
 
   return (
-      <div className="flex min-h-screen flex-col bg-(--rp-bg) text-(--rp-text) lg:flex-row">
-        {/* Keyboard Skip Link */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-(--rp-accent) focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-(--rp-accent-foreground)"
-        >
-          Skip to main content
-        </a>
+    <div className="flex min-h-screen flex-col bg-(--rp-bg) text-(--rp-text) lg:flex-row">
+      {/* Keyboard Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-(--rp-accent) focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-(--rp-accent-foreground)"
+      >
+        Skip to main content
+      </a>
 
-        {/* Desktop Sidebar */}
-        <aside
-          aria-label="Primary navigation"
-          className={cn(
-            "hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:border-r lg:border-(--rp-border) lg:bg-(--rp-bg-elevated) lg:transition-[width] lg:duration-200",
-            sidebarCollapsed ? "lg:w-20" : "lg:w-64",
-          )}
-        >
-            <div className="flex h-16 items-center justify-between gap-2 border-b border-(--rp-border) px-4">
-              <Link
-                href="/"
-                className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none"
-              >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--rp-accent)/40 bg-midnight">
-                  <Compass className="h-5 w-5 text-electric-cyan" aria-hidden="true" />
-                </div>
-                {!sidebarCollapsed && (
-                  <div className="min-w-0">
-                    <span className="block truncate font-display text-base font-bold tracking-tight">
-                      RailPulse AI
-                    </span>
-                    <span className="block truncate font-mono text-[10px] uppercase tracking-widest text-(--rp-text-muted)">
-                      Mumbai Suburban
-                    </span>
-                  </div>
-                )}
-              </Link>
-
-              <Tooltip content={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} side="bottom">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={toggleSidebarCollapsed}
-                  aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                  aria-expanded={!sidebarCollapsed}
-                  className="h-8 w-8 shrink-0"
-                >
-                  {sidebarCollapsed ? (
-                    <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </Button>
-              </Tooltip>
+      {/* Desktop Sidebar */}
+      <aside
+        aria-label="Primary navigation"
+        className={cn(
+          "hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:border-r lg:border-(--rp-border) lg:bg-(--rp-bg-elevated) lg:transition-[width] lg:duration-200",
+          sidebarCollapsed ? "lg:w-20" : "lg:w-64",
+        )}
+      >
+        <div className="flex h-16 items-center justify-between gap-2 border-b border-(--rp-border) px-4">
+          <Link
+            href="/"
+            className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--rp-accent)/40 bg-midnight">
+              <Compass className="h-5 w-5 text-electric-cyan" aria-hidden="true" />
             </div>
+            {!sidebarCollapsed && (
+              <div className="min-w-0">
+                <span className="block truncate font-display text-base font-bold tracking-tight">
+                  RailPulse AI
+                </span>
+                <span className="block truncate font-mono text-[10px] uppercase tracking-widest text-(--rp-text-muted)">
+                  Mumbai Suburban
+                </span>
+              </div>
+            )}
+          </Link>
 
-              <nav className="flex-1 space-y-1.5 p-3">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
+          <Tooltip content={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} side="bottom">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleSidebarCollapsed}
+              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!sidebarCollapsed}
+              className="h-8 w-8 shrink-0"
+            >
+              {sidebarCollapsed ? (
+                <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+              )}
+            </Button>
+          </Tooltip>
+        </div>
+
+        <nav className="flex-1 space-y-1.5 p-3">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
                 title={sidebarCollapsed ? item.label : undefined}
-                      className={cn(
-                        "group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
-                        active
+                className={cn(
+                  "group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
+                  active
                     ? "border border-(--rp-accent)/40 bg-(--rp-accent-soft) text-(--rp-accent)"
                     : "border border-transparent text-(--rp-text-muted) hover:bg-(--rp-surface) hover:text-(--rp-text)",
                   sidebarCollapsed && "justify-center px-0",
@@ -273,7 +273,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile / Tablet Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

@@ -272,3 +272,13 @@ export function scoreToCrowdLevel(score: number | null | undefined): CrowdLevel 
   if (score <= CROWD_LEVEL_META.high.maxDensityScore) return "high";
   return "severe";
 }
+
+export {
+  CORRIDOR_ROUTES,
+  buildMumbaiRailGeoJson,
+  getCoachConfiguration,
+  getIllustrativeDepartures,
+  getPlatformZones,
+  type RailGeoJsonCollection,
+  type RailGeoJsonFeature,
+} from "./network-intelligence";

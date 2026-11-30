@@ -183,3 +183,54 @@ export type StationDashboardResponse = z.infer<typeof StationDashboardResponseSc
 export type ManualCrowdReportInput = z.infer<typeof ManualCrowdReportInputSchema>;
 export type AiScanResult = z.infer<typeof AiScanResultSchema>;
 
+export const RakeLengthSchema = z.union([z.literal(9), z.literal(12), z.literal(15)]);
+
+export const CoachSlotSchema = z.object({
+  coachNumber: z.number().int().min(1).max(15),
+  category: CoachCategorySchema,
+  positionLabel: z.enum(["Front", "Middle", "Rear"]),
+  accessible: z.boolean(),
+});
+
+export const CoachConfigurationSchema = z.object({
+  id: z.string().min(1),
+  rakeLength: RakeLengthSchema,
+  line: RailwayLineSchema,
+  coaches: z.array(CoachSlotSchema).min(9).max(15),
+  isIllustrative: z.literal(true),
+});
+
+export const CorridorRouteSchema = z.object({
+  line: RailwayLineSchema,
+  name: z.string().min(1),
+  direction: DirectionSchema,
+  stationCodes: z.array(z.string().min(2)).min(2),
+  coverageTier: z.enum(["primary", "expanded"]),
+});
+
+export const PlatformZoneDefinitionSchema = z.object({
+  zoneNumber: z.number().int().min(1).max(15),
+  hasFobAccess: z.boolean(),
+  landmarkHint: z.string().min(1),
+});
+
+export const IllustrativeDepartureSchema = z.object({
+  departureId: z.string().min(1),
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2),
+  direction: DirectionSchema,
+  serviceType: ServiceTypeSchema,
+  destinationCode: z.string().min(2),
+  rakeLength: RakeLengthSchema,
+  illustrativeTimeLabel: z.string().min(1),
+  illustrativePlatformLabel: z.string().min(1),
+  isSimulatedSchedule: z.literal(true),
+});
+
+export type RakeLength = z.infer<typeof RakeLengthSchema>;
+export type CoachSlot = z.infer<typeof CoachSlotSchema>;
+export type CoachConfiguration = z.infer<typeof CoachConfigurationSchema>;
+export type CorridorRoute = z.infer<typeof CorridorRouteSchema>;
+export type PlatformZoneDefinition = z.infer<typeof PlatformZoneDefinitionSchema>;
+export type IllustrativeDeparture = z.infer<typeof IllustrativeDepartureSchema>;
+
