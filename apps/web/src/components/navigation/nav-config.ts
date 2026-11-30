@@ -1,4 +1,4 @@
-import { Activity, Compass, FlaskConical, Home, Layers } from "lucide-react";
+import { Activity, Camera, Compass, FlaskConical, Home, Layers } from "lucide-react";
 
 export const NAV_ITEMS = [
   {
@@ -14,6 +14,13 @@ export const NAV_ITEMS = [
     mobileLabel: "Radar",
     subtitle: "Station & 12-coach crowd intelligence",
     icon: Activity,
+  },
+  {
+    href: "/scanner",
+    label: "AI Scanner",
+    mobileLabel: "Scanner",
+    subtitle: "Doorway photo crowd estimation",
+    icon: Camera,
   },
   {
     href: "/network",

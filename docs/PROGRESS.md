@@ -163,3 +163,28 @@
 
 ### Remaining Limitations (Phase 06)
 - Scheduled departures, platform zone FOB alignments, and 9/12/15-coach marshaling layouts are illustrative/simulated reference datasets (`datasets/SOURCES.md`) rather than official Indian Railways operational feeds.
+
+---
+
+## Phase 07: Genuine AWS AI Crowd Scanner (Completed)
+
+### Implemented
+- **Scanner Contracts (`packages/contracts/src/index.ts`)**:
+  - Added `ScannerUploadRequestSchema`, `ScannerUploadResponseSchema`, `ScannerAnalyzeRequestSchema`, `DetectedPersonBoxSchema`, `ScannerQualityIssueSchema`, and `ScannerAnalysisResponseSchema` distinguishing `objectDetectionConfidence` from `crowdEstimationConfidence`.
+- **12-Step Backend Pipeline (`services/api/src/modules/ai-scanner/`)**:
+  - `image-sanitizer.ts`: Server-side magic-byte format validation (JPEG/PNG), 5 MB size enforcement, dimension extraction, and binary metadata stripping (EXIF/XMP/COM/tEXt/eXIf).
+  - `crowd-heuristic.ts`: Valid `Person` bounding-box extraction (`Confidence >= 55%`), documented doorway density heuristic (`densityScore = clamp(0..100, round(visiblePersonCount * 3.2 + boxCoveragePct * 0.45))`), quality assessment (`dense_occlusion`, `low_lighting`, `poor_framing`, `low_resolution`, `insufficient_quality`), and automatic `unknown` (`densityScore: null`) fallback when evidence is inadequate.
+  - `ai-scanner.handler.ts`: `POST /v1/scanner/upload-url` (short-lived 120s presigned S3 PUT URL) and `POST /v1/scanner/analyze` (session ownership verification `403`, Rekognition `DetectLabels` with `GENERAL_LABELS` only — zero facial recognition, and guaranteed `DeleteObjectCommand` cleanup in `finally`). Wired into `lambda-router.ts` and `FoundationStack`.
+- **Frontend Scanner Workflow (`/scanner`)**:
+  - Built `apps/web/src/features/scanner/scanner-workflow.tsx`, `apps/web/src/services/scanner-api.ts`, and `apps/web/src/features/scanner/sample-images.ts` supporting camera capture, file upload, drag-and-drop, client-side validation, upload progress, bounding-box overlay, dual confidence display, report confirmation, real AWS error display (never silently invented), and 3 explicitly labeled Authorized Sample Image Demonstrations.
+
+### Verified
+- `pnpm --filter @railpulse/api build` & `pnpm --filter @railpulse/infrastructure synth` passed.
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`27/27` Vitest unit tests, including `tests/unit/ai-scanner.test.ts`).
+- `pnpm build` passed (all 9 Next.js static routes, `/scanner` at 7.51 kB).
+- `pnpm test:e2e` passed (`10/10` Playwright Chromium tests, including `/scanner` sample demos, bounding boxes, `Unknown` state, and zero horizontal overflow at `360px`, `768px`, `1024px`, `1440px`).
+
+### Remaining Limitations (Phase 07)
+- Live S3 presigned upload and Amazon Rekognition `DetectLabels` execution require deploying the CDK stack to an AWS account and setting `NEXT_PUBLIC_API_BASE_URL` and `S3_SCANNER_BUCKET`; when unconfigured, `/scanner` displays the real configuration error and offers explicitly labeled Authorized Sample Demos.

@@ -86,12 +86,29 @@ test.describe("RailPulse AI Foundation & Design System", () => {
     await expect(page.getByText("C15", { exact: true })).toBeVisible();
   });
 
+  test("scanner page supports authorized sample demos, bounding boxes, and unknown state", async ({
+    page,
+  }) => {
+    await page.goto("/scanner");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "AI Doorway Crowd Scanner",
+    );
+
+    await page.getByRole("button", { name: /Sample A: Clear Doorway/i }).click();
+    await expect(page.getByText(/COACH 8 · 5 VISIBLE PERSONS/i)).toBeVisible();
+    await expect(page.getByText("OBJECT-DETECTION CONFIDENCE")).toBeVisible();
+    await expect(page.getByText("CROWD-ESTIMATION CONFIDENCE")).toBeVisible();
+
+    await page.getByRole("button", { name: /Sample C: Low-Light/i }).click();
+    await expect(page.getByText(/Quality Assessment: INADEQUATE/i)).toBeVisible();
+  });
+
   for (const width of [360, 768, 1024, 1440]) {
     test(`design system and dashboard have no horizontal overflow at ${width}px`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 844 });
-        for (const route of ["/", "/design-system", "/dashboard", "/network"]) {
+        for (const route of ["/", "/design-system", "/dashboard", "/network", "/scanner"]) {
           await page.goto(route);
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth > window.innerWidth,

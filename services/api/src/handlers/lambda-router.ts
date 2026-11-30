@@ -1,7 +1,11 @@
 import { getApiEnv } from "../config/env";
 import { AppError } from "../errors/app-error";
 import { buildCorsHeaders, executeApiHandler, type ApiRequestContext, type HttpResponse } from "../core/http";
-import { handleAiScanEstimate } from "../modules/ai-scanner/ai-scanner.handler";
+import {
+  handleAiScanEstimate,
+  handleAnalyzeScannerImage,
+  handleCreateScannerUploadUrl,
+} from "../modules/ai-scanner/ai-scanner.handler";
 import { buildMockTrainOccupancy, handleGetCoachOccupancy } from "../modules/coach-occupancy/coach-occupancy.handler";
 import { handleCreateReport, handleListReports, listMockReports } from "../modules/crowd-reports/crowd-reports.handler";
 import { handleHealthCheck } from "../modules/health/health.handler";
@@ -113,6 +117,12 @@ export async function routeApiRequest(ctx: ApiRequestContext): Promise<HttpRespo
   }
   if (method === "POST" && path === "/v1/scanner/estimate") {
     return handleAiScanEstimate(ctx);
+  }
+  if (method === "POST" && path === "/v1/scanner/upload-url") {
+    return handleCreateScannerUploadUrl(ctx);
+  }
+  if (method === "POST" && path === "/v1/scanner/analyze") {
+    return handleAnalyzeScannerImage(ctx);
   }
 
   const stationDashboardMatch = /^\/v1\/stations\/([^/]+)\/dashboard$/.exec(path);

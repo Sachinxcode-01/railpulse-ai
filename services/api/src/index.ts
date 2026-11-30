@@ -35,9 +35,20 @@ export {
 } from "./modules/crowd-reports/crowd-reports.handler";
 export {
   handleAiScanEstimate,
+  handleAnalyzeScannerImage,
+  handleCreateScannerUploadUrl,
   runMockDoorwayEstimate,
   AiScanRequestSchema,
+  type ScannerAwsDeps,
 } from "./modules/ai-scanner/ai-scanner.handler";
+export {
+  validateAndSanitizeImage,
+  MAX_SCANNER_IMAGE_BYTES,
+} from "./modules/ai-scanner/image-sanitizer";
+export {
+  evaluateDoorwayCrowd,
+  extractValidPersonBoxes,
+} from "./modules/ai-scanner/crowd-heuristic";
 export {
   handleGetCoachOccupancy,
   buildMockTrainOccupancy,

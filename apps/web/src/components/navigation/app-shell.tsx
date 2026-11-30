@@ -273,7 +273,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile / Tablet Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-(--rp-border) bg-(--rp-bg-elevated)/95 backdrop-blur-md lg:hidden"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

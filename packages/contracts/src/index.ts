@@ -234,3 +234,74 @@ export type CorridorRoute = z.infer<typeof CorridorRouteSchema>;
 export type PlatformZoneDefinition = z.infer<typeof PlatformZoneDefinitionSchema>;
 export type IllustrativeDeparture = z.infer<typeof IllustrativeDepartureSchema>;
 
+export const ScannerContentTypeSchema = z.enum(["image/jpeg", "image/png"]);
+
+export const ScannerUploadRequestSchema = z.object({
+  sessionId: z.string().min(8).max(128),
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2).max(10),
+  coachNumber: z.number().int().min(1).max(15),
+  contentType: ScannerContentTypeSchema,
+  fileSizeBytes: z.number().int().min(1).max(5 * 1024 * 1024),
+});
+
+export const ScannerUploadResponseSchema = z.object({
+  scanId: z.string().min(1),
+  uploadUrl: z.string().url(),
+  s3ObjectKey: z.string().min(1),
+  expiresInSeconds: z.number().int().min(30).max(300),
+  maxBytes: z.number().int().positive(),
+});
+
+export const ScannerAnalyzeRequestSchema = z.object({
+  sessionId: z.string().min(8).max(128),
+  s3ObjectKey: z.string().min(5).max(512),
+  line: RailwayLineSchema,
+  stationCode: z.string().min(2).max(10),
+  coachNumber: z.number().int().min(1).max(15),
+});
+
+export const DetectedPersonBoxSchema = z.object({
+  left: z.number().min(0).max(1),
+  top: z.number().min(0).max(1),
+  width: z.number().min(0).max(1),
+  height: z.number().min(0).max(1),
+  confidence: z.number().min(0).max(1),
+});
+
+export const ScannerQualityIssueSchema = z.enum([
+  "dense_occlusion",
+  "low_lighting",
+  "poor_framing",
+  "insufficient_quality",
+  "low_resolution",
+]);
+
+export const ScannerAnalysisResponseSchema = z.object({
+  scanId: z.string().min(1),
+  coachNumber: z.number().int().min(1).max(15),
+  visiblePersonCount: z.number().int().min(0),
+  densityScore: z.number().min(0).max(100).nullable(),
+  crowdLevel: CrowdLevelSchema,
+  objectDetectionConfidence: z.number().min(0).max(1),
+  crowdEstimationConfidence: z.number().min(0).max(1),
+  boundingBoxes: z.array(DetectedPersonBoxSchema),
+  qualityAssessment: z.object({
+    status: z.enum(["good", "degraded", "inadequate"]),
+    issues: z.array(ScannerQualityIssueSchema),
+    notes: z.array(z.string()),
+  }),
+  heuristicMethodology: z.string().min(1),
+  scopeDisclaimer: z.string().min(1),
+  frameDeleted: z.boolean(),
+  isSampleDemo: z.boolean(),
+  scannedAtIso: z.string().datetime(),
+});
+
+export type ScannerUploadRequest = z.infer<typeof ScannerUploadRequestSchema>;
+export type ScannerUploadResponse = z.infer<typeof ScannerUploadResponseSchema>;
+export type ScannerAnalyzeRequest = z.infer<typeof ScannerAnalyzeRequestSchema>;
+export type DetectedPersonBox = z.infer<typeof DetectedPersonBoxSchema>;
+export type ScannerQualityIssue = z.infer<typeof ScannerQualityIssueSchema>;
+export type ScannerAnalysisResponse = z.infer<typeof ScannerAnalysisResponseSchema>;
+

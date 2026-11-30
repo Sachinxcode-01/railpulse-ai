@@ -217,6 +217,16 @@ export class FoundationStack extends cdk.Stack {
       methods: [apigatewayv2.HttpMethod.POST],
       integration: scannerIntegration,
     });
+    this.httpApi.addRoutes({
+      path: "/v1/scanner/upload-url",
+      methods: [apigatewayv2.HttpMethod.POST],
+      integration: scannerIntegration,
+    });
+    this.httpApi.addRoutes({
+      path: "/v1/scanner/analyze",
+      methods: [apigatewayv2.HttpMethod.POST],
+      integration: scannerIntegration,
+    });
 
     // 6. Cost Monitoring (AWS Budget) & Error Alarm
     const budgetName = `railpulse-monthly-budget-${this.stageConfig.stage}`;
