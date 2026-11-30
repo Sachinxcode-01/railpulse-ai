@@ -581,3 +581,86 @@ export type JourneyScheduleVerification = z.infer<typeof JourneyScheduleVerifica
 export type JourneyAlternative = z.infer<typeof JourneyAlternativeSchema>;
 export type JourneyPlanResponse = z.infer<typeof JourneyPlanResponseSchema>;
 
+export const UserRoleSchema = z.enum(["guest", "commuter", "administrator"]);
+
+export const AuthSignUpRequestSchema = z.object({
+  email: z.string().email().max(254),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters.")
+    .max(128)
+    .regex(/[A-Z]/, "Password must include an uppercase letter.")
+    .regex(/[a-z]/, "Password must include a lowercase letter.")
+    .regex(/[0-9]/, "Password must include a digit.")
+    .regex(/[^A-Za-z0-9]/, "Password must include a special character."),
+});
+
+export const AuthVerifyEmailRequestSchema = z.object({
+  email: z.string().email().max(254),
+  code: z.string().trim().min(4).max(12),
+});
+
+export const AuthSignInRequestSchema = z.object({
+  email: z.string().email().max(254),
+  password: z.string().min(1).max(128),
+});
+
+export const AuthForgotPasswordRequestSchema = z.object({
+  email: z.string().email().max(254),
+});
+
+export const AuthConfirmForgotPasswordRequestSchema = z.object({
+  email: z.string().email().max(254),
+  code: z.string().trim().min(4).max(12),
+  newPassword: AuthSignUpRequestSchema.shape.password,
+});
+
+export const PrivacySettingsSchema = z.object({
+  anonymousReportingOnly: z.boolean().default(true),
+  retainReportHistory: z.boolean().default(true),
+});
+
+export const AuthUserProfileSchema = z.object({
+  sub: z.string().min(1),
+  email: z.string().email(),
+  role: UserRoleSchema,
+  groups: z.array(z.string()),
+  emailVerified: z.boolean(),
+  privacySettings: PrivacySettingsSchema,
+});
+
+export const AuthSessionResponseSchema = z.object({
+  accessToken: z.string().min(1),
+  idToken: z.string().min(1),
+  refreshToken: z.string().min(1).optional(),
+  expiresInSeconds: z.number().int().positive(),
+  user: AuthUserProfileSchema,
+  authMode: z.enum(["cognito", "local_dev"]),
+});
+
+export const AuthActionMessageSchema = z.object({
+  message: z.string().min(1),
+  email: z.string().email().optional(),
+  requiresEmailVerification: z.boolean().optional(),
+});
+
+export const AdminAuditSummarySchema = z.object({
+  totalReportsRecorded: z.number().int().min(0),
+  simulatedReportsExcluded: z.number().int().min(0),
+  registeredUsersCount: z.number().int().min(0),
+  cognitoConfigured: z.boolean(),
+  generatedAtIso: z.string().datetime(),
+});
+
+export type UserRole = z.infer<typeof UserRoleSchema>;
+export type AuthSignUpRequest = z.infer<typeof AuthSignUpRequestSchema>;
+export type AuthVerifyEmailRequest = z.infer<typeof AuthVerifyEmailRequestSchema>;
+export type AuthSignInRequest = z.infer<typeof AuthSignInRequestSchema>;
+export type AuthForgotPasswordRequest = z.infer<typeof AuthForgotPasswordRequestSchema>;
+export type AuthConfirmForgotPasswordRequest = z.infer<typeof AuthConfirmForgotPasswordRequestSchema>;
+export type PrivacySettings = z.infer<typeof PrivacySettingsSchema>;
+export type AuthUserProfile = z.infer<typeof AuthUserProfileSchema>;
+export type AuthSessionResponse = z.infer<typeof AuthSessionResponseSchema>;
+export type AuthActionMessage = z.infer<typeof AuthActionMessageSchema>;
+export type AdminAuditSummary = z.infer<typeof AdminAuditSummarySchema>;
+

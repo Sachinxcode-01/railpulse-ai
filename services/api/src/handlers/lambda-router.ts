@@ -13,6 +13,19 @@ import {
   handleUnauthorizedReportMutation,
   listMockReports,
 } from "../modules/crowd-reports/crowd-reports.handler";
+import {
+  handleAdminAuditSummary,
+  handleConfirmForgotPassword,
+  handleDeleteAccount,
+  handleForgotPassword,
+  handleGetMe,
+  handleGetMyReports,
+  handleSignIn,
+  handleSignOut,
+  handleSignUp,
+  handleUpdatePrivacy,
+  handleVerifyEmail,
+} from "../modules/auth/auth.handler";
 import { handleHealthCheck } from "../modules/health/health.handler";
 import { handlePlanJourney } from "../modules/journey-planner/journey-planner.handler";
 import { buildMockPlatformHeatmap, handleGetPlatformHeatmap } from "../modules/platform-heatmaps/platform-heatmaps.handler";
@@ -135,6 +148,39 @@ export async function routeApiRequest(ctx: ApiRequestContext): Promise<HttpRespo
   }
   if (method === "POST" && path === "/v1/journeys/plan") {
     return handlePlanJourney(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/signup") {
+    return handleSignUp(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/verify-email") {
+    return handleVerifyEmail(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/signin") {
+    return handleSignIn(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/forgot-password") {
+    return handleForgotPassword(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/confirm-forgot-password") {
+    return handleConfirmForgotPassword(ctx);
+  }
+  if (method === "POST" && path === "/v1/auth/signout") {
+    return handleSignOut(ctx);
+  }
+  if (method === "GET" && path === "/v1/auth/me") {
+    return handleGetMe(ctx);
+  }
+  if (method === "GET" && path === "/v1/auth/reports") {
+    return handleGetMyReports(ctx);
+  }
+  if (method === "PATCH" && path === "/v1/auth/privacy") {
+    return handleUpdatePrivacy(ctx);
+  }
+  if (method === "DELETE" && path === "/v1/auth/account") {
+    return handleDeleteAccount(ctx);
+  }
+  if (method === "GET" && path === "/v1/admin/audit-summary") {
+    return handleAdminAuditSummary(ctx);
   }
 
   const stationDashboardMatch = /^\/v1\/stations\/([^/]+)\/dashboard$/.exec(path);

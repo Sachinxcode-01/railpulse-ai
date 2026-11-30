@@ -10,11 +10,13 @@ import { executeApiHandler, type ApiRequestContext, type HttpResponse } from "..
 import { extractIdempotencyKey } from "../../core/idempotency";
 import { parseWithSchema } from "../../core/validation";
 import {
-DynamoDbCrowdReportsRepository,
+  DynamoDbCrowdReportsRepository,
   defaultCrowdReportsRepository,
   type CrowdReportRecord,
-    type CrowdReportsRepository,
+  type CrowdReportsRepository,
 } from "./crowd-reports.repository";
+import { resolveAuthService } from "../auth/cognito-auth.service";
+import { extractBearerToken, requireRole, resolveAuthPrincipal } from "../auth/jwt-verifier";
 
 const ListReportsQuerySchema = z.object({
   line: RailwayLineSchema.optional(),
@@ -67,82 +69,103 @@ function validateObservationTimestamp(observedAtIso?: string): void {
 export async function listMockReports(filter: {
   line?: z.infer<typeof RailwayLineSchema>;
   stationCode?: string;
-  }): Promise < CrowdReportRecord[] > {
-    return defaultCrowdReportsRepository.listObservations({
-      ...filter,
-      includeSimulated: false,
+}): Promise<CrowdReportRecord[]> {
+  return defaultCrowdReportsRepository.listObservations({
+    ...filter,
+    includeSimulated: false,
+  });
+}
+
+export async function createMockReport(
+  input: ManualCrowdReportInput,
+): Promise<CrowdReportRecord> {
+  const res = await defaultCrowdReportsRepository.saveObservationAndAggregate({ input });
+  return res.report;
+}
+
+export async function handleListReports(
+  ctx: ApiRequestContext,
+  repository?: CrowdReportsRepository,
+): Promise<HttpResponse<{ reports: CrowdReportRecord[] }>> {
+  return executeApiHandler(ctx, async () => {
+    const query = parseWithSchema(ListReportsQuerySchema, ctx.query ?? {}, "reports query");
+    const repo = resolveRepository(repository);
+    const reports = await repo.listObservations({
+      ...(query.line ? { line: query.line } : {}),
+      ...(query.stationCode ? { stationCode: query.stationCode } : {}),
+      includeSimulated: query.includeSimulated,
     });
-  }
+    return {
+      data: { reports },
+      isDemoData: query.includeSimulated,
+    };
+  });
+}
 
-    export async function createMockReport(
-      input: ManualCrowdReportInput,
-    ): Promise<CrowdReportRecord> {
-      const res = await defaultCrowdReportsRepository.saveObservationAndAggregate({ input });
-      return res.report;
-    }
-
-    export async function handleListReports(
-      ctx: ApiRequestContext,
-      repository?: CrowdReportsRepository,
-    ): Promise<HttpResponse<{ reports: CrowdReportRecord[] }>> {
-      return executeApiHandler(ctx, async () => {
-        const query = parseWithSchema(ListReportsQuerySchema, ctx.query ?? {}, "reports query");
-        const repo = resolveRepository(repository);
-        const reports = await repo.listObservations({
-          ...(query.line ? { line: query.line } : {}),
-          ...(query.stationCode ? { stationCode: query.stationCode } : {}),
-          includeSimulated: query.includeSimulated,
-        });
-        return {
-          data: { reports },
-          isDemoData: query.includeSimulated,
-        };
-      });
-    }
-
-    export async function handleCreateReport(
-      ctx: ApiRequestContext,
-        repository ?: CrowdReportsRepository,
-): Promise <
-        HttpResponse < {
-        report: CrowdReportRecord;
-        aggregatedSnapshot: AggregatedCoachSnapshot;
-        deduplicated: boolean;
-      } >
+export async function handleCreateReport(
+  ctx: ApiRequestContext,
+  repository?: CrowdReportsRepository,
+): Promise<
+  HttpResponse<{
+    report: CrowdReportRecord;
+    aggregatedSnapshot: AggregatedCoachSnapshot;
+    deduplicated: boolean;
+  }>
 > {
-        return executeApiHandler<{
-          report: CrowdReportRecord;
-          aggregatedSnapshot: AggregatedCoachSnapshot;
-          deduplicated: boolean;
-        }>(ctx, async () => {
-          const input = parseWithSchema(ManualCrowdReportInputSchema, ctx.body, "crowd report");
-          validateObservationTimestamp(input.observedAtIso);
+  return executeApiHandler<{
+    report: CrowdReportRecord;
+    aggregatedSnapshot: AggregatedCoachSnapshot;
+    deduplicated: boolean;
+  }>(ctx, async () => {
+    const input = parseWithSchema(ManualCrowdReportInputSchema, ctx.body, "crowd report");
+    validateObservationTimestamp(input.observedAtIso);
 
-          const repo = resolveRepository(repository);
-          const idempotencyKey = extractIdempotencyKey(ctx.headers);
-          const result = await repo.saveObservationAndAggregate({
-            input,
-            idempotencyKey,
-          });
+    const hasAuthHeader = extractBearerToken(ctx.headers) !== null;
+    const cognitoRequired = Boolean(process.env.COGNITO_USER_POOL_ID) && !input.isSimulated;
+    let boundSessionId = input.sessionId;
 
-          return {
-            statusCode: result.deduplicated ? 200 : 201,
-            data: result,
-            isDemoData: result.report.isSimulated,
-          };
-        });
-      }
+    if (hasAuthHeader || cognitoRequired) {
+      const authService = resolveAuthService();
+      const jwksOverride = authService.getJwks();
+      const principal = await resolveAuthPrincipal(ctx.headers, {
+        ...(jwksOverride ? { jwksOverride } : {}),
+        isRevoked: (t) => authService.isTokenRevoked(t),
+        ...(authService.mode === "local_dev"
+          ? {
+            userPoolId: process.env.COGNITO_USER_POOL_ID ?? "local-pool",
+            clientId: process.env.COGNITO_CLIENT_ID ?? "local-client",
+          }
+          : {}),
+      });
+      const verified = requireRole(principal, ["commuter", "administrator"]);
+      boundSessionId = verified.sub;
+    }
 
-      export async function handleUnauthorizedReportMutation(
-        ctx: ApiRequestContext,
-      ): Promise<HttpResponse<never>> {
-        return executeApiHandler(ctx, async () => {
-          throw new AppError(
-            "FORBIDDEN",
-            "Direct modification or deletion of submitted crowd observations is not permitted.",
-            403,
-          );
-        });
-      }
+    const repo = resolveRepository(repository);
+    const idempotencyKey = extractIdempotencyKey(ctx.headers);
+    const result = await repo.saveObservationAndAggregate({
+      input: boundSessionId ? { ...input, sessionId: boundSessionId } : input,
+      idempotencyKey,
+    });
 
-      export type { CrowdReportRecord, CrowdReportsRepository } from "./crowd-reports.repository";
+    return {
+      statusCode: result.deduplicated ? 200 : 201,
+      data: result,
+      isDemoData: result.report.isSimulated,
+    };
+  });
+}
+
+export async function handleUnauthorizedReportMutation(
+  ctx: ApiRequestContext,
+): Promise<HttpResponse<never>> {
+  return executeApiHandler(ctx, async () => {
+    throw new AppError(
+      "FORBIDDEN",
+      "Direct modification or deletion of submitted crowd observations is not permitted.",
+      403,
+    );
+  });
+}
+
+export type { CrowdReportRecord, CrowdReportsRepository } from "./crowd-reports.repository";

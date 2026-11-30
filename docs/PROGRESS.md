@@ -356,3 +356,29 @@
 - `pnpm typecheck` passed across all workspace packages.
 - `pnpm test` passed (`12` test files, `46` Vitest unit tests, including 5 new tests in `tests/unit/journey-planner.test.ts`).
 - `pnpm build` passed across all workspace packages (`apps/web` static build: 12/12 pages, `/planner` at `8.67 kB`).
+
+---
+
+## Phase 14: Authentication and Security (Completed)
+
+### Implemented
+- **Amazon Cognito CDK Infrastructure (`infrastructure/lib/stacks/foundation-stack.ts`)**:
+  - Provisioned `RailPulseUserPool` (minimal PII: email-only sign-in, self-sign-up with email verification, strong password policy, email-only recovery), `RailPulseWebClient`, `CommuterGroup`, and `AdministratorGroup`.
+  - Wired `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `/v1/auth/*`, `/v1/admin/audit-summary`, and `/v1/journeys/plan` routes into API Gateway & Lambda, and exported `CognitoUserPoolId` and `CognitoClientId` outputs.
+- **Contracts & Validation (`packages/contracts`, `packages/validation`)**:
+  - Added `UserRoleSchema`, `AuthSignUpRequestSchema`, `AuthVerifyEmailRequestSchema`, `AuthSignInRequestSchema`, `AuthForgotPasswordRequestSchema`, `AuthConfirmForgotPasswordRequestSchema`, `PrivacySettingsSchema`, `AuthUserProfileSchema`, `AuthSessionResponseSchema`, `AuthActionMessageSchema`, and `AdminAuditSummarySchema`.
+  - Extended `WebEnvSchema` with optional `NEXT_PUBLIC_COGNITO_USER_POOL_ID`, `NEXT_PUBLIC_COGNITO_CLIENT_ID`, and `NEXT_PUBLIC_AWS_REGION`.
+- **JWT Verification, RBAC, Rate Limiting & Auth API (`services/api/src/modules/auth/`)**:
+  - `jwt-verifier.ts`: Cryptographic RS256 JWT verification (`node:crypto` + Cognito JWKS caching), strict issuer/audience/expiration/revocation checks, and server-side role derivation exclusively from verified `cognito:groups` claims (frontend role flags are ignored).
+  - `cognito-auth.service.ts`: `AwsCognitoAuthService` (Cognito Identity Provider API) and `InMemoryLocalAuthService` (ephemeral 2048-bit RSA keypair for local/test RS256 JWT signing & token revocation).
+  - `auth.handler.ts`: Handlers for `/v1/auth/signup`, `/v1/auth/verify-email`, `/v1/auth/signin`, `/v1/auth/forgot-password`, `/v1/auth/confirm-forgot-password`, `/v1/auth/signout`, `/v1/auth/me`, `/v1/auth/reports` (scoped strictly to the authenticated user's `sub`), `/v1/auth/privacy`, `/v1/auth/account` (self-service deletion), and `/v1/admin/audit-summary` (`administrator` only), protected by `authRateLimiter` (15 req/min).
+  - Updated `handleCreateReport` in `crowd-reports.handler.ts` to verify JWTs whenever `Authorization` is present or `COGNITO_USER_POOL_ID` is configured for non-simulated reports.
+- **Premium `/auth` UI (`apps/web/src/app/auth/page.tsx`, `apps/web/src/features/auth/auth-portal.tsx`, `apps/web/src/stores/auth-store.ts`, `apps/web/src/services/auth-api.ts`)**:
+  - Built unified Sign In, Register (with live password strength checks), Verify Email, and Password Recovery tabs, plus an authenticated Session & Privacy Center (data minimization toggles, Sign Out, self-service Account Deletion) and a Guest Exploration banner.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`13` test files, `50` Vitest unit tests, including 4 new tests in `tests/unit/auth-and-security.test.ts`).
+- `pnpm build` passed across all workspace packages (`apps/web` static build: 13/13 pages including `/auth`).
+- `pnpm --filter @railpulse/infrastructure synth` passed.

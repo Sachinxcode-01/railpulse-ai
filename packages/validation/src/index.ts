@@ -9,6 +9,9 @@ export const WebEnvSchema = z.object({
     .default("true")
     .transform((v) => v === "true"),
   NEXT_PUBLIC_APP_ENV: AppEnvSchema.default("development"),
+  NEXT_PUBLIC_COGNITO_USER_POOL_ID: z.string().min(1).optional(),
+  NEXT_PUBLIC_COGNITO_CLIENT_ID: z.string().min(1).optional(),
+  NEXT_PUBLIC_AWS_REGION: z.string().min(1).default("ap-south-1"),
 });
 
 export const ApiEnvSchema = z.object({

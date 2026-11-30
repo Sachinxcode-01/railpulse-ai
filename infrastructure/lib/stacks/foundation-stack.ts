@@ -5,6 +5,7 @@ import * as apigatewayv2 from "aws-cdk-lib/aws-apigatewayv2";
 import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations";
 import * as budgets from "aws-cdk-lib/aws-budgets";
 import * as cloudwatch from "aws-cdk-lib/aws-cloudwatch";
+import * as cognito from "aws-cdk-lib/aws-cognito";
 import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as lambda from "aws-cdk-lib/aws-lambda";
@@ -27,6 +28,8 @@ export class FoundationStack extends cdk.Stack {
   public readonly crowdReportsTable: dynamodb.Table;
   public readonly coachOccupancyTable: dynamodb.Table;
   public readonly idempotencyTable: dynamodb.Table;
+  public readonly userPool: cognito.UserPool;
+  public readonly userPoolClient: cognito.UserPoolClient;
   public readonly httpApi: apigatewayv2.HttpApi;
 
   constructor(scope: Construct, id: string, props: FoundationStackProps) {
@@ -98,6 +101,51 @@ export class FoundationStack extends cdk.Stack {
       removalPolicy: this.stageConfig.removalPolicy,
     });
 
+    // 2b. Amazon Cognito User Pool (Minimal PII: email only, RBAC groups, email recovery)
+    this.userPool = new cognito.UserPool(this, "RailPulseUserPool", {
+      userPoolName: `railpulse-users-${this.stageConfig.stage}`,
+      selfSignUpEnabled: true,
+      signInAliases: { email: true },
+      autoVerify: { email: true },
+      standardAttributes: {
+        email: { required: true, mutable: true },
+      },
+      passwordPolicy: {
+        minLength: 8,
+        requireLowercase: true,
+        requireUppercase: true,
+        requireDigits: true,
+        requireSymbols: true,
+      },
+      accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
+      removalPolicy: this.stageConfig.removalPolicy,
+    });
+
+    this.userPoolClient = new cognito.UserPoolClient(this, "RailPulseWebClient", {
+      userPool: this.userPool,
+      generateSecret: false,
+      authFlows: {
+        userPassword: true,
+        userSrp: true,
+      },
+      preventUserExistenceErrors: true,
+      accessTokenValidity: cdk.Duration.hours(1),
+      idTokenValidity: cdk.Duration.hours(1),
+      refreshTokenValidity: cdk.Duration.days(30),
+    });
+
+    new cognito.CfnUserPoolGroup(this, "CommuterGroup", {
+      userPoolId: this.userPool.userPoolId,
+      groupName: "Commuter",
+      description: "Authenticated commuters submitting crowd reports and viewing personal history.",
+    });
+
+    new cognito.CfnUserPoolGroup(this, "AdministratorGroup", {
+      userPoolId: this.userPool.userPoolId,
+      groupName: "Administrator",
+      description: "Platform administrators with access to system audit summaries.",
+    });
+
     // 3. CloudWatch Log Groups with Short Retention
     const apiLogGroup = new logs.LogGroup(this, "ApiRouterLogGroup", {
       retention: this.stageConfig.logRetention,
@@ -116,6 +164,8 @@ export class FoundationStack extends cdk.Stack {
       CROWD_REPORTS_TABLE: this.crowdReportsTable.tableName,
       COACH_OCCUPANCY_TABLE: this.coachOccupancyTable.tableName,
       IDEMPOTENCY_TABLE: this.idempotencyTable.tableName,
+      COGNITO_USER_POOL_ID: this.userPool.userPoolId,
+      COGNITO_CLIENT_ID: this.userPoolClient.userPoolClientId,
       LOG_LEVEL: this.stageConfig.stage === "prod" ? "info" : "debug",
     };
 
@@ -202,6 +252,18 @@ export class FoundationStack extends cdk.Stack {
       { path: "/v1/trains/{trainId}/recommendations", method: apigatewayv2.HttpMethod.GET },
       { path: "/v1/reports", method: apigatewayv2.HttpMethod.GET },
       { path: "/v1/reports", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/journeys/plan", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/signup", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/verify-email", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/signin", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/forgot-password", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/confirm-forgot-password", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/signout", method: apigatewayv2.HttpMethod.POST },
+      { path: "/v1/auth/me", method: apigatewayv2.HttpMethod.GET },
+      { path: "/v1/auth/reports", method: apigatewayv2.HttpMethod.GET },
+      { path: "/v1/auth/privacy", method: apigatewayv2.HttpMethod.PATCH },
+      { path: "/v1/auth/account", method: apigatewayv2.HttpMethod.DELETE },
+      { path: "/v1/admin/audit-summary", method: apigatewayv2.HttpMethod.GET },
     ];
 
     for (const route of apiRoutes) {
@@ -270,6 +332,12 @@ export class FoundationStack extends cdk.Stack {
     });
     new cdk.CfnOutput(this, "IdempotencyTableName", {
       value: this.idempotencyTable.tableName,
+    });
+    new cdk.CfnOutput(this, "CognitoUserPoolId", {
+      value: this.userPool.userPoolId,
+    });
+    new cdk.CfnOutput(this, "CognitoClientId", {
+      value: this.userPoolClient.userPoolClientId,
     });
     new cdk.CfnOutput(this, "MonthlyBudgetName", {
       value: budgetName,

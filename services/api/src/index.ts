@@ -107,4 +107,35 @@ export {
 export {
   handlePlanJourney,
 } from "./modules/journey-planner/journey-planner.handler";
+export {
+  verifyJwtToken,
+  resolveAuthPrincipal,
+  requireRole,
+  deriveRoleFromGroups,
+  type AuthPrincipal,
+  type VerifiedPrincipal,
+  type JwtVerifyOptions,
+  type JwkWithKid,
+} from "./modules/auth/jwt-verifier";
+export {
+  AwsCognitoAuthService,
+  InMemoryLocalAuthService,
+  defaultLocalAuthService,
+  resolveAuthService,
+  type AuthService,
+} from "./modules/auth/cognito-auth.service";
+export {
+  authRateLimiter,
+  handleSignUp,
+  handleVerifyEmail,
+  handleSignIn,
+  handleForgotPassword,
+  handleConfirmForgotPassword,
+  handleSignOut,
+  handleGetMe,
+  handleGetMyReports,
+  handleUpdatePrivacy,
+  handleDeleteAccount,
+  handleAdminAuditSummary,
+} from "./modules/auth/auth.handler";
 export { handler, routeApiRequest } from "./handlers/lambda-router";

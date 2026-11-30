@@ -1,4 +1,4 @@
-import { Activity, Camera, Compass, FlaskConical, Home, Layers, Map, Route } from "lucide-react";
+import { Activity, Camera, Compass, FlaskConical, Home, Layers, Lock, Map, Route } from "lucide-react";
 
 export const NAV_ITEMS = [
   {
@@ -56,5 +56,12 @@ export const NAV_ITEMS = [
     mobileLabel: "System",
     subtitle: "Tokens, primitives & rail telemetry UI",
     icon: Layers,
+  },
+  {
+    href: "/auth",
+    label: "Account & Security",
+    mobileLabel: "Account",
+    subtitle: "Cognito sign in, privacy & session controls",
+    icon: Lock,
   },
 ] as const;

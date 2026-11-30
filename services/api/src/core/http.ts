@@ -40,7 +40,7 @@ export function buildCorsHeaders(
   return {
     "content-type": "application/json",
     "access-control-allow-origin": allowedOrigin,
-    "access-control-allow-methods": "GET,POST,OPTIONS",
+    "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS",
     "access-control-allow-headers": "content-type,authorization,x-correlation-id,idempotency-key",
     vary: "Origin",
     ...(correlationId ? { "x-correlation-id": correlationId } : {}),
