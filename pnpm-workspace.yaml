@@ -5,7 +5,9 @@ packages:
   - "infrastructure"
 
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
+  sharp: true
+  "@tailwindcss/oxide": true
 
 onlyBuiltDependencies:
   - esbuild

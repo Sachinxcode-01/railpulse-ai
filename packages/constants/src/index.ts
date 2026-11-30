@@ -235,6 +235,32 @@ export const DESIGN_TOKENS = {
     mono: "Geist Mono",
     devanagari: "Noto Sans Devanagari",
   },
+  spacing: {
+    1: "0.25rem", // 4px
+    2: "0.5rem",  // 8px
+    3: "0.75rem", // 12px
+    4: "1rem",    // 16px
+    5: "1.25rem", // 20px
+    6: "1.5rem",  // 24px
+    8: "2rem",    // 32px
+    10: "2.5rem", // 40px
+    12: "3rem",   // 48px
+    16: "4rem",   // 64px
+  },
+  radii: {
+    sm: "0.375rem", // 6px
+    md: "0.5rem",   // 8px
+    lg: "0.75rem",  // 12px
+    xl: "1rem",     // 16px
+    full: "9999px",
+  },
+  motion: {
+    springSnappy: { stiffness: 420, damping: 32, mass: 0.8 },
+    springGentle: { stiffness: 260, damping: 26, mass: 0.9 },
+    durationFastMs: 150,
+    durationBaseMs: 220,
+    durationSlowMs: 360,
+  },
 } as const;
 
 export function scoreToCrowdLevel(score: number | null | undefined): CrowdLevel {

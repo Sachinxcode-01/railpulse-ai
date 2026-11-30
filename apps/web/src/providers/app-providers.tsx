@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
+import { ToastProvider } from "@/components/ui/toast";
 import { useUiStore } from "@/stores/ui-store";
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -20,7 +21,19 @@ export function AppProviders({ children }: { children: ReactNode }) {
   );
 
   const theme = useUiStore((s) => s.theme);
+  const setTheme = useUiStore((s) => s.setTheme);
   const setIsOffline = useUiStore((s) => s.setIsOffline);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("railpulse-theme");
+      if (saved === "light" || saved === "dark") {
+        setTheme(saved);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [setTheme]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -44,7 +57,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <ToastProvider>{children}</ToastProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

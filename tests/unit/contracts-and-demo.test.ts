@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CROWD_LEVEL_META,
+  DESIGN_TOKENS,
   MUMBAI_STATIONS,
   RAILWAY_LINES,
   scoreToCrowdLevel,
@@ -36,6 +37,14 @@ describe("Mumbai railway constants", () => {
       expect(meta.shortCode.length).toBeGreaterThanOrEqual(3);
       expect(meta.hex).toMatch(/^#[0-9A-F]{6}$/i);
     }
+  });
+
+  it("exports centralized design tokens for colors, spacing, radii, and motion", () => {
+    expect(DESIGN_TOKENS.colors.midnight).toBe("#070B14");
+    expect(DESIGN_TOKENS.colors.electricCyan).toBe("#22D3EE");
+    expect(DESIGN_TOKENS.spacing[4]).toBe("1rem");
+    expect(DESIGN_TOKENS.radii.lg).toBe("0.75rem");
+    expect(DESIGN_TOKENS.motion.durationFastMs).toBeGreaterThan(0);
   });
 });
 
