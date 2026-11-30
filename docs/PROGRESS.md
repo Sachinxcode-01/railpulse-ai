@@ -451,3 +451,27 @@
 ### Remaining Limitations
 - `lighthouse` CLI is not installed in this environment, so numerical Lighthouse Performance (90+), Accessibility (95+), LCP (<2.5s), CLS (<0.1), and INP (<200ms) scores were not measured via Lighthouse CLI and are not fabricated.
 - Live AWS deployment (`cdk deploy`), DynamoDB conditional writes, S3 presigned uploads, Rekognition `DetectLabels`, and Cognito User Pool flows require provisioning into an AWS account; local/CI runs use in-memory repositories and `InMemoryLocalAuthService` with RS256 JWT signing.
+
+---
+
+## Phase 18: Production Prototype Deployment (Deployment Artifacts Ready — Live AWS Blocked)
+
+### Implemented
+- **AWS Amplify Hosting Monorepo Config (`amplify.yml`)**:
+  - Configured `appRoot: apps/web` with `pnpm` Corepack setup, workspace package prebuild (`@railpulse/constants`, `@railpulse/contracts`, `@railpulse/validation`), Next.js production build, and `.next` artifact caching.
+- **Automated GitHub CI (`.github/workflows/ci.yml`)**:
+  - Configured automated checks on push/PR to `main`: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `cdk synth --context stage=prod`.
+- **Production CORS & Stage Config (`infrastructure/lib/config/stage-config.ts`)**:
+  - Added optional `AMPLIFY_APP_URL` HTTPS origin support to `getStageConfig` so production Amplify domains are allowed under restricted CORS without opening `*`.
+- **Professional GitHub Documentation (`README.md`)**:
+  - Authored complete project overview, problem statement, feature summary, Mermaid architecture diagram, AWS service table, local setup, CDK + Amplify deployment steps, privacy commitments, and data limitations.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`15` test files, `55` Vitest unit tests).
+- `pnpm build` passed across all workspace packages (`apps/web` 14/14 static pages).
+- `pnpm --filter @railpulse/infrastructure synth -- --context stage=prod` passed (`RailPulse-Foundation-prod` synthesized with `DefaultApiStage` throttling, `MonthlyCostBudget`, `ApiRouterErrorAlarm`, `RailPulseUserPool`, and outputs).
+
+### Blocked / Remaining Steps for Live AWS Account
+- **Live AWS Deployment & Public URL Verification Blocked Here**: `aws` CLI is not installed and no AWS account credentials or Amplify GitHub OAuth connection exist in this environment. Consequently, live `cdk deploy`, live Amplify Hosting provisioning, public HTTPS URL verification, and live Rekognition `DetectLabels` end-to-end execution must be run from an authenticated AWS environment using the steps in `README.md`.

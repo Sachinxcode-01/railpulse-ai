@@ -1,0 +1,42 @@
+name: RailPulse AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.6.3"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit & Integration Tests
+        run: pnpm test
+
+      - name: Build all packages
+        run: pnpm build
+
+      - name: Synthesize AWS CDK (prod)
+        run: pnpm --filter @railpulse/infrastructure synth -- --context stage=prod

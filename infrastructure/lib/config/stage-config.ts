@@ -52,8 +52,14 @@ const STAGE_CONFIGS: Record<StageName, StageConfig> = {
 };
 
 export function getStageConfig(rawStage: string): StageConfig {
-  if (rawStage === "staging" || rawStage === "prod") {
-    return STAGE_CONFIGS[rawStage];
+    const base =
+      rawStage === "staging" || rawStage === "prod" ? STAGE_CONFIGS[rawStage] : STAGE_CONFIGS.dev;
+    const extraOrigin = process.env.AMPLIFY_APP_URL?.trim();
+    if (extraOrigin && extraOrigin.startsWith("https://") && !base.allowedOrigins.includes(extraOrigin)) {
+      return {
+        ...base,
+        allowedOrigins: [...base.allowedOrigins, extraOrigin],
+      };
+    }
+    return base;
   }
-  return STAGE_CONFIGS.dev;
-}
