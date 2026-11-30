@@ -268,6 +268,30 @@
 
 ---
 
+## Phase 11: Crowd-Aware Recommendation Engine (Completed)
+
+### Implemented
+- **Recommendation Contracts (`packages/contracts/src/index.ts`)**:
+  - Added `CoachRecommendationStatusSchema` (`"recommended" | "insufficient_data" | "train_unavailable"`), `CoachRecommendationItemSchema`, and `CoachRecommendationsResponseSchema`.
+- **Deterministic Scoring & Distribution Engine (`services/api/src/modules/recommendations/recommendation-engine.ts`)**:
+  - Implemented `generateCoachRecommendations` scoring eligible coaches using crowd severity (`55%`), observation confidence (`25%`), freshness decay (`12%`), and consistency (`8%`).
+  - Strictly enforces coach category eligibility (never recommends incompatible categories), filters out stale/expired, missing, and low-confidence (`< 45%`) observations, returns `"insufficient_data"` or `"train_unavailable"` when reliable recommendations cannot be generated, and load-distributes primary recommendations across similarly suitable coaches within a 6-point band.
+  - Includes explicit safety disclaimer never guaranteeing safe boarding or recommending unsafe platform movement.
+- **Dashboard Integration (`apps/web/src/features/recommendations/recommendation-panel.tsx`)**:
+  - Built `RecommendationPanel` with eligible coach category switcher, primary recommendation, alternative options, transparent reasoning, last updated time, confidence level, data limitations, and safety disclaimer, integrated into `/dashboard`.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`38/38` Vitest unit tests, including `tests/unit/recommendation-engine.test.ts` covering stale, conflicting, missing, low-confidence, category-eligibility, train-unavailable, and load-distribution cases).
+- `pnpm build` passed (all 11 Next.js static routes).
+- `pnpm exec playwright test --workers=2` passed (`12/12` Chromium tests in 21.2s, including `/dashboard` Crowd-Aware Recommendations and `Ladies` category filtering).
+
+### Remaining Limitations (Phase 11)
+- Live backend recommendation queries (`GET /v1/trains/{trainId}/recommendations`) use `DynamoDbCoachOccupancyRepository` when deployed and `buildMockTrainOccupancy` locally.
+
+---
+
 ## Landing Page Visual & Motion Upgrade (Completed)
 
 ### Implemented

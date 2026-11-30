@@ -361,3 +361,42 @@ export type DetectedPersonBox = z.infer<typeof DetectedPersonBoxSchema>;
 export type ScannerQualityIssue = z.infer<typeof ScannerQualityIssueSchema>;
 export type ScannerAnalysisResponse = z.infer<typeof ScannerAnalysisResponseSchema>;
 
+export const CoachRecommendationStatusSchema = z.enum([
+  "recommended",
+  "insufficient_data",
+  "train_unavailable",
+]);
+
+export const CoachRecommendationItemSchema = z.object({
+  coachNumber: z.number().int().min(1).max(15),
+  category: CoachCategorySchema,
+  crowdLevel: CrowdLevelSchema,
+  densityScore: z.number().min(0).max(100).nullable(),
+  confidence: z.number().min(0).max(1),
+  suitabilityScore: z.number().min(0).max(100),
+  reasoning: z.array(z.string()),
+  updatedAtIso: z.string().datetime(),
+  informationKind: InformationKindSchema,
+  isTieDistributed: z.boolean(),
+});
+
+export const CoachRecommendationsResponseSchema = z.object({
+  trainId: z.string().min(1),
+  trainCode: z.string().min(1),
+  direction: DirectionSchema,
+  eligibleCategory: CoachCategorySchema.optional(),
+  status: CoachRecommendationStatusSchema,
+  primaryRecommendation: CoachRecommendationItemSchema.nullable(),
+  alternatives: z.array(CoachRecommendationItemSchema),
+  lastUpdatedIso: z.string().datetime().nullable(),
+  overallConfidence: z.number().min(0).max(1),
+  dataLimitations: z.array(z.string()),
+  safetyDisclaimer: z.string().min(1),
+  scoringMethodology: z.string().min(1),
+  isDemoData: z.boolean(),
+});
+
+export type CoachRecommendationStatus = z.infer<typeof CoachRecommendationStatusSchema>;
+export type CoachRecommendationItem = z.infer<typeof CoachRecommendationItemSchema>;
+export type CoachRecommendationsResponse = z.infer<typeof CoachRecommendationsResponseSchema>;
+

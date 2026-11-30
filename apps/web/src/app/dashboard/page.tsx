@@ -36,6 +36,7 @@ import {
   QuickAiScanDialog,
   QuickManualReportDialog,
 } from "@/features/dashboard/quick-actions-dialogs";
+import { RecommendationPanel } from "@/features/recommendations/recommendation-panel";
 import { useStationDashboardQuery } from "@/hooks/use-dashboard-data";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/ui-store";
@@ -381,6 +382,9 @@ export default function DashboardPage() {
               isLoading={isFetching && !activeTrain}
               onRetry={() => void refetch()}
             />
+
+            {/* Crowd-Aware Recommendation Panel */}
+            {activeTrain && <RecommendationPanel snapshot={activeTrain} />}
 
             {/* Platform Congestion + Upcoming Trains */}
             <div className="grid gap-6 lg:grid-cols-12">

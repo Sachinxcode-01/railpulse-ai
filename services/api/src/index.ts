@@ -83,6 +83,12 @@ export {
   computeCoachRecommendations,
 } from "./modules/recommendations/recommendations.handler";
 export {
+  generateCoachRecommendations,
+  MIN_RECOMMENDATION_CONFIDENCE,
+  SIMILAR_SUITABILITY_BAND,
+  type RecommendationEngineInput,
+} from "./modules/recommendations/recommendation-engine";
+export {
   handleGetPredictions,
   buildMockPredictions,
 } from "./modules/predictions/predictions.handler";

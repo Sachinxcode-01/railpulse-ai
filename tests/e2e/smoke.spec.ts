@@ -76,6 +76,12 @@ test.describe("RailPulse AI Foundation & Design System", () => {
     await expect(page.getByText("DEMO ADAPTER", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: /Coach 8/i })).toBeVisible();
     await expect(page.getByText("Upcoming Train Crowd Estimates")).toBeVisible();
+    await expect(page.getByText("Crowd-Aware Coach Recommendations")).toBeVisible();
+    await page
+      .getByRole("group", { name: "Eligible coach category", exact: true })
+      .getByRole("button", { name: "Ladies" })
+      .click();
+    await expect(page.getByText(/Coach \d+ \(Ladies\)/).first()).toBeVisible();
 
     await page.getByRole("button", { name: /Quick AI Scan/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
