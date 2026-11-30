@@ -215,6 +215,28 @@ export const MUMBAI_STATIONS: readonly StationMeta[] = [
   },
 ];
 
+export const DESIGN_TOKENS = {
+  colors: {
+    midnight: "#070B14",
+    deepNavy: "#101827",
+    surface: "#172235",
+    electricCyan: "#22D3EE",
+    electricBlue: "#3B82F6",
+    iceWhite: "#F8FAFC",
+    crowdLow: "#10B981",
+    crowdModerate: "#F59E0B",
+    crowdHigh: "#F97316",
+    crowdSevere: "#EF4444",
+    crowdUnknown: "#64748B",
+  },
+  fonts: {
+    display: "Space Grotesk",
+    sans: "Inter",
+    mono: "Geist Mono",
+    devanagari: "Noto Sans Devanagari",
+  },
+} as const;
+
 export function scoreToCrowdLevel(score: number | null | undefined): CrowdLevel {
   if (score === null || score === undefined || Number.isNaN(score) || score < 0) {
     return "unknown";

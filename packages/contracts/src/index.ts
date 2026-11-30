@@ -51,3 +51,52 @@ export const TrainRadarSnapshotSchema = z.object({
 export type CoachObservation = z.infer<typeof CoachObservationSchema>;
 export type TrainRadarSnapshot = z.infer<typeof TrainRadarSnapshotSchema>;
 export type DataSource = z.infer<typeof DataSourceSchema>;
+
+export const ApiErrorCodeSchema = z.enum([
+  "VALIDATION_ERROR",
+  "UNAUTHORIZED",
+  "FORBIDDEN",
+  "NOT_FOUND",
+  "RATE_LIMITED",
+  "CONFLICT",
+  "INTERNAL_ERROR",
+  "SERVICE_UNAVAILABLE",
+]);
+
+export type ApiErrorCode = z.infer<typeof ApiErrorCodeSchema>;
+
+export interface ApiMeta {
+  requestId: string;
+  timestampIso: string;
+  isDemoData?: boolean;
+}
+
+export interface ApiSuccessResponse<T> {
+  ok: true;
+  data: T;
+  meta: ApiMeta;
+}
+
+export interface ApiErrorDetail {
+  code: ApiErrorCode;
+  message: string;
+  details?: Record<string, unknown>;
+}
+
+export interface ApiErrorResponse {
+  ok: false;
+  error: ApiErrorDetail;
+  meta: ApiMeta;
+}
+
+export type ApiResponse<T> = ApiSuccessResponse<T> | ApiErrorResponse;
+
+export const HealthStatusSchema = z.object({
+  service: z.string(),
+  status: z.enum(["healthy", "degraded"]),
+  version: z.string(),
+  region: z.string(),
+});
+
+export type HealthStatus = z.infer<typeof HealthStatusSchema>;
+

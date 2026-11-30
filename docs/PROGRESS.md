@@ -1,27 +1,26 @@
 # RailPulse AI — Implementation Progress
 
-## Phase 1: Foundation, Design System & Commuter Shell (Completed)
+## Phase 01: RailPulse AI Project Foundation (Completed)
 
 ### Implemented
-- **AI Design Skills Installed**:
-  - `Leonxlnx/taste-skill` (`design-taste-frontend`) installed in `.agents/skills/design-taste-frontend`.
-  - `ui-ux-pro-max-cli` installed and initialized for Antigravity in `.agents/skills/ui-ux-pro-max`.
-  - `@21st-dev/cli` skill installer executed.
-- **Monorepo & Tooling**:
-  - Initialized git repository on `main`.
-  - Configured `pnpm` workspaces (`apps/*`, `services/*`, `packages/*`, `infrastructure`), TypeScript strict base config (`tsconfig.base.json`), ESLint (`eslint.config.mjs`), Prettier (`prettier.config.mjs`), `.editorconfig`, `.gitignore`, and `.env.example`.
+- **Monorepo & Workspace Commands**:
+  - Configured `pnpm` workspaces (`apps/*`, `services/*`, `packages/*`, `infrastructure`) with root scripts `dev`, `build`, `lint`, `typecheck`, `test`, and `test:e2e`.
+  - Added strict TypeScript base config (`tsconfig.base.json`), ESLint (`eslint.config.mjs`), Prettier (`prettier.config.mjs`), `AGENTS.md`, and `docs/ARCHITECTURE.md`.
 - **Shared Packages**:
-  - `packages/constants`: Mumbai suburban railway lines (`WR`, `CR`, `HR`, `TH`), 10 key interchange/terminal stations with Marathi (`Noto Sans Devanagari`) names and coordinates, crowd level metadata with accessible short codes (`LOW`, `MOD`, `HIGH`, `SEV`, `UNK`), coach categories (`GEN`, `LAD`, `FC`, `DIV`, `LUG`), and `scoreToCrowdLevel` helper.
-  - `packages/contracts`: Zod schemas and TypeScript types (`CoachObservationSchema`, `TrainRadarSnapshotSchema`, `DataSourceSchema`) enforcing strict separation of `demo_simulation`, `commuter_report`, and `ai_visible_estimate`.
-- **Web Application (`apps/web`)**:
-  - Next.js 15 + React 19 + Tailwind CSS v4 + Motion + Lucide React + Zustand + TanStack Query.
-  - Implemented the Midnight (`#070B14`), Deep Navy (`#101827`), Surface (`#172235`), Electric Cyan (`#22D3EE`), Electric Blue (`#3B82F6`) dark theme and light theme toggle, Space Grotesk / Inter / Geist Mono / Noto Sans Devanagari typography, and `prefers-reduced-motion` support.
-  - Responsive `AppShell` with desktop sidebar and mobile/tablet bottom navigation bar + offline banner.
-  - Landing page (`/`), Commuter Live Radar (`/dashboard`) with honest pending-backend status and opt-in demo preview, and isolated Guest Demonstration Environment (`/demo`) with interactive 12-coach `CoachRadar`.
-- **Unit Tests**:
-  - `tests/unit/contracts-and-demo.test.ts` validating constants, crowd score mapping, and demo dataset contract compliance.
+  - `packages/constants`: Mumbai suburban lines (`WR`, `CR`, `HR`, `TH`), 10 stations with Marathi names and coordinates, crowd-level metadata, coach categories, `scoreToCrowdLevel`, and `DESIGN_TOKENS`.
+  - `packages/contracts`: Zod schemas for coach observations, train radar snapshots, `ApiResponse<T>` / `ApiErrorResponse` / `ApiSuccessResponse<T>`, and `HealthStatus`.
+  - `packages/validation`: Centralized Zod environment validation (`WebEnvSchema`, `ApiEnvSchema`, `parseEnv`, `EnvValidationError`).
+- **Frontend (`apps/web`)**:
+  - Next.js 15 App Router, React 19, Tailwind CSS v4, `shadcn/ui` (`components.json`, `cn` utility, `Button`, `Card`), Motion, Lucide React, TanStack Query, Zustand, and centralized `getWebEnv()`.
+  - Midnight/light theme system, `AppShell` responsive navigation, landing page (`/`), `/dashboard`, and isolated `/demo` with 12-coach `CoachRadar`.
+- **API Service (`services/api`)**:
+  - `@railpulse/api` with `@/*` path aliases, centralized `getApiEnv()`, structured `AppError` / response builders, and `handleHealthCheck`.
+- **AWS CDK Infrastructure (`infrastructure`)**:
+  - `@railpulse/infrastructure` with `cdk.json`, `bin/railpulse.ts`, and `FoundationStack`.
+- **Testing**:
+  - Vitest unit tests (`tests/unit/contracts-and-demo.test.ts`, `tests/unit/api-and-validation.test.ts`).
+  - Playwright E2E configuration (`playwright.config.ts`) and smoke suite (`tests/e2e/smoke.spec.ts`).
 
-### Remaining Limitations (Phase 1)
-- **Visual Browser Inspection**: Automated Chrome DevTools visual inspection at mobile/tablet/desktop widths could not run because `DevToolsActivePort` was not found (`ENOENT`).
-- **21st.dev MCP**: Not configured in the active Antigravity MCP server list (requires user to add their replacement API key in Antigravity's private MCP configuration).
-- **Backend & AWS Infrastructure**: AWS Lambda services, API Gateway, DynamoDB, S3, Rekognition, Cognito, CloudWatch, and AWS CDK stacks are scheduled for Phase 2+.
+### Remaining Limitations (Phase 01)
+- Automated visual browser inspection via Chrome DevTools was blocked earlier (`DevToolsActivePort` not found); Playwright browser binaries may need `pnpm exec playwright install` before running `pnpm test:e2e` locally.
+- AWS domain stacks (DynamoDB, S3, Cognito, API Gateway, Lambda, Rekognition, CloudWatch) and commuter feature endpoints are scheduled for Phase 02+.
