@@ -403,3 +403,24 @@
 - `pnpm test` passed (`14` test files, `52` Vitest unit tests, including `tests/unit/admin-analytics.test.ts`).
 - `pnpm build` passed across all workspace packages (`apps/web` static build including `/admin`).
 - `pnpm --filter @railpulse/infrastructure synth` passed.
+
+---
+
+## Phase 16: Accessibility and PWA Experience (Completed)
+
+### Implemented
+- **Multilingual Localization (`en`, `hi`, `mr`) & Text Scaling (`apps/web/src/i18n/translations.ts`, `apps/web/src/stores/ui-store.ts`, `apps/web/src/providers/app-providers.tsx`)**:
+  - Added complete English, Hindi (हिन्दी), and Marathi (मराठी) translations for navigation routes, crowd classifications (`low`, `moderate`, `high`, `severe`, `unknown`), commuter workflows, safety messages, and offline/stale-data warnings.
+  - Added persisted `locale` and `textScale` (`normal` 100%, `large` 112.5%, `xlarge` 125%) state applied to `document.documentElement.lang` and root `fontSize`.
+  - Localized `CrowdBadge` (`apps/web/src/components/shared/crowd-badge.tsx`) and added `AccessibilityControls` (`apps/web/src/components/shared/accessibility-controls.tsx`) to `LandingHeader` and `AppShell`.
+- **Installable PWA, Offline Shell & Safety Guards (`apps/web/public/`, `apps/web/src/components/shared/pwa-network-manager.tsx`, `apps/web/src/features/reporting/fast-report-workflow.tsx`)**:
+  - Generated `apps/web/public/icons/icon-192.png` and `apps/web/public/icons/icon-512.png` and upgraded `apps/web/public/manifest.webmanifest` with `standalone` display, `shortcuts`, and `any maskable` icons.
+  - Built `apps/web/public/sw.js` to cache the offline app shell and non-sensitive static railway reference endpoints (`/v1/lines`, `/v1/stations`), while strictly bypassing cache for live crowd observations, auth, admin, and report endpoints.
+  - Built `PwaNetworkManager` to register `/sw.js`, cache non-sensitive station/corridor reference data in `localStorage`, surface `beforeinstallprompt` installability, and display accessible `aria-live="polite"` offline/stale-data warnings.
+  - Added an offline submission guard in `FastReportWorkflow` so offline reports are never auto-uploaded without explicit confirmation and timestamp validation.
+
+### Verified
+- `pnpm lint` passed (`0` errors).
+- `pnpm typecheck` passed across all workspace packages.
+- `pnpm test` passed (`15` test files, `55` Vitest unit tests, including `tests/unit/i18n-and-pwa.test.ts`).
+- `pnpm build` passed across all workspace packages (`apps/web` static build: 14/14 pages).

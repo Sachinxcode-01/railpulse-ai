@@ -1,17 +1,53 @@
 {
-  "name": "RailPulse AI",
+  "id": "/?source=pwa",
+  "name": "RailPulse AI — Mumbai Suburban Crowd Intelligence",
   "short_name": "RailPulse",
-  "description": "Intelligent railway crowd monitoring and commuter safety platform for Mumbai suburban rail.",
+  "description": "Privacy-first railway crowd intelligence, 12-coach comparative radar, and crowd-aware journey planner for Mumbai suburban rail.",
   "start_url": "/dashboard",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#070B14",
   "theme_color": "#22D3EE",
   "orientation": "portrait-primary",
+  "categories": [
+    "travel",
+    "navigation",
+    "utilities"
+  ],
   "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "/icons/railpulse-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Radar",
+      "short_name": "Radar",
+      "url": "/dashboard"
+    },
+    {
+      "name": "Journey Planner",
+      "short_name": "Planner",
+      "url": "/planner"
+    },
+    {
+      "name": "Guest Demo",
+      "short_name": "Demo",
+      "url": "/demo"
     }
   ]
 }

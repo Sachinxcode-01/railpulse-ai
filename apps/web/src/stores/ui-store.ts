@@ -3,11 +3,14 @@
 import { create } from "zustand";
 import type { RailwayLineId } from "@railpulse/constants";
 import type { Direction, ServiceType } from "@railpulse/contracts";
+import type { SupportedLocale, TextScale } from "@/i18n/translations";
 
 export type ThemeMode = "dark" | "light";
 
 interface UiState {
   theme: ThemeMode;
+  locale: SupportedLocale;
+  textScale: TextScale;
   selectedLine: RailwayLineId;
   selectedStationCode: string;
   selectedDirection: Direction;
@@ -18,6 +21,8 @@ interface UiState {
   mobileDrawerOpen: boolean;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
+  setLocale: (locale: SupportedLocale) => void;
+  setTextScale: (scale: TextScale) => void;
   setSelectedLine: (line: RailwayLineId) => void;
   setSelectedStationCode: (code: string) => void;
   setSelectedDirection: (direction: Direction) => void;
@@ -31,6 +36,8 @@ interface UiState {
 
 export const useUiStore = create<UiState>((set) => ({
   theme: "dark",
+  locale: "en",
+  textScale: "normal",
   selectedLine: "WR",
   selectedStationCode: "DR",
   selectedDirection: "DOWN",
@@ -39,6 +46,26 @@ export const useUiStore = create<UiState>((set) => ({
   isOffline: false,
   sidebarCollapsed: false,
   mobileDrawerOpen: false,
+  setLocale: (locale) => {
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("railpulse-locale", locale);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    set({ locale });
+  },
+  setTextScale: (textScale) => {
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("railpulse-text-scale", textScale);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    set({ textScale });
+  },
   setTheme: (theme) => {
     if (typeof window !== "undefined") {
       try {

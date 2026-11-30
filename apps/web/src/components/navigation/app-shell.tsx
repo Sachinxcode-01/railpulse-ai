@@ -14,6 +14,7 @@ import {
 import type { ReactNode } from "react";
 import { RAILWAY_LINES, type RailwayLineId } from "@railpulse/constants";
 import { PageTransition } from "@/components/motion/primitives";
+import { AccessibilityControls } from "@/components/shared/accessibility-controls";
 import { FreshnessIndicator } from "@/components/shared/freshness-indicator";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -173,6 +174,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
+            <AccessibilityControls />
             <FreshnessIndicator
               status={isOffline ? "offline" : "fresh"}
               label={isOffline ? "OFFLINE" : "TELEMETRY READY"}

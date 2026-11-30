@@ -52,6 +52,7 @@ export function FastReportWorkflow() {
   const setSelectedStationCode = useUiStore((s) => s.setSelectedStationCode);
   const useDemoAdapter = useUiStore((s) => s.useDemoAdapter);
   const setUseDemoAdapter = useUiStore((s) => s.setUseDemoAdapter);
+  const isOffline = useUiStore((s) => s.isOffline);
 
   const [reportMode, setReportMode] = useState<"manual" | "ai_assisted">("manual");
   const [trainCode, setTrainCode] = useState("WR-90412 FAST");
@@ -101,6 +102,13 @@ export function FastReportWorkflow() {
 
     if (!parsed.success) {
       setErrorMsg(parsed.error.issues[0]?.message ?? "Invalid crowd report input.");
+      return;
+    }
+
+    if (isOffline && !useDemoAdapter) {
+      setErrorMsg(
+        "You are currently offline. Offline reports are never auto-uploaded without explicit confirmation and timestamp validation once connectivity is restored.",
+      );
       return;
     }
 
